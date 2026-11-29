@@ -124,3 +124,19 @@ Cleanup: stop the dedicated project with `docker compose -f e2e/compose.yml down
 Delete its named volumes only after confirming project labels and preserving needed
 private evidence. Never issue a broad Docker/database prune. Revoke test accounts,
 remove .auth and private reports when no longer needed; production is untouched.
+
+### Pinned browser library in isolation
+
+The imported Test3 application requests jsPDF 4.2.1 from jsDelivr during startup.
+Blocking that request leaves Appsmith's deployed application blank with `Failed
+to load JS libraries`, even after successful reviewer authentication and datasource
+binding. Keep browser egress blocked. Before acceptance, run
+`python3 e2e/cache-jspdf.py "$E2E_SETUP_DIRECTORY"` and set `E2E_JSPDF_ASSET` to
+that directory's `jspdf-4.2.1.umd.min.js`. This downloads public package code from
+the npm registry, checks package SHA-512 integrity and the reviewed asset SHA-256,
+and reads only the exact archive member without extracting a directory tree.
+The browser harness fulfills only the exact pinned library request from those
+verified local bytes. Other external HTTP and WebSocket destinations remain
+blocked. Missing assets retain the existing fail-closed behavior; wrong bytes
+fail before navigation. Library caching and native provisioning are setup evidence,
+not successful donation/browser acceptance.
