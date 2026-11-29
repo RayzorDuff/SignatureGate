@@ -11,7 +11,8 @@ export function databaseTarget(env=process.env) {
 export function browserTarget(env=process.env) {
   const url=new URL(env.E2E_APPSMITH_URL || 'invalid:');
   const local=['127.0.0.1','localhost','appsmith-e2e'].includes(url.hostname);
-  if ((!local && !(url.protocol==='https:' && url.hostname==='appsmith-test.danks.store'))
+  const approved=['appsmith-test.danks.store','appsmith-test.dankmushrooms.net','appsmith-test2.dankmushrooms.net','appsmith-test3.dankmushrooms.net'];
+  if ((!local && !(url.protocol==='https:' && approved.includes(url.hostname)))
       || !['http:','https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash
       || url.pathname!=='/') throw new Error('Refusing non-test Appsmith origin');
   const app=env.E2E_APP_PATH || '';

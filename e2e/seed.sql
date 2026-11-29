@@ -5,8 +5,8 @@ INSERT INTO people(person_id,display_name) VALUES
  ('27000000-0000-4000-8000-000000000003','Synthetic assigned participant'),
  ('27000000-0000-4000-8000-000000000004','Synthetic unrelated participant');
 INSERT INTO person_app_accounts(person_id,email) VALUES
- ('27000000-0000-4000-8000-000000000001','reviewer@example.invalid'),
- ('27000000-0000-4000-8000-000000000002','practitioner@example.invalid');
+ ('27000000-0000-4000-8000-000000000001','reviewer@example.com'),
+ ('27000000-0000-4000-8000-000000000002','practitioner@example.com');
 INSERT INTO person_roles(person_id,role_key,assigned_by) VALUES
  ('27000000-0000-4000-8000-000000000001','document_reviewer','synthetic_e2e'),
  ('27000000-0000-4000-8000-000000000001','donations_reviewer','synthetic_e2e'),

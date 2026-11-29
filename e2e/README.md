@@ -41,8 +41,10 @@ The Compose project has internal-only networking, loopback ports and dedicated
 volumes. Pull images before isolating an offline host. Appsmith v2.4.2 is the
 RootedOps baseline, not proof of compatibility with the current export; record
 actual image digest/source import revision on the new host. Use SSH tunnels for
-first-account setup. Create purpose-built reviewer@example.invalid and
-practitioner@example.invalid Appsmith accounts manually with unique private
+first-account setup. Appsmith v2.4.2 rejects the `.invalid` TLD during signup;
+use the reserved example.com domain for synthetic accounts, with SMTP disabled
+and internal-only server networking. Create purpose-built reviewer@example.com and
+practitioner@example.com Appsmith accounts manually with unique private
 passwords. Do not use production auth/OAuth grants. Browser credentials and
 application roles are distinct; the seed maps these artificial account emails.
 
