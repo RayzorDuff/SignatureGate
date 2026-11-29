@@ -26,9 +26,11 @@ export async function provision(env=process.env) {
   const api=await request.newContext({baseURL:origin,storageState:path.join(base,'admin-api-state.json'),
     extraHTTPHeaders:{Origin:origin,'X-Requested-By':'Appsmith','X-Appsmith-EnvironmentId':'unused_env'}});
   try {
-    const liveResponse=await api.get('/api/v1/applications/'+app.id);
-    const live=await liveResponse.json();
-    if(liveResponse.status()!==200 || live.data?.id!==app.id || live.data?.workspaceId!==app.workspaceId || live.data?.isPublic!==false)
+    const liveResponse=await api.get('/api/v1/applications/home',{params:{workspaceId:app.workspaceId}});
+    const listing=await liveResponse.json();
+    const matches=Array.isArray(listing.data)?listing.data.filter(item=>item.id===app.id):[];
+    const live=matches[0];
+    if(liveResponse.status()!==200 || matches.length!==1 || live.workspaceId!==app.workspaceId || live.isPublic!==false)
       throw new SetupError('Live private application/workspace identity differs');
     const response=await api.get('/api/v1/datasources',{params:{workspaceId:app.workspaceId}});
     const datasources=await response.json();
