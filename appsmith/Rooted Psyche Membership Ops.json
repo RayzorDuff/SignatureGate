@@ -28731,7 +28731,7 @@
       "pluginType": "DB",
       "publishedAction": {
         "actionConfiguration": {
-          "body": "SELECT storage_location_name\nFROM public.issue19_release_storage_locations(\n  {{ appsmith.user.email }},\n  NULLIF({{ this.params.member_id }}::text, '')::uuid,\n  NULLIF({{ this.params.practitioner_person_id }}::text, '')::uuid\n);",
+          "body": "SELECT storage_location_name\nFROM public.issue19_release_storage_locations(\n  {{ appsmith.user.email }},\n  NULLIF(NULLIF({{ this.params.member_id }}::text, ''), 'null')::uuid,\n  NULLIF(NULLIF({{ this.params.practitioner_person_id }}::text, ''), 'null')::uuid\n);\n",
           "encodeParamsToggle": true,
           "paginationType": "NONE",
           "pluginSpecifiedTemplates": [
@@ -28760,7 +28760,7 @@
       },
       "unpublishedAction": {
         "actionConfiguration": {
-          "body": "SELECT storage_location_name\nFROM public.issue19_release_storage_locations(\n  {{ appsmith.user.email }},\n  NULLIF({{ this.params.member_id }}::text, '')::uuid,\n  NULLIF({{ this.params.practitioner_person_id }}::text, '')::uuid\n);",
+          "body": "SELECT storage_location_name\nFROM public.issue19_release_storage_locations(\n  {{ appsmith.user.email }},\n  NULLIF(NULLIF({{ this.params.member_id }}::text, ''), 'null')::uuid,\n  NULLIF(NULLIF({{ this.params.practitioner_person_id }}::text, ''), 'null')::uuid\n);\n",
           "encodeParamsToggle": true,
           "paginationType": "NONE",
           "pluginSpecifiedTemplates": [
@@ -28991,7 +28991,7 @@
       "pluginType": "DB",
       "publishedAction": {
         "actionConfiguration": {
-          "body": "SELECT\n  member_agreement_id::text AS member_agreement_id,\n  agreement_template_id::text AS agreement_template_id,\n  signed_at,template_name,template_version,template_active,\n  agreement_status AS status,signature_method,eligibility_basis\nFROM public.issue19_sacrament_release_agreement(\n  {{ this.params.member_id }}::uuid\n);",
+          "body": "SELECT\n  member_agreement_id::text AS member_agreement_id,\n  agreement_template_id::text AS agreement_template_id,\n  signed_at,template_name,template_version,template_active,\n  agreement_status AS status,signature_method,eligibility_basis\nFROM public.issue19_sacrament_release_agreement(\n  NULLIF(NULLIF({{ this.params.member_id }}::text, ''), 'null')::uuid\n)\nWHERE public.application_member_access(\n  {{ appsmith.user.email }},\n  NULLIF(NULLIF({{ this.params.member_id }}::text, ''), 'null')::uuid,\n  false\n);\n",
           "encodeParamsToggle": true,
           "paginationType": "NONE",
           "pluginSpecifiedTemplates": [
@@ -29020,7 +29020,7 @@
       },
       "unpublishedAction": {
         "actionConfiguration": {
-          "body": "SELECT\n  member_agreement_id::text AS member_agreement_id,\n  agreement_template_id::text AS agreement_template_id,\n  signed_at,template_name,template_version,template_active,\n  agreement_status AS status,signature_method,eligibility_basis\nFROM public.issue19_sacrament_release_agreement(\n  {{ this.params.member_id }}::uuid\n);",
+          "body": "SELECT\n  member_agreement_id::text AS member_agreement_id,\n  agreement_template_id::text AS agreement_template_id,\n  signed_at,template_name,template_version,template_active,\n  agreement_status AS status,signature_method,eligibility_basis\nFROM public.issue19_sacrament_release_agreement(\n  NULLIF(NULLIF({{ this.params.member_id }}::text, ''), 'null')::uuid\n)\nWHERE public.application_member_access(\n  {{ appsmith.user.email }},\n  NULLIF(NULLIF({{ this.params.member_id }}::text, ''), 'null')::uuid,\n  false\n);\n",
           "encodeParamsToggle": true,
           "paginationType": "NONE",
           "pluginSpecifiedTemplates": [
@@ -29056,7 +29056,7 @@
       "pluginType": "DB",
       "publishedAction": {
         "actionConfiguration": {
-          "body": "SELECT\n  practitioner_person_id AS member_id,\n  practitioner_person_id,\n  display_name,\n  first_name,\n  last_name,\n  account_email AS email,\n  legacy_member_id,\n  is_current_actor\nFROM public.issue19_release_practitioners(\n  {{ appsmith.user.email }},\n  NULLIF({{ this.params.member_id }}::text, '')::uuid\n);",
+          "body": "SELECT\n  practitioner_person_id AS member_id,\n  practitioner_person_id,\n  display_name,\n  first_name,\n  last_name,\n  account_email AS email,\n  legacy_member_id,\n  is_current_actor\nFROM public.issue19_release_practitioners(\n  {{ appsmith.user.email }},\n  NULLIF(NULLIF({{ this.params.member_id }}::text, ''), 'null')::uuid\n);\n",
           "encodeParamsToggle": true,
           "paginationType": "NONE",
           "pluginSpecifiedTemplates": [
@@ -29085,7 +29085,7 @@
       },
       "unpublishedAction": {
         "actionConfiguration": {
-          "body": "SELECT\n  practitioner_person_id AS member_id,\n  practitioner_person_id,\n  display_name,\n  first_name,\n  last_name,\n  account_email AS email,\n  legacy_member_id,\n  is_current_actor\nFROM public.issue19_release_practitioners(\n  {{ appsmith.user.email }},\n  NULLIF({{ this.params.member_id }}::text, '')::uuid\n);",
+          "body": "SELECT\n  practitioner_person_id AS member_id,\n  practitioner_person_id,\n  display_name,\n  first_name,\n  last_name,\n  account_email AS email,\n  legacy_member_id,\n  is_current_actor\nFROM public.issue19_release_practitioners(\n  {{ appsmith.user.email }},\n  NULLIF(NULLIF({{ this.params.member_id }}::text, ''), 'null')::uuid\n);\n",
           "encodeParamsToggle": true,
           "paginationType": "NONE",
           "pluginSpecifiedTemplates": [
