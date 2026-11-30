@@ -27,3 +27,10 @@ its failed trace is retained. A subsequent fresh-context run passed all six
 checks. The checked-in probe uses a longer option-readiness wait and adds explicit
 datasource/capacity-shape validation. Record its exact revision and native result
 separately before claiming this checked-in version passed.
+
+Published initial revision eb353bc passed its six checks on Test3. A separate
+private repeat exposed a locator issue: clicking the widget's outer area sometimes
+left the dropdown closed. The probe now clicks the visible current selector text,
+using the placeholder already verified by the initial native browser suite, then
+the prior selection's exact label on subsequent choices. Record fresh runs of this
+revision before claiming repeated reliability.

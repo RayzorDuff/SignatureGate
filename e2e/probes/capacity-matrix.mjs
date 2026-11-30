@@ -67,7 +67,9 @@ try {
   await expect(page.getByRole('button',{name:'Record Cash Donation',exact:true})).toBeVisible();
   const widget=page.locator('[data-widgetname-cy="selDonationMember"]');
   for(let i=0;i<labels.length;i++) {
-    await widget.click();const option=page.getByText(labels[i],{exact:true});
+    const currentLabel=i===0?'Select Contributor, Participant, or Anonymous cash donor':labels[i-1];
+    await widget.getByText(currentLabel,{exact:true}).click();
+    const option=page.getByText(labels[i],{exact:true});
     await expect(option).toBeVisible({timeout:30000});await expect(option).toHaveCount(1);
     await expect(page.getByText('Synthetic CapacityDual Person (Participant; creates Contributor capacity)',{exact:true})).toHaveCount(0);
     await option.click();await expect(widget).toContainText(labels[i]);
