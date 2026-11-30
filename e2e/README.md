@@ -106,12 +106,22 @@ The manually dispatched appsmith-harness-contracts workflow deliberately has no
 pull_request/release trigger and does not execute browsers. Browser CI adoption
 requires a subsequent decision after several repeatable real-server runs.
 
-Open gates for #27: actual login/navigation/cash POC; reviewer-denied page with
-retained navigation; practitioner assigned-member readonly donation history;
-contributor-vs-member capacity lists; location scoping; dual-capacity case; backend
-permission assertions for every prohibited mutation; repeated reset/run reliability
-and privacy-reviewed failure artifacts. No v1.2.0 acceptance checkbox is completed
-by this foundation.
+Test3 now has two clean reset/full-Playwright runs on the original private clone,
+reviewer navigation denials, and separately imported revised-artifact capacity and
+practitioner repeats. The latest scoped artifact at e3c56533 has SHA256
+ee26d58474d845ea295d71379fd4923da45fb8ae80160fc53825d86ef7e41370;
+source 9892be1b1b5615dde94efe011ce570ed73509618. It passed two six-check capacity
+runs, two eleven-check practitioner runs, eight administrative boundaries and five
+actual location/agreement browser scope checks. The three release query corrections
+are Appsmith PR23, stacked on anonymous binding PR22. Earlier literal-null SQL errors
+and missing-source-name/import/selector failures remain preserved as failures.
+
+The named artifact's two UI audit writes verified separate reviewer/practitioner
+emails and person IDs with exact donation/audit counts. The audit probe now selects
+separate fixed named/scoped fixture notes from the allowlisted app identity, preserving
+earlier proof and refusing replay in either variant. Fresh scoped actor proof and
+final inspection of failure traces/screenshots/reports and documented setup/reset
+remain acceptance checks before issue 27 closure. No browser CI release gate is added.
 
 MushroomProcess follow-up remains gated on that proof. Reuse guard/marker/reset,
 semantic locators, role fixtures, egress controls, private artifacts and backend

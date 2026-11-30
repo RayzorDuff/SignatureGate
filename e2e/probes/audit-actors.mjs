@@ -15,11 +15,13 @@ const reviewed=JSON.parse(await fs.readFile(new URL('../selectors.test3.json',im
 const reviewer=await read('appsmith-credentials.json'),practitioner=await read('practitioner-credentials.json');
 if(reviewer.reviewer!=='reviewer@example.com'||practitioner.username!=='practitioner@example.com'||practitioner.created!==true)
   throw Error('Fixed synthetic accounts required');
+// Separate fixed notes preserve earlier named-artifact evidence and reject replay.
+const exportKind=app.name==='SignatureGate PR52 Scoped E2E'?'scoped':'named';
 const cases=[
  {actor:reviewer.reviewer,password:reviewer.reviewerPassword,person:'27000000-0000-4000-8000-000000000001',
-  label:'Anonymous cash donor',cents:141,note:'SignatureGate PR52 named export reviewer audit fixture',kind:'anonymous'},
+  label:'Anonymous cash donor',cents:141,note:`SignatureGate PR52 ${exportKind} export reviewer audit fixture`,kind:'anonymous'},
  {actor:practitioner.username,password:practitioner.password,person:'27000000-0000-4000-8000-000000000002',
-  label:'Synthetic assigned participant (Contributor and Participant)',cents:143,note:'SignatureGate PR52 named export practitioner audit fixture',kind:'identified'},
+  label:'Synthetic assigned participant (Contributor and Participant)',cents:143,note:`SignatureGate PR52 ${exportKind} export practitioner audit fixture`,kind:'identified'},
 ];
 const out=path.join(base,'audit-actors-'+Date.now());await fs.mkdir(out,{mode:0o700});
 const result={scope:'Two synthetic browser cash entries and individual audit actors',checks:{}};
