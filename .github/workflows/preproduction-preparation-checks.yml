@@ -28,6 +28,16 @@ jobs:
           python3 scripts/validate_upgrade_manifest.py releases/v1.2.0/UPGRADE_MANIFEST_DRAFT.json
           python3 scripts/test_upgrade_manifest.py
           python3 scripts/test_protected_upgrade_evidence.py
+  appsmith-export-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Check export pins, preservation and source isolation
         run: |
           node scripts/test-prepare-appsmith-release-export.mjs

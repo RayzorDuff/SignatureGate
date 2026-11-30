@@ -1,6 +1,12 @@
 name: Regenerate Appsmith export
 
 on:
+  push:
+    branches: ['work/test3-export-sync']
+    paths:
+      - 'scripts/prepare-appsmith-release-export.mjs'
+      - 'scripts/test-prepare-appsmith-release-export.mjs'
+      - '.github/workflows/regenerate-appsmith-export.yml'
   workflow_dispatch:
     inputs:
       appsmith_ref:
@@ -15,6 +21,7 @@ permissions:
 
 jobs:
   regenerate:
+    if: github.ref == 'refs/heads/work/test3-export-sync'
     runs-on: ubuntu-latest
     steps:
       - name: Check out SignatureGate
@@ -24,14 +31,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: RayzorDuff/SignatureGate-Appsmith
-          ref: ${{ inputs.appsmith_ref }}
+          ref: ${{ inputs.appsmith_ref || 'f1e7b0afc0c4c0d9ab43a93921d6729869255fc5' }}
           path: .appsmith-source
 
       - name: Check out production Appsmith descriptor baseline
         uses: actions/checkout@v4
         with:
           repository: RayzorDuff/SignatureGate-Appsmith
-          ref: ${{ inputs.production_descriptor_sha }}
+          ref: ${{ inputs.production_descriptor_sha || '8497c9aee48dcc640854db693b1954c05e457b1d' }}
           path: .appsmith-production
 
       - name: Set up Node
@@ -41,8 +48,8 @@ jobs:
 
       - name: Regenerate monolithic Appsmith export
         env:
-          APP_SOURCE_SHA: ${{ inputs.appsmith_ref }}
-          APP_DESCRIPTOR_SHA: ${{ inputs.production_descriptor_sha }}
+          APP_SOURCE_SHA: ${{ inputs.appsmith_ref || 'f1e7b0afc0c4c0d9ab43a93921d6729869255fc5' }}
+          APP_DESCRIPTOR_SHA: ${{ inputs.production_descriptor_sha || '8497c9aee48dcc640854db693b1954c05e457b1d' }}
         run: |
           node scripts/prepare-appsmith-release-export.mjs \
             --source .appsmith-source \
