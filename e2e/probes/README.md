@@ -34,3 +34,20 @@ left the dropdown closed. The probe now clicks the visible current selector text
 using the placeholder already verified by the initial native browser suite, then
 the prior selection's exact label on subsequent choices. Record fresh runs of this
 revision before claiming repeated reliability.
+
+## Practitioner matrix
+
+`node e2e/probes/practitioner-matrix.mjs` requires the separate native synthetic
+practitioner setup receipt and private credential file. It creates no accounts or
+grants. It verifies the app/datasource and seeded practitioner/member/location
+scope, retains two marked synthetic history donations using a synthetic provider,
+and checks four forbidden backend mutations under rollback. The original accepted
+137-cent cash fixture must remain present.
+
+The browser signs in freshly as practitioner, checks assigned history and an
+unrelated direct link, excludes anonymous/unrelated donor choices and requires
+history review/reassignment controls to be unavailable. It submits no donations
+or review actions and verifies stable donation/audit state after fixture setup.
+Location scope here is backend proof; it does not claim release-page browser or
+MushroomProcess integration acceptance. This probe awaits exact native runtime
+verification. Keep all credentials, failure text and traces private.
