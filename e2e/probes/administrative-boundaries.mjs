@@ -33,6 +33,10 @@ try {
   await db.query("INSERT INTO person_roles(person_id,role_key,assigned_by) VALUES($1,'directory_manager','test3_administrative_boundary') ON CONFLICT DO NOTHING",[person]);
   const roles=(await db.query('SELECT role_key FROM person_roles WHERE person_id=$1 ORDER BY role_key',[person])).rows;
   if(roles.length!==1||roles[0].role_key!=='directory_manager')throw Error('Directory-only role fixture differs');
+  await db.query("INSERT INTO terminology_concepts(concept_key,concept_kind,description) VALUES('synthetic_admin_scope','workflow','Synthetic administrative boundary fixture') ON CONFLICT DO NOTHING");
+  await db.query("INSERT INTO organization_terminology(concept_key,singular_label,plural_label,short_label,updated_by) VALUES('synthetic_admin_scope','Synthetic administration','Synthetic administrations','Synthetic','test3_administrative_boundary') ON CONFLICT DO NOTHING");
+  const termFixture=(await db.query("SELECT t.description,o.updated_by FROM terminology_concepts t JOIN organization_terminology o USING(concept_key) WHERE concept_key='synthetic_admin_scope'")).rows[0];
+  if(termFixture?.description!=='Synthetic administrative boundary fixture'||termFixture.updated_by!=='test3_administrative_boundary')throw Error('Reserved terminology fixture differs');
   await db.query('COMMIT');result.checks.reservedDirectoryOnlyFixture=true;
  }catch(error){await db.query('ROLLBACK');throw error;}finally{await db.end();}
  const before=await snapshot();
@@ -41,7 +45,7 @@ try {
  const transaction=await connection();
  try {
   const sql="SELECT issue20_set_organization_terminology($1,$2,'Synthetic scope proof','Synthetic scope proofs','Scope',true,'Synthetic rollback proof')";
-  const concept=(await query('SELECT concept_key FROM organization_terminology ORDER BY concept_key LIMIT 1'))[0].concept_key;
+  const concept='synthetic_admin_scope';
   for(const actor of [credentials.reviewer,practitioner.username]) {
    await transaction.db.query('BEGIN');let denied=false;
    try{await transaction.db.query(sql,[actor,concept]);}catch(error){denied=error.message==='Directory manager permission required';}
