@@ -1,0 +1,29 @@
+# Additional native acceptance
+
+Run `node e2e/probes/capacity-matrix.mjs` after the existing private E2E setup and
+reviewer sign-in, with the same guarded E2E database/browser variables,
+`E2E_SETUP_DIRECTORY`, and verified local jsPDF asset. Install the repository's
+pinned E2E dependencies first. This is a separate probe, not an additional claim
+about the two-test clean-reset suite or automated browser CI.
+
+It verifies the actual private app and dedicated datasource, uses the existing
+synthetic database marker, creates three exact artificial identities under an
+advisory lock, checks their contributor/participant capacities, then opens the
+real selector in a fresh reviewer browser. It checks distinct contributor-only,
+participant-only and dual-capacity options, no dual-person participant duplicate,
+and stable donation/audit counts. No donation is submitted and no access is granted.
+
+The three marked synthetic fixtures remain for review. Reuse requires exact
+reserved identities and capacity shapes; partial/conflicting fixtures fail closed.
+This does not reset the database or remove the original cash test. A subsequent
+explicit dedicated full reset naturally removes these fixtures.
+
+Reports, traces and error text are private under the setup directory with umask
+077. They may contain sessions and synthetic data and must not be uploaded or
+committed. Only sanitized acceptance summaries belong in issues or documentation.
+
+The initial native equivalent probe missed an option with a five-second timeout;
+its failed trace is retained. A subsequent fresh-context run passed all six
+checks. The checked-in probe uses a longer option-readiness wait and adds explicit
+datasource/capacity-shape validation. Record its exact revision and native result
+separately before claiming this checked-in version passed.
