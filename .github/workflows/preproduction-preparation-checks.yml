@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Immutable November 10 planning-source objects required.
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -25,8 +27,8 @@ jobs:
           python-version: '3.12'
       - name: Check candidate manifest and protected evidence failure cases
         run: |
-          python3 scripts/validate_upgrade_manifest.py releases/v1.2.0/UPGRADE_MANIFEST_DRAFT.json
-          python3 scripts/test_upgrade_manifest.py
+          python3 scripts/validate_historical_upgrade_manifest.py
+          python3 scripts/test_historical_upgrade_manifest.py
           python3 scripts/test_protected_upgrade_evidence.py
   appsmith-export-contracts:
     runs-on: ubuntu-latest
