@@ -56,6 +56,10 @@ try {
       await db.query("INSERT INTO contributors(contributor_id,person_id,contributor_type,status,source) VALUES($1,$2,'individual','active','test3_practitioner_matrix') ON CONFLICT(contributor_id) DO NOTHING",[contributors[i],members[i]]);
       const contributor=(await db.query('SELECT person_id,source,status FROM contributors WHERE contributor_id=$1',[contributors[i]])).rows[0];
       if(contributor.person_id!==members[i]||contributor.source!=='test3_practitioner_matrix'||contributor.status!=='active')throw Error('Reserved contributor fixture differs');
+      const linkId='27400000-0000-4000-8000-00000000002'+(i+3);
+      await db.query("INSERT INTO contributor_member_links(contributor_member_link_id,contributor_id,member_id,status,link_reason) VALUES($1,$2,$3,'active','Synthetic practitioner history fixture') ON CONFLICT(contributor_member_link_id) DO NOTHING",[linkId,contributors[i],members[i]]);
+      const links=(await db.query("SELECT member_id,link_reason FROM contributor_member_links WHERE contributor_id=$1 AND status='active'",[contributors[i]])).rows;
+      if(links.length!==1||links[0].member_id!==members[i]||links[0].link_reason!=='Synthetic practitioner history fixture')throw Error('Reserved contributor/member link differs');
       await db.query("INSERT INTO donations(donation_id,contributor_id,member_id,donor_kind,provider,provider_reference,amount_cents,currency,donated_at,notes,status) VALUES($1,$2,$3,'identified','synthetic_e2e',$4,$5,'USD',now(),$6,'pending_review') ON CONFLICT(donation_id) DO NOTHING",[donations[i],contributors[i],members[i],'test3-practitioner-'+i,i===0?151:999,notes[i]]);
       const donation=(await db.query('SELECT contributor_id,member_id,provider,amount_cents,notes,status FROM donations WHERE donation_id=$1',[donations[i]])).rows[0];
       if(donation.contributor_id!==contributors[i]||donation.member_id!==members[i]||donation.provider!=='synthetic_e2e'||donation.amount_cents!==(i===0?151:999)||donation.notes!==notes[i]||donation.status!=='pending_review')throw Error('Reserved donation fixture differs');
