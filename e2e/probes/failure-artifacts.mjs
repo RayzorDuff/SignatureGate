@@ -49,7 +49,9 @@ test('Intentional synthetic read-only reporter acceptance failure',async({page,c
 const run=spawnSync(process.execPath,[path.join(root,'node_modules/@playwright/test/cli.js'),'test','--config',config],{cwd:root,env:process.env,encoding:'utf8'});
 await fs.writeFile(path.join(out,'private-runner.log'),(run.stdout||'')+(run.stderr||''));
 const report=JSON.parse(await fs.readFile(path.join(out,'results.json'),'utf8'));
-const walk=async dir=>{let files=[];for(const e of await fs.readdir(dir,{withFileTypes:true})){const p=path.join(dir,e.name);files.push(...(e.isDirectory()?await walk(p):[p]));}return files;};
+// Reporters can copy assets with explicit modes despite the inherited umask.
+// The outer directory is already private; make every nested artifact owner-only.
+const walk=async dir=>{await fs.chmod(dir,0o700);let files=[];for(const e of await fs.readdir(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())files.push(...await walk(p));else{await fs.chmod(p,0o600);files.push(p);}}return files;};
 const files=await walk(out),after=await counts();
 const checks={
  intentionalFailureRecorded:run.status===1&&report.stats.unexpected===1&&report.stats.flaky===0,
