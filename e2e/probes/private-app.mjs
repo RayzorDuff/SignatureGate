@@ -1,6 +1,7 @@
 const identities=new Map([
   ['SignatureGate E2E','signaturegate-e2e'],
   ['SignatureGate PR52 Named E2E','signaturegate-pr52-named-e2e'],
+  ['SignatureGate PR52 Scoped E2E','signaturegate-pr52-scoped-e2e'],
 ]);
 
 export function privateApp(app,target) {

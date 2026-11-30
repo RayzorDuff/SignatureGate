@@ -19,9 +19,11 @@ const actions=(await read('private-actions-response.json')).data;
 const matches=actions.filter(a=>a.pageId===release?.id&&a.name==='qAccessibleStorageLocations');
 if(!release||matches.length!==1)throw Error('Expected native imported release/location query');
 const action=matches[0];
+const agreementActions=actions.filter(a=>a.pageId===release.id&&a.name==='qGateCheckAgreement');
+if(agreementActions.length!==1)throw Error('Expected native scoped agreement query');
 const out=path.join(base,'location-scope-'+Date.now());await fs.mkdir(out,{mode:0o700});
 const result={scope:'Actual synthetic release page: assigned/unrelated location query; no release or provider',checks:{}};
-const counts=async()=> (await query('SELECT (SELECT count(*)::int FROM releases) releases,(SELECT count(*)::int FROM donations) donations,(SELECT count(*)::int FROM audit_log) audits'))[0];
+const counts=async()=> (await query('SELECT (SELECT count(*)::int FROM releases) releases,(SELECT count(*)::int FROM member_agreements) agreements,(SELECT count(*)::int FROM donations) donations,(SELECT count(*)::int FROM audit_log) audits'))[0];
 let browser,context;
 try {
  const before=await counts();browser=await chromium.launch();
@@ -36,11 +38,17 @@ try {
    if(!response.url().includes('/actions/execute'))return false;
    return executedActionId(response.request().postData())===action.id;
   },{timeout:45000});
+  const agreementPromise=page.waitForResponse(response=>response.url().includes('/actions/execute')&&executedActionId(response.request().postData())===agreementActions[0].id,{timeout:45000});
   await page.goto(target.origin+'/app/'+app.slug+'/'+release.slug+'-'+release.id+'?member_id='+member);
   const response=await responsePromise;const payload=await response.json();await fs.writeFile(path.join(out,'private-'+kind+'-query.json'),JSON.stringify(payload));
-  let rows=payload.data?.body;if(typeof rows==='string')rows=JSON.parse(rows);
-  if(response.status()!==200)throw Error('Native location query HTTP failure');
+  if(response.status()!==200||payload.data?.isExecutionSuccess!==true)throw Error('Native location query execution failed; preserve private response');
+  let rows=payload.data.body;if(typeof rows==='string')rows=JSON.parse(rows);
   expect(rows).toEqual(expected);result.checks[kind+'BrowserLocationScope']=true;
+  const agreementResponse=await agreementPromise;const agreementPayload=await agreementResponse.json();await fs.writeFile(path.join(out,'private-'+kind+'-agreement.json'),JSON.stringify(agreementPayload));
+  if(agreementResponse.status()!==200||agreementPayload.data?.isExecutionSuccess!==true)throw Error('Native agreement query execution failed');
+  let agreements=agreementPayload.data.body;if(typeof agreements==='string')agreements=JSON.parse(agreements);
+  if(kind==='assigned')expect(agreements.map(a=>a.member_agreement_id)).toEqual(['27600000-0000-4000-8000-000000000013']);else expect(agreements).toEqual([]);
+  result.checks[kind+'BrowserAgreementScope']=true;
   await expect(page.locator('[data-widgetname-cy="navMenuPeople"]')).toBeVisible();
   await context.tracing.stop({path:path.join(out,'private-'+kind+'-trace.zip')});await context.close();context=null;
  }

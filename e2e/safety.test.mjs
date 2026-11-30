@@ -10,6 +10,7 @@ test('refuse production, generic test, remote host and connection overrides',()=
 test('browser requires dedicated clone and test origin',()=>{
   browserTarget({E2E_APPSMITH_URL:'http://127.0.0.1:8081/',E2E_APP_PATH:'/app/signaturegate-e2e/donations-test'});
   browserTarget({E2E_APPSMITH_URL:'http://127.0.0.1:8081/',E2E_APP_PATH:'/app/signaturegate-pr52-named-e2e/contributor-functions-test'});
+  browserTarget({E2E_APPSMITH_URL:'http://127.0.0.1:8081/',E2E_APP_PATH:'/app/signaturegate-pr52-scoped-e2e/contributor-functions-test'});
   for(const origin of ['https://appsmith.danks.store/','https://user:secret@appsmith-test.danks.store/','https://45.33.107.185/'])
     assert.throws(()=>browserTarget({E2E_APPSMITH_URL:origin,E2E_APP_PATH:'/app/signaturegate-e2e/test'}));
   assert.throws(()=>browserTarget({E2E_APPSMITH_URL:'https://appsmith-test.danks.store/',E2E_APP_PATH:'/app/production/test'}));
