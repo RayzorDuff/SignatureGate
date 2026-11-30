@@ -25,6 +25,9 @@ try {
  const first=fs.readFileSync(output), record=fs.readFileSync(provenance);
  result=run();assert.equal(result.status,0,result.stderr);assert.deepEqual(fs.readFileSync(output),first);assert.deepEqual(fs.readFileSync(provenance),record);
  const x=JSON.parse(record);assert.equal(x.sourceCommit,sha);assert.equal(x.productionDescriptorCommit,prodSHA);assert.equal(x.runtimeVerified,false);
+ assert.equal(JSON.parse(first).exportedApplication.name,'Rooted Psyche Membership Ops');
+ assert.equal(x.applicationName,'Rooted Psyche Membership Ops');
+ assert.equal(JSON.parse(fs.readFileSync(path.join(source,'application.json'))).name,undefined);
  assert.equal(git(source,'status','--porcelain'),'');assert.ok(fs.existsSync(path.join(source,'datasources/signaturegate-postgres-test.json')));
  for(const flag of ['--source-sha','--production-source-sha']) {
   const bad=[...args];bad[bad.indexOf(flag)+1]='master';assert.notEqual(run(bad).status,0);
