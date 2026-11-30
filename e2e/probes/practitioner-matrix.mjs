@@ -4,6 +4,7 @@ import {chromium,expect,request} from '@playwright/test';
 import {isolate,query} from '../helpers.mjs';
 import {check,connection} from '../database.mjs';
 import {browserTarget} from '../safety.mjs';
+import {privateApp} from './private-app.mjs';
 
 process.umask(0o077);
 const target=browserTarget();
@@ -11,8 +12,8 @@ if(!process.env.E2E_SETUP_DIRECTORY)throw Error('Private setup directory require
 const base=path.resolve(process.env.E2E_SETUP_DIRECTORY);
 const read=async name=>JSON.parse(await fs.readFile(path.join(base,name),'utf8'));
 const app=await read('application.json'),credentials=await read('practitioner-credentials.json');
-if(app.name!=='SignatureGate E2E'||app.isPublic!==false||app.slug!=='signaturegate-e2e'||
-   credentials.username!=='practitioner@example.com'||credentials.created!==true)
+privateApp(app,target);
+if(credentials.username!=='practitioner@example.com'||credentials.created!==true)
   throw Error('Expected provisioned private synthetic practitioner');
 if((await read('practitioner-setup-result.json')).passed!==true)throw Error('Practitioner setup receipt required');
 await check();

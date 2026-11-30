@@ -5,14 +5,14 @@ import {chromium,expect,request} from '@playwright/test';
 import {isolate,query} from '../helpers.mjs';
 import {connection,check} from '../database.mjs';
 import {browserTarget} from '../safety.mjs';
+import {privateApp} from './private-app.mjs';
 
 process.umask(0o077);
 const target=browserTarget();
 const base=path.resolve(process.env.E2E_SETUP_DIRECTORY || '');
 if(!process.env.E2E_SETUP_DIRECTORY)throw Error('Private setup directory required');
 const app=JSON.parse(await fs.readFile(path.join(base,'application.json'),'utf8'));
-if(app.name!=='SignatureGate E2E'||app.isPublic!==false||app.slug!=='signaturegate-e2e')
-  throw Error('Wrong private synthetic app');
+privateApp(app,target);
 await check();
 const out=path.join(base,'capacity-matrix-'+Date.now());await fs.mkdir(out,{mode:0o700});
 const result={scope:'Synthetic capacity fixtures, actual reviewer UI, no cash submit or reset',checks:{}};
