@@ -140,3 +140,24 @@ verified local bytes. Other external HTTP and WebSocket destinations remain
 blocked. Missing assets retain the existing fail-closed behavior; wrong bytes
 fail before navigation. Library caching and native provisioning are setup evidence,
 not successful donation/browser acceptance.
+
+### Native Test3 selectors and source prerequisite
+
+`selectors.test3.json` records controls reviewed on the actual private v2.4.2 app.
+Set E2E_SELECTORS_FILE to that file and E2E_SELECTORS_REVIEWED=1 after checking the
+same clone. Use its Contributor Functions route as E2E_APP_PATH. Input controls
+are scoped by native widget identity because their rendered labels do not give
+unique accessible names; this avoids confusing amount/notes with table pagination.
+The submit widget's visible wrapper handles pointer events around the inner
+button. Click the reviewed widget wrapper without forcing events or changing DOM.
+The exact Anonymous cash donor option is distinct from similarly named people.
+
+SignatureGate-Appsmith PR #22 fixes defaultOptionValue discarding __anonymous__
+after storeValue. Its failing-before/passing-after regression covers reviewer,
+denied, missing and stale-account cases. Apply that reviewed source when preparing
+an import; the existing generated export requires synchronization with that source
+before a fresh import. The isolated Test3 app received just this binding through
+its native layout API, retaining its private identity and datasource. Both keyboard
+and ordinary widget-pointer proof produced the expected anonymous pending-review
+record and one audit row with success feedback. These focused proofs do not close
+the broader role matrix, repeated-reset or failure-artifact acceptance gates.

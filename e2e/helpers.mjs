@@ -7,9 +7,21 @@ export async function selectors() {
   return JSON.parse(await fs.readFile(process.env.E2E_SELECTORS_FILE,'utf8'));
 }
 export function locate(page,descriptor) {
-  if(descriptor.label)return page.getByLabel(descriptor.label,{exact:true});
-  if(descriptor.role && descriptor.name)return page.getByRole(descriptor.role,{name:descriptor.name,exact:true});
-  throw new Error('Only reviewed semantic role/name or label locators accepted');
+  let scope=page;
+  if(descriptor.widget) {
+    if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(descriptor.widget))throw new Error('Invalid reviewed widget identity');
+    scope=page.locator('[data-widgetname-cy="'+descriptor.widget+'"]');
+  }
+  if(descriptor.label)return scope.getByLabel(descriptor.label,{exact:true});
+  if(descriptor.placeholder)return scope.getByPlaceholder(descriptor.placeholder,{exact:true});
+  if(descriptor.text)return scope.getByText(descriptor.text,{exact:true});
+  if(descriptor.textPrefix) {
+    const escaped=descriptor.textPrefix.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    return scope.getByText(new RegExp('^'+escaped));
+  }
+  if(descriptor.role && typeof descriptor.name==='string')return scope.getByRole(descriptor.role,{name:descriptor.name,exact:true});
+  if(descriptor.widget)return scope;
+  throw new Error('Only reviewed widget, semantic role/name, exact text, placeholder or label locators accepted');
 }
 export async function isolate(context) {
   const {origin}=browserTarget();

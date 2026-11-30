@@ -16,6 +16,7 @@ export default async function setup() {
     await locate(page,s.loginEmail).fill('reviewer@example.com');
     await locate(page,s.loginPassword).fill(process.env.E2E_REVIEWER_PASSWORD);
     await locate(page,s.loginSubmit).click();
+    await page.waitForURL(url=>!url.pathname.includes('/user/login'),{timeout:20000});
     await page.goto(target.origin+target.app);await locate(page,s.applicationReady).waitFor({state:'visible'});
     await context.storageState({path:'.auth/reviewer.json'});
   } finally {await context.close();await browser.close();}
