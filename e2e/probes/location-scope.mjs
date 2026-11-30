@@ -6,6 +6,7 @@ import {browserTarget} from '../safety.mjs';
 import {check} from '../database.mjs';
 import {query,isolate} from '../helpers.mjs';
 import {privateApp} from './private-app.mjs';
+import {executedActionId} from './execution-request.mjs';
 process.umask(0o077);
 const target=browserTarget(),base=process.env.E2E_SETUP_DIRECTORY;
 if(!base)throw Error('Private imported app setup required');
@@ -33,7 +34,7 @@ try {
   await page.getByPlaceholder('Enter your email',{exact:true}).fill(credentials.username);await page.getByPlaceholder('Enter your password',{exact:true}).fill(credentials.password);await page.getByRole('button',{name:'Sign in',exact:true}).click();await expect(page.getByPlaceholder('Enter your password',{exact:true})).toBeHidden({timeout:30000});
   const responsePromise=page.waitForResponse(response=>{
    if(!response.url().includes('/actions/execute'))return false;
-   try{return response.request().postDataJSON()?.actionId===action.id;}catch{return false;}
+   return executedActionId(response.request().postData())===action.id;
   },{timeout:45000});
   await page.goto(target.origin+'/app/'+app.slug+'/'+release.slug+'-'+release.id+'?member_id='+member);
   const response=await responsePromise;const payload=await response.json();await fs.writeFile(path.join(out,'private-'+kind+'-query.json'),JSON.stringify(payload));
