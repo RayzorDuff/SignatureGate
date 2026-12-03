@@ -1,0 +1,5 @@
+
+# Indexed immutable originals retain their exact historical whitespace.
+docs/engineering/archive/source/** -whitespace
+releases/**/engineering/source/** -whitespace
+releases/archive/** -whitespace

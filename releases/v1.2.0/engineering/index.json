@@ -1,0 +1,623 @@
+{
+  "source_revision": "98f6537606e4fd526af449646abe7c61b55245ec",
+  "tag": "v1.2.0",
+  "original_tree": "e1d7889a384aba2326d4e1986c6d34ea970da554",
+  "records": [
+    {
+      "original_path": "releases/v1.2.0/ACCEPTANCE_LEDGER.csv",
+      "archived_path": "releases/v1.2.0/engineering/source/ACCEPTANCE_LEDGER.csv",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "b14afe5ccf0425ac990c8b048b0e2236b751a75fc19e4ce38391e091170ff6d2",
+      "bytes": 81202
+    },
+    {
+      "original_path": "releases/v1.2.0/APP_STARTUP_DIAGNOSTIC.md",
+      "archived_path": "releases/v1.2.0/engineering/source/APP_STARTUP_DIAGNOSTIC.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "4f65c52290f93f21b0004690b5270f386a4f3b284f92a0bbeea337f52524e4bd",
+      "bytes": 6723
+    },
+    {
+      "original_path": "releases/v1.2.0/ATOMIC_INTAKE_AND_TERMINOLOGY_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/ATOMIC_INTAKE_AND_TERMINOLOGY_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "90bf29ab38eb07e2171b327f358fe05fea5a18354096819fa3beb0cb960f8038",
+      "bytes": 7833
+    },
+    {
+      "original_path": "releases/v1.2.0/BRANCH_CONSOLIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/BRANCH_CONSOLIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "90fa9c0720d82c6f1d1bf0f569c2c66db2e02af259fba1cb42db201b76a139b6",
+      "bytes": 4605
+    },
+    {
+      "original_path": "releases/v1.2.0/CANONICAL_REGRESSION_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/CANONICAL_REGRESSION_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "db87a5909fa251a9f0cd9462efa5b6f7f3822c59c06e589cbde109e433c0f3d9",
+      "bytes": 4511
+    },
+    {
+      "original_path": "releases/v1.2.0/CHANGELOG_AUDIT.md",
+      "archived_path": "releases/v1.2.0/engineering/source/CHANGELOG_AUDIT.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "74039f277fce00942ad6d5032532506c4e3fa1174db8f93350e3e97ab709af26",
+      "bytes": 8378
+    },
+    {
+      "original_path": "releases/v1.2.0/CURRENT_MIGRATION_CANDIDATES.md",
+      "archived_path": "releases/v1.2.0/engineering/source/CURRENT_MIGRATION_CANDIDATES.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "e3d5e7645cfe05e48eed99dcc5c6652036810479321ee05a352bb9d84dfb503e",
+      "bytes": 10821
+    },
+    {
+      "original_path": "releases/v1.2.0/DIRECTORY_REVIEW_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/DIRECTORY_REVIEW_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "b9ddcb8c2f2aa85932f6a8a932732c0bb800fb1f13b4d687d787879c9782d965",
+      "bytes": 6521
+    },
+    {
+      "original_path": "releases/v1.2.0/DIRECTORY_STARTUP_REBUILD.md",
+      "archived_path": "releases/v1.2.0/engineering/source/DIRECTORY_STARTUP_REBUILD.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "6a037717c56c60d53b46ebe8b25e2eee365c4d175446371f34df56a76d0bed2d",
+      "bytes": 4742
+    },
+    {
+      "original_path": "releases/v1.2.0/DOCUMENTATION_CONSISTENCY_AUDIT.md",
+      "archived_path": "releases/v1.2.0/engineering/source/DOCUMENTATION_CONSISTENCY_AUDIT.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "5b6c9e4c6f3511d9eafd3612164aed19bcd696e221d31415d5a2965400f5296b",
+      "bytes": 6390
+    },
+    {
+      "original_path": "releases/v1.2.0/ENVIRONMENT_AND_MIGRATIONS.md",
+      "archived_path": "releases/v1.2.0/engineering/source/ENVIRONMENT_AND_MIGRATIONS.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "4cb84f02f26ffb67581e3f1364ea83503cc998d09fc8ae8addbbdda495264b8b",
+      "bytes": 13741
+    },
+    {
+      "original_path": "releases/v1.2.0/FORMER_PARTICIPANT_CONTACT_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/FORMER_PARTICIPANT_CONTACT_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "5867424202f19159d5fa2a3217870302f720355cc38bb21b725c9252268967cd",
+      "bytes": 5418
+    },
+    {
+      "original_path": "releases/v1.2.0/GOOGLE_DRIVE_PAPER_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/GOOGLE_DRIVE_PAPER_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "7194be6cce71901da0512cf5b7ce03e06503dcd7b43e63a97d01329499053065",
+      "bytes": 6687
+    },
+    {
+      "original_path": "releases/v1.2.0/INTAKE_PROGRESS_AND_ACCESS_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/INTAKE_PROGRESS_AND_ACCESS_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "9818f0263886e701e21e51f99da747f4f3e9ccaf214e23de05722e30373dd0ec",
+      "bytes": 5852
+    },
+    {
+      "original_path": "releases/v1.2.0/ISSUE_RELEASE_DISPOSITION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/ISSUE_RELEASE_DISPOSITION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "d81ad47fa63d0c859f7aab66f4c2b13fadc252701efa8236b96f87b267250a21",
+      "bytes": 4483
+    },
+    {
+      "original_path": "releases/v1.2.0/LINODE_VALIDATION_COMMANDS.md",
+      "archived_path": "releases/v1.2.0/engineering/source/LINODE_VALIDATION_COMMANDS.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "f1153d6afc822577ae194a316def7a05b3a8e3bddca60d5312e123aad19ff40a",
+      "bytes": 6843
+    },
+    {
+      "original_path": "releases/v1.2.0/LIVE_EVIDENCE_REVIEW.md",
+      "archived_path": "releases/v1.2.0/engineering/source/LIVE_EVIDENCE_REVIEW.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "68c184893d7a72f17c605d78a534682a8e54d5463142ff1aec076d7a3f825eb1",
+      "bytes": 9263
+    },
+    {
+      "original_path": "releases/v1.2.0/NATIVE_OBJECT_IDENTITY_AND_STARTUP.md",
+      "archived_path": "releases/v1.2.0/engineering/source/NATIVE_OBJECT_IDENTITY_AND_STARTUP.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "4cf2e3ec51075d2163718567a6eec406356ab4ff061799f87a7c725a39fc49dd",
+      "bytes": 7779
+    },
+    {
+      "original_path": "releases/v1.2.0/NATIVE_STARTUP_AND_AGREEMENT_SELECTION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/NATIVE_STARTUP_AND_AGREEMENT_SELECTION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "1b330c4790fd0bc2c39a97bcc7a99d53e743f81188f32ed6e9427bed7ada22a2",
+      "bytes": 6205
+    },
+    {
+      "original_path": "releases/v1.2.0/NAVIGATION_AND_PARTICIPANT_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/NAVIGATION_AND_PARTICIPANT_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "8ed460c02b0072cdf47d5ca20b71cba2889e39e5ded02a3d5988c74daefc88d5",
+      "bytes": 4897
+    },
+    {
+      "original_path": "releases/v1.2.0/NAVIGATION_RUNTIME_REPAIR.md",
+      "archived_path": "releases/v1.2.0/engineering/source/NAVIGATION_RUNTIME_REPAIR.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "b041db056fd1f793295c5b070a98b5ef85d93435ab1a8e0a5ffd2090f6367262",
+      "bytes": 3781
+    },
+    {
+      "original_path": "releases/v1.2.0/NOTES_VALIDATION_COMMANDS.md",
+      "archived_path": "releases/v1.2.0/engineering/source/NOTES_VALIDATION_COMMANDS.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "47f1b3af6fb42d951278dcbb337c9301888104784afae170094394149730b7fb",
+      "bytes": 6242
+    },
+    {
+      "original_path": "releases/v1.2.0/OPERATOR_EVIDENCE_TEMPLATE.md",
+      "archived_path": "releases/v1.2.0/engineering/source/OPERATOR_EVIDENCE_TEMPLATE.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "5b69b37e534a9d0cc2727a0c5f2a441663937a65113840c9d872a56c10fa9a5f",
+      "bytes": 2286
+    },
+    {
+      "original_path": "releases/v1.2.0/PAGE_STARTUP_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/PAGE_STARTUP_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "31ec1339bff4d8d5fe64c44f9c6cc7cb7503fb242bbcdd18e6f271b27e69b279",
+      "bytes": 6245
+    },
+    {
+      "original_path": "releases/v1.2.0/PAPER_AGREEMENT_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/PAPER_AGREEMENT_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "8b5327c0f77a3bb4e413a8871d789da11c11d1a299c8cd7a4a0231c31672c0a6",
+      "bytes": 6656
+    },
+    {
+      "original_path": "releases/v1.2.0/PERMISSION_REVIEW.md",
+      "archived_path": "releases/v1.2.0/engineering/source/PERMISSION_REVIEW.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "3503a3770209e4e41fe72ff785ba0b0aa0f11a072db5d3bc1c5474f3cd7c7eb2",
+      "bytes": 7871
+    },
+    {
+      "original_path": "releases/v1.2.0/PERMISSION_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/PERMISSION_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "eecf515c7dc6b1d69d81c4cbf1485b21a3cfbf3b14fc770d1d4e8eda63687ffc",
+      "bytes": 5687
+    },
+    {
+      "original_path": "releases/v1.2.0/PHASE_1_AUDIT.md",
+      "archived_path": "releases/v1.2.0/engineering/source/PHASE_1_AUDIT.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "e84d58dd100b4bf5a27a34063353a81ffbc06ebb484d1cdbeac1dd597f308989",
+      "bytes": 13703
+    },
+    {
+      "original_path": "releases/v1.2.0/PHASE_1_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/PHASE_1_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "e8377ef5f6fa32b565860e7f9ff68f9a21d10fbe795c16fce930e7378ad104d7",
+      "bytes": 5755
+    },
+    {
+      "original_path": "releases/v1.2.0/PHASE_2_PROGRESS.md",
+      "archived_path": "releases/v1.2.0/engineering/source/PHASE_2_PROGRESS.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "19c3c130001fd98f430681966283053cce42fdffa9e64b7ee25bf6ce09bcf459",
+      "bytes": 47588
+    },
+    {
+      "original_path": "releases/v1.2.0/POSTGRES_INTAKE_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/POSTGRES_INTAKE_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "933c9c3974aef52e111c6f809d9cf9dd2b05d1bd9d70cb454580225c1e624cbb",
+      "bytes": 2414
+    },
+    {
+      "original_path": "releases/v1.2.0/PREPRODUCTION_HANDOFF.md",
+      "archived_path": "releases/v1.2.0/engineering/source/PREPRODUCTION_HANDOFF.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "959d22ef47491ec11f92fd80eff191ce07abf105972b10f697f0f8dac04a5cb9",
+      "bytes": 12445
+    },
+    {
+      "original_path": "releases/v1.2.0/PRESENTATION_AND_INTAKE_RECOVERY.md",
+      "archived_path": "releases/v1.2.0/engineering/source/PRESENTATION_AND_INTAKE_RECOVERY.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "6529b025b587546f25e18436ee263b107bf39e117152f7c9dd7455202c8606b6",
+      "bytes": 7193
+    },
+    {
+      "original_path": "releases/v1.2.0/PRODUCTION_UPGRADE_AND_PROMOTION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/PRODUCTION_UPGRADE_AND_PROMOTION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "f5fb1606fdcfaaaee35d27bc2d84f87c83dba7f681b83755ac29bdcb0f187894",
+      "bytes": 15907
+    },
+    {
+      "original_path": "releases/v1.2.0/PROVIDER_REVIEW_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/PROVIDER_REVIEW_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "0a4eb2b4770236d4da005f94d159a4d41ff3afa8ac0a695f62cdca82d5a47b78",
+      "bytes": 5631
+    },
+    {
+      "original_path": "releases/v1.2.0/README.md",
+      "archived_path": "releases/v1.2.0/engineering/source/README.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "4de22dd187d4d2653b0193c0bb22cdc749a503851ab9faeca9bd1a92d457ffda",
+      "bytes": 6181
+    },
+    {
+      "original_path": "releases/v1.2.0/RELEASE_CANDIDATE.md",
+      "archived_path": "releases/v1.2.0/engineering/source/RELEASE_CANDIDATE.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "ab1bce2c23e50298c0ce8eff387292329c5e33c20bf92b2a348d9b8d1be4ef59",
+      "bytes": 10356
+    },
+    {
+      "original_path": "releases/v1.2.0/RELEASE_NOTES.md",
+      "archived_path": "releases/v1.2.0/engineering/source/RELEASE_NOTES.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "5b6040cf86c5ef7dcc8a6effe631b4db430958c04d036bbed918089302748a5f",
+      "bytes": 7749
+    },
+    {
+      "original_path": "releases/v1.2.0/RELEASE_PLAN.md",
+      "archived_path": "releases/v1.2.0/engineering/source/RELEASE_PLAN.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "aff3ad70ff67f61cb3da2c5aada7c3df7b18906efd86839357b03e5df33c69a8",
+      "bytes": 43137
+    },
+    {
+      "original_path": "releases/v1.2.0/REPORTS_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/REPORTS_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "02d5a3037e0c17b790ca0eed7952975c302d1738ccccae34c4703217e7278aab",
+      "bytes": 5387
+    },
+    {
+      "original_path": "releases/v1.2.0/STATUS.md",
+      "archived_path": "releases/v1.2.0/engineering/source/STATUS.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "87a577813893ebb66f20a33bbf84cfed6558818001b4fd556c3bbf93ec264ca0",
+      "bytes": 17302
+    },
+    {
+      "original_path": "releases/v1.2.0/TEST2_UI_ACCEPTANCE.md",
+      "archived_path": "releases/v1.2.0/engineering/source/TEST2_UI_ACCEPTANCE.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "6dbfcb77d8e579caf78a0d028047e277dafdb028b1eb462618c467596bab8235",
+      "bytes": 27568
+    },
+    {
+      "original_path": "releases/v1.2.0/TEST_CONFIDENCE_AND_MANUAL_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/TEST_CONFIDENCE_AND_MANUAL_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "9aba093d4aa0272247450a141618cf369939cc51ec2e941c1ca528ff21e9b63b",
+      "bytes": 15449
+    },
+    {
+      "original_path": "releases/v1.2.0/UNIFIED_INTAKE_VALIDATION.md",
+      "archived_path": "releases/v1.2.0/engineering/source/UNIFIED_INTAKE_VALIDATION.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "23b4188fe817f413776cc4b14d00813f330fa1f62a9f0032e73a39455ce152f9",
+      "bytes": 6123
+    },
+    {
+      "original_path": "releases/v1.2.0/UPGRADE_MANIFEST_DRAFT.json",
+      "archived_path": "releases/v1.2.0/engineering/source/UPGRADE_MANIFEST_DRAFT.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "5a765f7131e56d62e363e1e8c5f70a0a741da6a7e13eff897c70bc5cfb8e5336",
+      "bytes": 44610
+    },
+    {
+      "original_path": "releases/v1.2.0/UPGRADE_MANIFEST_REVIEW.md",
+      "archived_path": "releases/v1.2.0/engineering/source/UPGRADE_MANIFEST_REVIEW.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "d7dd90d7e318d78373df90fb31f55fbaf0f195b8b18a4fa250faa158b7bf7279",
+      "bytes": 4872
+    },
+    {
+      "original_path": "releases/v1.2.0/audit_source.py",
+      "archived_path": "releases/v1.2.0/engineering/source/audit_source.py",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "dfa36499f0db597126f75329f641a581c6fd802c3ced3f0c8e09c52ff3fd01af",
+      "bytes": 11469
+    },
+    {
+      "original_path": "releases/v1.2.0/capture_database_inventory.sql",
+      "archived_path": "releases/v1.2.0/engineering/source/capture_database_inventory.sql",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "0b6132c44c668075c06c596ea800fdd55c8079dc254f6a9923c05a6ac18a795f",
+      "bytes": 4483
+    },
+    {
+      "original_path": "releases/v1.2.0/capture_effective_definition_review.sql",
+      "archived_path": "releases/v1.2.0/engineering/source/capture_effective_definition_review.sql",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "ff0fead01ef926526f64b3c68085ebefab6b1437e804c9c1e44c2bd8b3d36855",
+      "bytes": 1521
+    },
+    {
+      "original_path": "releases/v1.2.0/capture_integration_configuration.sql",
+      "archived_path": "releases/v1.2.0/engineering/source/capture_integration_configuration.sql",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "943818722acf40ccc0544be49daa051f65b48fbc8ca4e503c41d102af310bc98",
+      "bytes": 1891
+    },
+    {
+      "original_path": "releases/v1.2.0/capture_protected_upgrade_evidence.sql",
+      "archived_path": "releases/v1.2.0/engineering/source/capture_protected_upgrade_evidence.sql",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "f42b5ad3bc9a5d587820b756952d3226e3f54baf9abfad8998aa3cd27d73aacf",
+      "bytes": 4795
+    },
+    {
+      "original_path": "releases/v1.2.0/check_upgrade_invoker_permissions.sql",
+      "archived_path": "releases/v1.2.0/engineering/source/check_upgrade_invoker_permissions.sql",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "377920f5b7180c34a3034a901494c59d1a715377e42cadf182d95ddb892fb233",
+      "bytes": 1881
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/actions.csv",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/actions.csv",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "236f2123e640e868e1d56f12e3a5e9fa8254840fa7f66c00024b0c4b53f355ec",
+      "bytes": 79765
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/application_permissions.csv",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/application_permissions.csv",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "fca90e514b84ecf523d3172622ca925a471eff8ded23e7f2a6d2a5264776e9bc",
+      "bytes": 19260
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/appsmith_master_changes.csv",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/appsmith_master_changes.csv",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "df2a2a4373489e85a0523eb22aa2270a32d677357294458b2aaedc3342a7b701",
+      "bytes": 83367
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/commits_since_v1.1.0.csv",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/commits_since_v1.1.0.csv",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "f020632aaa04110fff60e5fe1e727a293303df8cc4d43653fdbefbfc509dc8bd",
+      "bytes": 19805
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/directory_startup_rebuild_attempt.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/directory_startup_rebuild_attempt.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "37d7952bb637ee0f3d174313f24764881f9f8e4e2d62ef9f38b31e222bed316b",
+      "bytes": 690
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/google_drive_paper_validation.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/google_drive_paper_validation.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "3ad0b2b980551f78853e73910c04bfecb6f4ef732a39c5ba2a5f679bf53ec10e",
+      "bytes": 1950
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/issue_sources.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/issue_sources.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "cc329c5188f5de7cd1a359bc187391074c354c237e9bec47dbb7e7bd718a96ef",
+      "bytes": 7987
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/js_syntax.csv",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/js_syntax.csv",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "fe7fb1a6e6758c6e58c50915c016b33d3bcc47697a99f32d570751cabb494c5c",
+      "bytes": 2400
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/migrations.csv",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/migrations.csv",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "68c56a19c3e271d469638b27cba6fe5a552a291edf85859e9850e181866ea0f1",
+      "bytes": 6043
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/native_startup_agreement_selection.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/native_startup_agreement_selection.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "3e3ecdabbc4ceb5b3355c9a5273800d003858b7a4e659642465ccc4991e2c04e",
+      "bytes": 1685
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/navigation_startup_modes.csv",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/navigation_startup_modes.csv",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "beb0ee989ba199862715baeb1608c49e6afd7fd1424df1cf1119079c9faa1315",
+      "bytes": 925
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/november_10_paper_native_retry.md",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/november_10_paper_native_retry.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "aaa3ae1b2cc1636f0f51133d0cebfbf119e785bb16a38ee37a8a5cdf4a9ad3be",
+      "bytes": 5670
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/november_10_restored_production_migration_rehearsal.md",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/november_10_restored_production_migration_rehearsal.md",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "5aa0c1dee7ff8bf71de7c2527005a9f5990b992af4cca6c85fbe14409b8aeb37",
+      "bytes": 7899
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/november_9_preparation.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/november_9_preparation.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "d04c95bf81d10c691dd51ef26dc226ba10e7115b4a940e45087c3636e131dae0",
+      "bytes": 2901
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/pages.csv",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/pages.csv",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "53c19d5a68332b1136638d9c2fb5ccd4ca6dcb347932a73f9bce4a63ecb105dc",
+      "bytes": 4886
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/paper_upload_validation.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/paper_upload_validation.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "e44d58896d0213acb2aaa505bd34a7b5c0a3c9f0d68f362b493c2d8c7ea16c3b",
+      "bytes": 1768
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/participant_adoption_result.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/participant_adoption_result.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "da6c8f9b10622ba045d2f59dee2a853fcb5a2a0ee33ee1f2c70d8d2d020cc014",
+      "bytes": 487
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/preproduction_completion.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/preproduction_completion.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "b81412964ba3085775eb95d53583d68626d7a9e94865b87c351a95555ce8b992",
+      "bytes": 3527
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/preproduction_integration_pins.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/preproduction_integration_pins.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "8c1c352782e5f2bddb7124079f5d3c90f6063bb760e3af7c1b7d266d98e37d11",
+      "bytes": 30786
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/reporting_validation.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/reporting_validation.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "d49713a13a0b9547b3c54d506c6c36e296d90629a0d8c254f6a4f08106ecfa90",
+      "bytes": 1211
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/rootedops_release_inventory.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/rootedops_release_inventory.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "54ba9430e16919ee9a638b2b1af440d9dc91707a612d28ec1a31fe53d4620eb0",
+      "bytes": 1420
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/routes.csv",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/routes.csv",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "61830dbcf0806d9b0560b1c3a7e5d9f817f99c3390c0c73deb8693abdb1ef32c",
+      "bytes": 1004
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/served_directory_startup.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/served_directory_startup.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "17e8d456f64f7bf284581c815ccc339c372fad1cba9d4d3c571b9ea692c13818",
+      "bytes": 911
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/source_findings.csv",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/source_findings.csv",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "4769aae4abe078c416a2b6f4daf2eff1638f07ee94aba2132cef288bdcd268d9",
+      "bytes": 31
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/source_summary.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/source_summary.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "560d59a2ad1c0755e6ac08de6dd486e1776b50feef3c81f7755e181a60473392",
+      "bytes": 3218
+    },
+    {
+      "original_path": "releases/v1.2.0/evidence/unified_intake_validation.json",
+      "archived_path": "releases/v1.2.0/engineering/source/evidence/unified_intake_validation.json",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "f9c0a1334a4f5f29c0280931ecd1d3326c56c67d9ad0849129c1b6b55f62a94f",
+      "bytes": 1011
+    },
+    {
+      "original_path": "releases/v1.2.0/inspect_appsmith_startup.js",
+      "archived_path": "releases/v1.2.0/engineering/source/inspect_appsmith_startup.js",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "af0c62bdc41c40d52e8e9a6a60605b7bc52b56e501118f17d063bf3210c1c806",
+      "bytes": 6809
+    },
+    {
+      "original_path": "releases/v1.2.0/inspect_cash_reconciliation_test.sh",
+      "archived_path": "releases/v1.2.0/engineering/source/inspect_cash_reconciliation_test.sh",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "08c346f482c93331ce05fa73c5a21669bb92bd104cb549dcb3f07c1357fabdce",
+      "bytes": 1705
+    },
+    {
+      "original_path": "releases/v1.2.0/inspect_cash_reconciliation_test.sql",
+      "archived_path": "releases/v1.2.0/engineering/source/inspect_cash_reconciliation_test.sql",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "d66229d22200503a57af344b79e82f611a4c4e276edfb306aa8ea4a6de40dbbf",
+      "bytes": 1730
+    },
+    {
+      "original_path": "releases/v1.2.0/rebuild_directory_startup.js",
+      "archived_path": "releases/v1.2.0/engineering/source/rebuild_directory_startup.js",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "afed1fe23e1a0ea31473c89f0646425d6d7c75fc64a46366ed3c438acda33fca",
+      "bytes": 579
+    },
+    {
+      "original_path": "releases/v1.2.0/validate_atomic_intake_test.sh",
+      "archived_path": "releases/v1.2.0/engineering/source/validate_atomic_intake_test.sh",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "5b24987ff118e8b31d7d89e31db4b98c7e147e1fc842a0a4cc5001c7eaa56241",
+      "bytes": 1654
+    },
+    {
+      "original_path": "releases/v1.2.0/validate_cash_reconciliation_test.sh",
+      "archived_path": "releases/v1.2.0/engineering/source/validate_cash_reconciliation_test.sh",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "de4aa027a4a9aafedd366f475f1fc775c10f7b3641185d11576a9081537f9e70",
+      "bytes": 1882
+    },
+    {
+      "original_path": "releases/v1.2.0/validate_directory_review_test.sh",
+      "archived_path": "releases/v1.2.0/engineering/source/validate_directory_review_test.sh",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "858c270c0f234d9888a4f110d8aa9e97bc43175f9dc75fbb50c38e053715f9fd",
+      "bytes": 2207
+    },
+    {
+      "original_path": "releases/v1.2.0/validate_navigation_terminology_test.sh",
+      "archived_path": "releases/v1.2.0/engineering/source/validate_navigation_terminology_test.sh",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "171404039ed3a48bdf40e490c3825215829fd20986b98aae53e180fbf6bdbb7e",
+      "bytes": 2256
+    },
+    {
+      "original_path": "releases/v1.2.0/validate_paper_agreement_test.sh",
+      "archived_path": "releases/v1.2.0/engineering/source/validate_paper_agreement_test.sh",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "f78a698ff3af4239b64ed2c7c5e3dc1acc49ce75a4d79e44b4a1005191928dea",
+      "bytes": 2256
+    },
+    {
+      "original_path": "releases/v1.2.0/validate_provider_review_test.sh",
+      "archived_path": "releases/v1.2.0/engineering/source/validate_provider_review_test.sh",
+      "source_commit": "98f6537606e4fd526af449646abe7c61b55245ec",
+      "sha256": "ce8d3a3c48df0c73d0b33d236eb818522b1b3ff17b2e8adf84c67b850b967923",
+      "bytes": 2216
+    }
+  ]
+}

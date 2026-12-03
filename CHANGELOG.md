@@ -1,0 +1,23 @@
+# Changelog
+
+The [complete original changelog](docs/engineering/archive/source/docs/CHANGELOG.md) retains all wording, duplicate historical Unreleased checkpoints and release provenance. This root summary is canonical for current release tooling.
+
+## [Unreleased]
+
+- Reconcile product, installation, operator and technical documentation under one authoritative docs/ tree; preserve originals and remove obsolete active rollout/session copies.
+- Give the significant v1.2.0 milestone progressive human, technical and indexed original-evidence reading levels with byte-preserved tooling/manifest records and updated consumers.
+- Consolidate release announcements, root changelog and documentation-maintenance validation without changing runtime artifacts, versions or published history.
+
+## [v1.3.0] - 2026-12-03
+
+- Stabilize Givebutter address matching/review, paper upload/retention, scoped agreement/practitioner/location and Contributor selection while preserving actor/receipt identity.
+- Restore production-visible storage suggestions; retain broader contributor, routing, ERP/Drive and accessibility limits.
+
+## [v1.2.0] - 2026-11-10
+
+- Establish canonical identity/capacity administration, profiles, guarded Intake/paper evidence, contribution/deposit/reporting and coordinated UI source/export provenance.
+- Retain scoped production upgrade/application observations and explicit privilege, constraint and protected-recovery caveats in the significant release record.
+
+## [v1.1.0] - 2026-08-13
+
+- Retain the earlier membership/agreement/contribution baseline before the canonical identity/capacity milestone.

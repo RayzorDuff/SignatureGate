@@ -36,7 +36,7 @@ CREATE TABLE members(member_id integer PRIMARY KEY,person_id integer REFERENCES 
 INSERT INTO people VALUES(1,'2026-01-01'); INSERT INTO organizations VALUES(1);
 INSERT INTO members VALUES(1,1,'synthetic historical note');
 CREATE FUNCTION evidence_fixture() RETURNS integer LANGUAGE sql AS 'SELECT 1';''')
-        capture = (ROOT/'releases/v1.2.0/capture_protected_upgrade_evidence.sql').read_text()
+        capture = (ROOT/'releases/v1.2.0/engineering/source/capture_protected_upgrade_evidence.sql').read_text()
         before = [json.loads(line) for line in sql(capture).splitlines()]
         sql('''ALTER TABLE people ADD COLUMN notes text;
 ALTER TABLE organizations ADD COLUMN notes text;
@@ -48,7 +48,7 @@ UPDATE people SET notes='Member 1: synthetic historical note',updated_at=now();'
         result = comparison.compare(before, after)
         if not result['pass']:
             raise RuntimeError(json.dumps(result))
-        permissions = (ROOT/'releases/v1.2.0/check_upgrade_invoker_permissions.sql').read_text()
+        permissions = (ROOT/'releases/v1.2.0/engineering/source/check_upgrade_invoker_permissions.sql').read_text()
         rows = [json.loads(line) for line in sql(permissions, flags=(
             '-v','app_role=signaturegate','-v','workflow_role=signaturegate')).splitlines()]
         if len(rows) < 2 or not all(r['exists'] for r in rows if 'exists' in r):

@@ -33,7 +33,7 @@ class HistoricalManifestChecks(unittest.TestCase):
                     validate(manifest, root=root)
 
     def test_current_schema_is_not_misrepresented_as_historical(self):
-        manifest = json.loads((ROOT/historical.MANIFEST).read_text())
+        manifest = json.loads((ROOT/historical.ARCHIVED_MANIFEST).read_text())
         with self.assertRaisesRegex(ValueError, 'Canonical schema checksum changed'):
             validate(manifest, root=ROOT)
 

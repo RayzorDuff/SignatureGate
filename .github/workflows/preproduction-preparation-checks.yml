@@ -5,8 +5,7 @@ on:
       - 'scripts/*appsmith*'
       - 'scripts/*upgrade*'
       - 'scripts/*protected*'
-      - 'releases/v1.2.0/UPGRADE_MANIFEST_DRAFT.json'
-      - 'releases/v1.2.0/*upgrade*.sql'
+      - 'releases/v1.2.0/engineering/**'
       - '.github/workflows/preproduction-preparation-checks.yml'
       - '.github/workflows/regenerate-appsmith-export.yml'
   workflow_dispatch:
