@@ -16,7 +16,8 @@ export function browserTarget(env=process.env) {
       || !['http:','https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash
       || url.pathname!=='/') throw new Error('Refusing non-test Appsmith origin');
   const app=env.E2E_APP_PATH || '';
-  if (!app.startsWith('/app/signaturegate-e2e/') || app.includes('..') || app.includes('?') || app.includes('#'))
+  const prefixes=['/app/signaturegate-e2e/','/app/signaturegate-pr52-named-e2e/','/app/signaturegate-pr52-scoped-e2e/'];
+  if (!prefixes.some(prefix=>app.startsWith(prefix)) || app.includes('..') || app.includes('?') || app.includes('#'))
     throw new Error('A dedicated SignatureGate E2E application path is required');
   return {origin:url.origin,app};
 }

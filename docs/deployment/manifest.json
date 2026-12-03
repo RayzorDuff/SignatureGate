@@ -1,0 +1,195 @@
+{
+  "scope": "review inventory; not an executable migration selection or deployed-state assertion",
+  "source_revision": "2bc35513074909f5e44a39d01b67fb2e3c7446be",
+  "production_discovered": false,
+  "migrations": [
+    {
+      "path": "db/migrations/party_identity_notes.sql",
+      "sha256": "7c1737c58829913d34233ee0688000eff08ec3a0096579bd983b6ceac17fa6f3",
+      "owns_transaction": true,
+      "objects_to_reconcile": [
+        "backfill_member_identity_notes",
+        "issue19_party_notes",
+        "issue19_set_party_notes",
+        "member_identity_note_backfill"
+      ]
+    },
+    {
+      "path": "db/migrations/agreement_type_administration.sql",
+      "sha256": "574a862369297919a3d0b062acd9341ce6aaecc95edd01e139808939c6524abd",
+      "owns_transaction": true,
+      "objects_to_reconcile": [
+        "create_agreement_type"
+      ]
+    },
+    {
+      "path": "db/migrations/member_agreement_reviewer_on_behalf.sql",
+      "sha256": "5fe7bd6bdbb0f118d340a92351af384368ac6b4dfa63712174f410579f8651d9",
+      "owns_transaction": false,
+      "objects_to_reconcile": [
+        "issue19_create_member_agreement"
+      ]
+    },
+    {
+      "path": "db/migrations/organization_contact_reassignment.sql",
+      "sha256": "305d14749513812f791fd6c69f1ce4725cd7f5f056ba0905e1fe78f26f3b54d9",
+      "owns_transaction": true,
+      "objects_to_reconcile": [
+        "issue19_reassign_organization_contact"
+      ]
+    },
+    {
+      "path": "db/migrations/application_authorization.sql",
+      "sha256": "d3d417f45a4daf1e84ae76dee04ceb0b0c907c4a165ec36a6490d2a7238c7e5d",
+      "owns_transaction": true,
+      "objects_to_reconcile": [
+        "application_access",
+        "application_actor_email",
+        "application_actor_profiles",
+        "application_actor_references",
+        "application_cash_actor_id",
+        "application_create_participant",
+        "application_link_capacities",
+        "application_member_access",
+        "application_record_cash",
+        "application_require_permission",
+        "application_review_agreement",
+        "application_review_donation",
+        "assert_cash_deposit_preparer",
+        "assert_cash_deposit_verifier",
+        "can_view_donation_financials",
+        "cash_deposit_actor_email",
+        "cash_deposit_batch_print",
+        "cash_deposit_batch_tally",
+        "record_cash_donation",
+        "record_cash_donation_for_contributor",
+        "record_cash_donation_identity",
+        "review_pending_donation",
+        "sync_application_actor_reference"
+      ]
+    },
+    {
+      "path": "db/migrations/cash_donation_reconciliation_revive.sql",
+      "sha256": "bebbeed63af2df38f90be5951a73536187575d98ecf9278e304285243ee7bfa2",
+      "owns_transaction": true,
+      "objects_to_reconcile": [
+        "revive_cash_donation_from_deposit"
+      ]
+    },
+    {
+      "path": "db/migrations/provider_donation_administration.sql",
+      "sha256": "ba0023c9323dbdbe40b4a133e9cde2bc864474201327e852d25108f41ae7592c",
+      "owns_transaction": true,
+      "objects_to_reconcile": [
+        "application_create_participant_from_donation",
+        "application_provider_identity_candidates",
+        "application_reassign_donation",
+        "application_resolve_provider_choice",
+        "create_contributor_from_pending_donation",
+        "create_member_from_pending_donation",
+        "match_contributor_identity",
+        "resolve_pending_donation",
+        "resolve_pending_donation_choice"
+      ]
+    },
+    {
+      "path": "db/migrations/company_contact_people.sql",
+      "sha256": "c92a846c4b73d9001786c9bd5e6a0779f98d6f75250400915d41c8030f74d05f",
+      "owns_transaction": true,
+      "objects_to_reconcile": [
+        "application_company_contact_access",
+        "application_company_contact_candidates",
+        "application_company_contact_people",
+        "application_set_company_contact_person",
+        "organization_contact_people"
+      ]
+    },
+    {
+      "path": "db/migrations/person_contact_reassignment.sql",
+      "sha256": "14b026b4ff0d1076de05d45e061c285b02152b29c9de4a2a781ea6ed29072e2f",
+      "owns_transaction": true,
+      "objects_to_reconcile": [
+        "issue19_reassign_person_contact"
+      ]
+    },
+    {
+      "path": "db/migrations/atomic_intake.sql",
+      "sha256": "4017f60ea2fbb766c9e095cb3c87a9ae4c2be5aefb7e734f6fe20caa8a4b01bd",
+      "owns_transaction": true,
+      "objects_to_reconcile": [
+        "application_intake_authority",
+        "application_intake_requests",
+        "application_intake_status",
+        "application_submit_intake"
+      ]
+    },
+    {
+      "path": "db/migrations/paper_agreement_upload.sql",
+      "sha256": "97bc47d54aa356dc63f9534602094a327b9da4f626db98b7315a614a3eca433e",
+      "owns_transaction": true,
+      "objects_to_reconcile": [
+        "application_begin_paper_upload",
+        "application_cancel_paper_upload",
+        "application_complete_paper_upload",
+        "application_paper_upload_receipt",
+        "application_review_agreement",
+        "paper_agreement_upload_requests"
+      ]
+    },
+    {
+      "path": "db/migrations/paper_evidence_storage.sql",
+      "sha256": "67e889b38f688f4c414650ce919538103dad8e0eb14ac7b3d028994daa08a9af",
+      "owns_transaction": true,
+      "objects_to_reconcile": [
+        "application_begin_paper_upload",
+        "application_complete_paper_upload"
+      ]
+    },
+    {
+      "path": "db/migrations/givebutter_address_identity.sql",
+      "sha256": "7108a12ed8f9218d276f7717c1e6877a44bfcdd61ab924d28dfedf3e3e8136af",
+      "owns_transaction": false,
+      "objects_to_reconcile": [
+        "add_donation_payload_to_contributor"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "path": "n8n/workflows/SignatureGate - Paper Agreement Upload.json",
+      "sha256": "f11571664b91b36d9f91a23a885720b183c1bf8b3f1fb3d08420224d05cb2658",
+      "repository_id": "w5HM9OQfX69RmM1l",
+      "repository_active": true,
+      "webhook_paths": [
+        "signaturegate/paper-agreements"
+      ],
+      "settings": {
+        "executionOrder": "v1",
+        "binaryMode": "separate",
+        "saveDataSuccessExecution": "none",
+        "saveDataErrorExecution": "none"
+      },
+      "deployment": "diff existing deployed identity; preserve bindings/state; no wholesale import"
+    },
+    {
+      "path": "n8n/workflows/SignatureGate - PGSQL - List Available Sacrament Products.json",
+      "sha256": "0b6babc11a6eaea37d4902ab54e8538653a582a0d028584b7d3d125118ff6549",
+      "repository_id": "0mAHXDGhAjdlllrO",
+      "repository_active": true,
+      "webhook_paths": [
+        "signaturegate/pgsql/products/available"
+      ],
+      "settings": {
+        "executionOrder": "v1",
+        "binaryMode": "separate"
+      },
+      "deployment": "diff existing deployed identity; preserve bindings/state; no wholesale import"
+    }
+  ],
+  "artifact": {
+    "path": "appsmith/Rooted Psyche Membership Ops.json",
+    "sha256": "ee26d58474d845ea295d71379fd4923da45fb8ae80160fc53825d86ef7e41370",
+    "source_revision": "a4550b04b955b74a993334a8ccd0456d59a3be1f",
+    "deployment": "evidence only; production uses existing Git application master pull"
+  }
+}
