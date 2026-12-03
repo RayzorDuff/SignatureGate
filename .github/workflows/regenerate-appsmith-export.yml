@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: RayzorDuff/SignatureGate-Appsmith
-          ref: ${{ inputs.appsmith_ref || '9892be1b1b5615dde94efe011ce570ed73509618' }}
+          ref: ${{ inputs.appsmith_ref || 'a4550b04b955b74a993334a8ccd0456d59a3be1f' }}
           path: .appsmith-source
 
       - name: Check out production Appsmith descriptor baseline
@@ -48,7 +48,7 @@ jobs:
 
       - name: Regenerate monolithic Appsmith export
         env:
-          APP_SOURCE_SHA: ${{ inputs.appsmith_ref || '9892be1b1b5615dde94efe011ce570ed73509618' }}
+          APP_SOURCE_SHA: ${{ inputs.appsmith_ref || 'a4550b04b955b74a993334a8ccd0456d59a3be1f' }}
           APP_DESCRIPTOR_SHA: ${{ inputs.production_descriptor_sha || '8497c9aee48dcc640854db693b1954c05e457b1d' }}
         run: |
           node scripts/prepare-appsmith-release-export.mjs \

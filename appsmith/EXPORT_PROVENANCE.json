@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "RayzorDuff/SignatureGate-Appsmith",
-  "sourceCommit": "9892be1b1b5615dde94efe011ce570ed73509618",
+  "sourceCommit": "a4550b04b955b74a993334a8ccd0456d59a3be1f",
   "productionDescriptorCommit": "8497c9aee48dcc640854db693b1954c05e457b1d",
   "productionDescriptorSHA256": "49ee160f1a5bb8070d4416bbdce06ca3a10261c8a56cfc22afa7cbaaa8e42714",
   "exportSHA256": "ee26d58474d845ea295d71379fd4923da45fb8ae80160fc53825d86ef7e41370",
