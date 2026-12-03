@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+## [v1.3.0] - 2026-12-03
+
+- Consolidate accepted production into coordinated release 2026.12; see the versioned release notes for behavior, evidence and limitations.
+
+
 Public release notes describe software behavior and technical contracts. Rooted Psyche and Dank Mushrooms may be named; actual individual names, other company names from operational records, contacts, financial values, product details, accounts and secrets remain private. Earlier versions retain their original version/date markers and concise behavior summaries; detailed historical source remains in repository history.
 
 ## [Unreleased]
