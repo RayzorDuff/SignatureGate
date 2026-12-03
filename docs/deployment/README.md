@@ -1,6 +1,6 @@
 # SignatureGate coordinated production preparation
 
-Repository integration is separate from production promotion. No production discovery, migration, workflow update or Appsmith deployment was performed for this package. Use the coordinated RootedOps `doc/deployment/README.md` gates and private backup procedure before mutation. `manifest.json` pins reviewed candidate files, not a list to replay.
+Repository integration is separate from production promotion. No production discovery, migration, workflow update or Appsmith deployment was performed for this package. Use [RootedOps upgrading](https://github.com/RayzorDuff/RootedOps/blob/main/docs/UPGRADING.md) and [backup operations](https://github.com/RayzorDuff/RootedOps/blob/main/docs/operations/backup-and-recovery.md) before mutation. The [original reviewed discovery procedure](https://github.com/RayzorDuff/RootedOps/blob/v1.6.0/doc/deployment/README.md) is historical evidence, not a reopened release gate. `manifest.json` pins reviewed candidate files, not a list to replay.
 
 ## Repository order and evidence
 
