@@ -70,6 +70,17 @@ try {
   const staged = path.join(workspace, 'candidate');
   fs.cpSync(source, staged, { recursive: true, filter: name =>
     !['.git', 'node_modules'].includes(path.relative(source, name).split(path.sep)[0]) });
+  // Git serialization omits the display name; a JSON import otherwise becomes
+  // an application literally named "null". Add it only to the disposable copy.
+  const applicationFile = path.join(staged, 'application.json');
+  const application = JSON.parse(fs.readFileSync(applicationFile, 'utf8'));
+  if (application.name == null || application.name === '') {
+    application.name = 'Rooted Psyche Membership Ops';
+    fs.writeFileSync(applicationFile, JSON.stringify(application, null, 2) + '\n');
+  }
+  if (typeof application.name !== 'string' || !application.name.trim()) {
+    throw new Error('Application display name must be a nonempty string');
+  }
   fs.copyFileSync(productionFile, path.join(staged, 'datasources', 'signaturegate-postgres.json'));
 
   const testFile = path.join(staged, 'datasources', 'signaturegate-postgres-test.json');
@@ -112,6 +123,7 @@ try {
     productionDescriptorCommit: descriptorCommit,
     productionDescriptorSHA256: sha256(fs.readFileSync(productionFile)),
     exportSHA256: sha256(fs.readFileSync(output)),
+    applicationName: application.name,
     pages: exported.pageList.length,
     actions: exported.actionList.length,
     collections: exported.actionCollectionList.length,
