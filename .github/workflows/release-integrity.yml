@@ -1,0 +1,22 @@
+name: Release integrity
+on:
+  pull_request:
+    paths: ['VERSION', 'README.md', 'docs/CHANGELOG.md', 'releases/**', '.github/workflows/release-integrity.yml']
+permissions:
+  contents: read
+jobs:
+  release-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/validate_release.py
+      - run: node scripts/test-prepare-appsmith-release-export.mjs
+      - run: node scripts/test-appsmith-export.mjs
+      - run: node scripts/test-appsmith-rebind-datasource.mjs
+      - run: git diff --check
