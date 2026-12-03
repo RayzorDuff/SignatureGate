@@ -1,0 +1,14 @@
+{
+  "_status": "Reviewed against private Appsmith v2.4.2 on Test3; requires the anonymous donor binding fix in SignatureGate-Appsmith PR 22.",
+  "loginEmail": {"placeholder": "Enter your email"},
+  "loginPassword": {"placeholder": "Enter your password"},
+  "loginSubmit": {"role": "button", "name": "Sign in"},
+  "applicationReady": {"role": "button", "name": "Record Cash Donation"},
+  "contributorSelect": {"widget": "selDonationMember", "text": "Select Contributor, Participant, or Anonymous cash donor"},
+  "anonymousOption": {"text": "Anonymous cash donor"},
+  "amount": {"widget": "inpDonationAmount", "role": "textbox", "name": ""},
+  "notes": {"widget": "inpDonationNotes", "role": "textbox", "name": ""},
+  "submitCash": {"widget": "btnSubmitDonation"},
+  "successFeedback": {"text": "Anonymous cash donation recorded (pending review)."},
+  "errorFeedback": {"textPrefix": "Cash donation could not be recorded"}
+}

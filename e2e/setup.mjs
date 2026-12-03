@@ -13,9 +13,10 @@ export default async function setup() {
   const browser=await chromium.launch();const context=await browser.newContext();
   try {
     await isolate(context);const page=await context.newPage();await page.goto(target.origin+'/user/login');
-    await locate(page,s.loginEmail).fill('reviewer@example.invalid');
+    await locate(page,s.loginEmail).fill('reviewer@example.com');
     await locate(page,s.loginPassword).fill(process.env.E2E_REVIEWER_PASSWORD);
     await locate(page,s.loginSubmit).click();
+    await page.waitForURL(url=>!url.pathname.includes('/user/login'),{timeout:20000});
     await page.goto(target.origin+target.app);await locate(page,s.applicationReady).waitFor({state:'visible'});
     await context.storageState({path:'.auth/reviewer.json'});
   } finally {await context.close();await browser.close();}

@@ -5,7 +5,7 @@ test.beforeEach(async({context})=>{await isolate(context);});
 test('authenticated real application loads and backend identity is scoped',async({page})=>{
   const target=browserTarget();const s=await selectors();await page.goto(target.app);
   await expect(locate(page,s.applicationReady)).toBeVisible();
-  const rows=await query("SELECT application_member_access('practitioner@example.invalid',$1::uuid,false) allowed, application_member_access('practitioner@example.invalid',$2::uuid,false) forbidden",['27000000-0000-4000-8000-000000000003','27000000-0000-4000-8000-000000000004']);
+  const rows=await query("SELECT application_member_access('practitioner@example.com',$1::uuid,false) allowed, application_member_access('practitioner@example.com',$2::uuid,false) forbidden",['27000000-0000-4000-8000-000000000003','27000000-0000-4000-8000-000000000004']);
   expect(rows[0]).toEqual({allowed:true,forbidden:false});
 });
 test('anonymous cash writes exactly one donation and one audit record',async({page})=>{

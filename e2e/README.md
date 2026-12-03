@@ -41,8 +41,10 @@ The Compose project has internal-only networking, loopback ports and dedicated
 volumes. Pull images before isolating an offline host. Appsmith v2.4.2 is the
 RootedOps baseline, not proof of compatibility with the current export; record
 actual image digest/source import revision on the new host. Use SSH tunnels for
-first-account setup. Create purpose-built reviewer@example.invalid and
-practitioner@example.invalid Appsmith accounts manually with unique private
+first-account setup. Appsmith v2.4.2 rejects the `.invalid` TLD during signup;
+use the reserved example.com domain for synthetic accounts, with SMTP disabled
+and internal-only server networking. Create purpose-built reviewer@example.com and
+practitioner@example.com Appsmith accounts manually with unique private
 passwords. Do not use production auth/OAuth grants. Browser credentials and
 application roles are distinct; the seed maps these artificial account emails.
 
@@ -122,3 +124,40 @@ Cleanup: stop the dedicated project with `docker compose -f e2e/compose.yml down
 Delete its named volumes only after confirming project labels and preserving needed
 private evidence. Never issue a broad Docker/database prune. Revoke test accounts,
 remove .auth and private reports when no longer needed; production is untouched.
+
+### Pinned browser library in isolation
+
+The imported Test3 application requests jsPDF 4.2.1 from jsDelivr during startup.
+Blocking that request leaves Appsmith's deployed application blank with `Failed
+to load JS libraries`, even after successful reviewer authentication and datasource
+binding. Keep browser egress blocked. Before acceptance, run
+`python3 e2e/cache-jspdf.py "$E2E_SETUP_DIRECTORY"` and set `E2E_JSPDF_ASSET` to
+that directory's `jspdf-4.2.1.umd.min.js`. This downloads public package code from
+the npm registry, checks package SHA-512 integrity and the reviewed asset SHA-256,
+and reads only the exact archive member without extracting a directory tree.
+The browser harness fulfills only the exact pinned library request from those
+verified local bytes. Other external HTTP and WebSocket destinations remain
+blocked. Missing assets retain the existing fail-closed behavior; wrong bytes
+fail before navigation. Library caching and native provisioning are setup evidence,
+not successful donation/browser acceptance.
+
+### Native Test3 selectors and source prerequisite
+
+`selectors.test3.json` records controls reviewed on the actual private v2.4.2 app.
+Set E2E_SELECTORS_FILE to that file and E2E_SELECTORS_REVIEWED=1 after checking the
+same clone. Use its Contributor Functions route as E2E_APP_PATH. Input controls
+are scoped by native widget identity because their rendered labels do not give
+unique accessible names; this avoids confusing amount/notes with table pagination.
+The submit widget's visible wrapper handles pointer events around the inner
+button. Click the reviewed widget wrapper without forcing events or changing DOM.
+The exact Anonymous cash donor option is distinct from similarly named people.
+
+SignatureGate-Appsmith PR #22 fixes defaultOptionValue discarding __anonymous__
+after storeValue. Its failing-before/passing-after regression covers reviewer,
+denied, missing and stale-account cases. Apply that reviewed source when preparing
+an import; the existing generated export requires synchronization with that source
+before a fresh import. The isolated Test3 app received just this binding through
+its native layout API, retaining its private identity and datasource. Both keyboard
+and ordinary widget-pointer proof produced the expected anonymous pending-review
+record and one audit row with success feedback. These focused proofs do not close
+the broader role matrix, repeated-reset or failure-artifact acceptance gates.
