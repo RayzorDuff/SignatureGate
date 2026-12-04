@@ -148,3 +148,8 @@ e2e/.env*
 private-v120-evidence/
 private-v120-evidence-*/
 __pycache__/
+
+# Local validation artifacts
+__pycache__/
+*.py[cod]
+node_modules/

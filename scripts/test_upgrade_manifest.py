@@ -1,3 +1,4 @@
+# Run through test_historical_upgrade_manifest.py, which supplies the pinned original-layout workspace.
 #!/usr/bin/env python3
 """Exercise the read-only CLI in normal and optimized Python; no database needed."""
 import copy

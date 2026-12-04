@@ -1,0 +1,551 @@
+{
+  "source_baseline": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+  "records": [
+    {
+      "original_path": "CONTRIBUTING.md",
+      "archived_path": "docs/engineering/archive/source/CONTRIBUTING.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "df0e5ef3713d2f57b7c1c10df9403b99f7bb5716e0e09889688b855c79a5e690",
+      "bytes": 4514,
+      "preserved_sections": [
+        "Contribution conventions",
+        "Change size, risk, and review policy",
+        "Branch protection and review limitations",
+        "SignatureGate validation focus"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "README.md",
+      "archived_path": "docs/engineering/archive/source/README.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "0e7e31a1aac8c4744db86ddda36b84da08f7cc85723d7f9194992a8a0486ee90",
+      "bytes": 10388,
+      "preserved_sections": [
+        "SignatureGate",
+        "Current scope",
+        "What this solves",
+        "Architecture (high level)",
+        "Deployment",
+        "License",
+        "Development notes",
+        "Security / privacy note",
+        "`Audit Log`ging",
+        "Design principles",
+        "Where audits are written",
+        "Participant contact methods architecture",
+        "Active vs archived contact methods",
+        "Email verification",
+        "Phone normalization",
+        "Authentication and role-based access (Appsmith)",
+        "Roles",
+        "Deployment requirements",
+        "Multi-Facilitator/Spiritual Practitioner architecture",
+        "Facilitator/Spiritual Practitioner access",
+        "Storage location access",
+        "Documenso signing",
+        "Documenso database setup",
+        "Donations (Cash & Givebutter)",
+        "Givebutter donation review workflow",
+        "Donation-created participants"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "SPEC.md",
+      "archived_path": "docs/engineering/archive/source/SPEC.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "1edd775832683b1826eb44e17ddc9b529e8c445b779487cfb85e8b059824466f",
+      "bytes": 7677,
+      "preserved_sections": [
+        "SignatureGate \u2013 System Specification",
+        "Overview",
+        "Design Principles",
+        "System Architecture",
+        "Core Components",
+        "Interoperability with MushroomProcess",
+        "Authoritative Boundary",
+        "Data Stored in SignatureGate (Interop Fields)",
+        "Core Data Model (SignatureGate)",
+        "Members",
+        "Agreement Templates",
+        "Member Agreement Signatures",
+        "Activities (Optional but First-Class)",
+        "Sacrament / Regulated Releases",
+        "Contributions (Non-Transactional)",
+        "Enforcement Model",
+        "Rule: No Agreement \u2192 No Release",
+        "Enforcement Layers",
+        "n8n Event Specifications",
+        "Documenso \u2192 Agreement Signed",
+        "Paper Agreement Verified",
+        "Release Attempt",
+        "GiveButter Contribution",
+        "Appsmith Screen Set (v0)",
+        "Licensing",
+        "Non-Goals (Explicit)",
+        "Future Extensions (Out of Scope for v0)",
+        "Summary"
+      ],
+      "current_guide": "docs/SPEC.md"
+    },
+    {
+      "original_path": "appsmith/EXPORT.md",
+      "archived_path": "docs/engineering/archive/source/appsmith/EXPORT.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "1e96521615bcfa326e0c89f0e65946b1b3238c6c3733b77ea3f0b9788663aac2",
+      "bytes": 3588,
+      "preserved_sections": [
+        "Appsmith release export",
+        "Local generation",
+        "GitHub Actions"
+      ],
+      "current_guide": "docs/operations/application-maintenance.md"
+    },
+    {
+      "original_path": "appsmith/GETTING_STARTED.md",
+      "archived_path": "docs/engineering/archive/source/appsmith/GETTING_STARTED.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "f9b347b44b2d8da228d483b37fade3489fdf83dab9dc14e89e3bbf7f2a53e78a",
+      "bytes": 10069,
+      "preserved_sections": [
+        "Set up SignatureGate with Appsmith and PostgreSQL",
+        "Database prerequisites",
+        "Import or synchronize the application",
+        "Verify actual datasources",
+        "Authentication and permissions",
+        "`Directory`, profiles and operations",
+        "Agreements and releases",
+        "Donations and cash deposits",
+        "Audit and private validation evidence",
+        "Contribution naming"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "appsmith/SCREENS.md",
+      "archived_path": "docs/engineering/archive/source/appsmith/SCREENS.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "5584bde74c040496201b3ef921c1268b867514fd930d5bafe87429abb3ea63e5",
+      "bytes": 10361,
+      "preserved_sections": [
+        "SignatureGate Appsmith screen inventory",
+        "Table presentation and Intake recovery",
+        "Report dimensions and configured page names"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "appsmith/TEST3_EXPORT_CANDIDATE.md",
+      "archived_path": "docs/engineering/archive/source/appsmith/TEST3_EXPORT_CANDIDATE.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "ac531e51c9a652d139d69c5459d2332dea289af7c109421b1fe7048fc295475c",
+      "bytes": 4210,
+      "preserved_sections": [
+        "Test3 generated export candidate",
+        "Generation and CI",
+        "Fresh import observations",
+        "Resume"
+      ],
+      "current_guide": "docs/operations/application-maintenance.md"
+    },
+    {
+      "original_path": "appsmith/TEST3_HISTORICAL_MANIFEST_CI.md",
+      "archived_path": "docs/engineering/archive/source/appsmith/TEST3_HISTORICAL_MANIFEST_CI.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "9b5136ba7acbf6d743e771ba81de6a460fdcb24d4b4a634bbb4ab6512df2ca02",
+      "bytes": 2493,
+      "preserved_sections": [
+        "Historical v1.2.0 planning manifest CI"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "db/README.md",
+      "archived_path": "docs/engineering/archive/source/db/README.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "1d1bc92d6458181bf69b8174d4bcfbed28be52e1d775515cfc9f21e0b0e0b454",
+      "bytes": 19577,
+      "preserved_sections": [
+        "SignatureGate database",
+        "Canonical schema",
+        "Current production upgrade",
+        "Verification",
+        "Database objects",
+        "Agreement template seed",
+        "NocoDB",
+        "Appsmith",
+        "Directory manager bootstrap",
+        "Audit log",
+        "Database development model",
+        "Agreement Type administration (v1.2.0)",
+        "Identity notes migration and reapplication (v1.2.0)",
+        "Organization terminology seed",
+        "Reason-aware cash reconciliation revival",
+        "Canonical provider donation review",
+        "Company contact people",
+        "Participant display defaults and existing installation adoption",
+        "Atomic new-party Intake",
+        "Paper agreement evidence",
+        "Contact correction from former Participants"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "docs/ARCHITECTURE.md",
+      "archived_path": "docs/engineering/archive/source/docs/ARCHITECTURE.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "1d89b776680595288994cd3c9c5445a86df607f60dbb5d4c2ac6d05402a75b6f",
+      "bytes": 8606,
+      "preserved_sections": [
+        "Architecture and interoperability",
+        "Identities, capacities and permissions",
+        "System boundaries",
+        "Signing and release",
+        "Contributions and cash deposits",
+        "Listmonk and consent",
+        "Audit, initialization and release evidence"
+      ],
+      "current_guide": "docs/SPEC.md"
+    },
+    {
+      "original_path": "docs/BUSINESS_RELATIONSHIP_MODEL.md",
+      "archived_path": "docs/engineering/archive/source/docs/BUSINESS_RELATIONSHIP_MODEL.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "af490742fbe7492c9979db9e646b8173463f490dc8795cab17fc93f74f6a64ee",
+      "bytes": 3227,
+      "preserved_sections": [
+        "Business relationships, ownership, custody and access",
+        "Identities and capacities",
+        "Independent boundaries",
+        "Responsibility split",
+        "Changes and review"
+      ],
+      "current_guide": "docs/SPEC.md"
+    },
+    {
+      "original_path": "docs/CHANGELOG.md",
+      "archived_path": "docs/engineering/archive/source/docs/CHANGELOG.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "bc58c2736af95da22e0f5d610dadc85ca8cc216596632f91a6d629c11c48072f",
+      "bytes": 18654,
+      "preserved_sections": [
+        "Changelog",
+        "[Unreleased]",
+        "[v1.3.0] - 2026-12-03",
+        "[Unreleased]",
+        "[v1.2.0] - 2026-11-10",
+        "Added",
+        "Changed",
+        "Fixed",
+        "Release status",
+        "[v1.1.0] - 2026-08-13",
+        "[v1.0.4] - 2026-07-09",
+        "[v1.0.3] - 2026-05-09",
+        "[v1.0.2] \u2014 2026-04-22",
+        "[v1.0.1] \u2014 2026-03-14",
+        "[v1.0.0] \u2014 2026-01-22",
+        "[v0.1.3-beta] \u2014 2026-01-19",
+        "[v0.1.2-beta] \u2014 2026-01-17",
+        "[v0.1.1-beta] \u2014 2026-01-15",
+        "[v0.1.0-beta] \u2013 2026-01-13",
+        "[v0.0.1-alpha] \u2013 2026-01-08"
+      ],
+      "current_guide": "CHANGELOG.md"
+    },
+    {
+      "original_path": "docs/CROSS-SYSTEM_COMMERCE_FINANCIAL_PAYMENT_AND_INVENTORY_INTEGRATION.md",
+      "archived_path": "docs/engineering/archive/source/docs/CROSS-SYSTEM_COMMERCE_FINANCIAL_PAYMENT_AND_INVENTORY_INTEGRATION.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "798acfac31290c6b5e7902a04d0839a5c450d50a55b2bc7ded6547543dbe2c86",
+      "bytes": 4713,
+      "preserved_sections": [
+        "Cross-system operational, financial and inventory integration",
+        "Responsibility and identity",
+        "Independent commercial concepts",
+        "Event and replay contract",
+        "Current deposit boundary",
+        "Planned commercial extensions",
+        "Security, audit and release"
+      ],
+      "current_guide": "docs/operations/contributions.md"
+    },
+    {
+      "original_path": "docs/LISTMONK_INTEGRATION.md",
+      "archived_path": "docs/engineering/archive/source/docs/LISTMONK_INTEGRATION.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "8661c91058d6fad08755c467111fb940241a4b4ee62da1d889bbdaa7c242b78a",
+      "bytes": 4072,
+      "preserved_sections": [
+        "Listmonk mailing-list integration",
+        "Database and queue",
+        "Committed workflows",
+        "Environment variables and separate contributor list",
+        "Appsmith consent and validation"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "docs/PARTY_IDENTITY_AND_INVENTORY_MODEL.md",
+      "archived_path": "docs/engineering/archive/source/docs/PARTY_IDENTITY_AND_INVENTORY_MODEL.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "36214af0d49487e1b6d69fc63f3934b14f652d2b1660a2990593f3eacf9b316f",
+      "bytes": 10174,
+      "preserved_sections": [
+        "Party identity, capacity and inventory model",
+        "Identity is distinct from capacity and access",
+        "Identity correction and duplicate review",
+        "Contacts and consent",
+        "Notes",
+        "Contributor attribution and participation lifecycle",
+        "Practitioner assignment, agreements and releases",
+        "Inventory authority and location",
+        "Cash deposits and accounting",
+        "Implementation and acceptance"
+      ],
+      "current_guide": "docs/SPEC.md"
+    },
+    {
+      "original_path": "docs/POLICY-NOTES.md",
+      "archived_path": "docs/engineering/archive/source/docs/POLICY-NOTES.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "22e3990aab4621f6f3b677948ed6c0cfd6b92ae2f542c1342022ca2e5dcb26f3",
+      "bytes": 1527,
+      "preserved_sections": [
+        "Policy and operational safeguards",
+        "Agreements and eligibility",
+        "Contribution independence",
+        "Audit and accountability"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "docs/RELEASE_PROCESS.md",
+      "archived_path": "docs/engineering/archive/source/docs/RELEASE_PROCESS.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "2425cc7be80ddded5481da6eb0f5b92fd384ca432565506d3c5c9597170b40bc",
+      "bytes": 3449,
+      "preserved_sections": [
+        "Release process",
+        "Example only \u2014 use the version and date of the release being prepared.",
+        "Complete docs/CHANGELOG.md and releases/v1.1.1/RELEASE_NOTES.md.",
+        "SignatureGate v1.2.0 and the first Appsmith release"
+      ],
+      "current_guide": "docs/DEVELOPMENT.md#release-maintenance"
+    },
+    {
+      "original_path": "docs/TERMINOLOGY_INVENTORY.md",
+      "archived_path": "docs/engineering/archive/source/docs/TERMINOLOGY_INVENTORY.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "2123d54b99a58e79af495222833f20f0a1252224c077009c3fb423065b8c1203",
+      "bytes": 2993,
+      "preserved_sections": [
+        "Terminology inventory and release checklist",
+        "Current concepts",
+        "Initialization and existing overrides",
+        "Phase 3 acceptance"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "docs/deployment/README.md",
+      "archived_path": "docs/engineering/archive/source/docs/deployment/README.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "f4c90debf492f6c2e51eb704cdf50280120cb13542c550bdc3cb120527f759bb",
+      "bytes": 9748,
+      "preserved_sections": [
+        "SignatureGate coordinated production preparation",
+        "Repository order and evidence",
+        "PostgreSQL: discover, then select missing changes",
+        "n8n: update existing identities only",
+        "Existing Git-connected Appsmith production application"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "docs/final-integration-2026-12-03.md",
+      "archived_path": "docs/engineering/archive/source/docs/final-integration-2026-12-03.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "5ddf656d6ebc9bf0196764817f5c1207ca81f1353d92fae3bf9c08c761fa122b",
+      "bytes": 1172,
+      "preserved_sections": [
+        "Final integration \u2014 2026-12-03"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "e2e/README.md",
+      "archived_path": "docs/engineering/archive/source/e2e/README.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "ca9337fef62e162ec1016bd6971e2a1a584acc26ddd74b973f8fe67ccb169887",
+      "bytes": 10689,
+      "preserved_sections": [
+        "Post-v1.2.0 Appsmith browser-test foundation",
+        "Isolated setup",
+        "Preserve these values privately for this test instance, never in Git.",
+        "Browser execution and evidence",
+        "Set the actual dedicated clone route, including Appsmith's generated page ID.",
+        "Read a purpose-built TEST password without putting it in shell history:",
+        "Provenance and acceptance",
+        "Pinned browser library in isolation",
+        "Native Test3 selectors and source prerequisite"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "e2e/probes/README.md",
+      "archived_path": "docs/engineering/archive/source/e2e/probes/README.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "d35b1b9c018c8220f5273f8eefb2a20b4c497ac452829a9e2ab115523e4f606d",
+      "bytes": 3295,
+      "preserved_sections": [
+        "Additional native acceptance",
+        "Practitioner matrix"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "n8n/CASH_DEPOSIT_ERP_INTEGRATION.md",
+      "archived_path": "docs/engineering/archive/source/n8n/CASH_DEPOSIT_ERP_INTEGRATION.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "6324013578fce5ae7d90f768487fa7b2ddc40e03399c480d3ce7406bc4f582a0",
+      "bytes": 7337,
+      "preserved_sections": [
+        "Cash-deposit ERP integration: RootedOps dependency",
+        "Authoritative source locations",
+        "Contracts and ownership",
+        "Environment and publication",
+        "Validation order",
+        "Source compatibility follow-up",
+        "Published dependency check \u2014 October 18"
+      ],
+      "current_guide": "docs/operations/contributions.md"
+    },
+    {
+      "original_path": "n8n/DOCUMENSO_INTEGRATION.md",
+      "archived_path": "docs/engineering/archive/source/n8n/DOCUMENSO_INTEGRATION.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "25f9ee9ce2da984b78d89d07bb6bd76c9b877d3dae927117da0b6566d59ca771",
+      "bytes": 4267,
+      "preserved_sections": [
+        "Documenso integration (Appsmith \u2194 n8n \u2194 Documenso \u2194 Postgres)",
+        "Prerequisites",
+        "Database setup and template configuration",
+        "n8n environment variables",
+        "Import workflows",
+        "Postgres credentials in n8n",
+        "Configure Documenso webhooks",
+        "Appsmith wiring",
+        "API action (recommended)",
+        "Status mapping"
+      ],
+      "current_guide": "docs/operations/agreements.md"
+    },
+    {
+      "original_path": "n8n/EVENTS.md",
+      "archived_path": "docs/engineering/archive/source/n8n/EVENTS.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "63ec8de12e75fe1b40856d4a34a05dc0a32f33fc0f18e6f6e69ea7e06bdb9d5e",
+      "bytes": 2015,
+      "preserved_sections": [
+        "Automation events"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "n8n/GIVEBUTTER_INTEGRATION.md",
+      "archived_path": "docs/engineering/archive/source/n8n/GIVEBUTTER_INTEGRATION.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "7f8ecac5363421b4d3845abb4ec0592d9cd25867e9c65bf984ca3054351f4c84",
+      "bytes": 1620,
+      "preserved_sections": [
+        "Contribution webhook integration"
+      ],
+      "current_guide": "docs/operations/contributions.md"
+    },
+    {
+      "original_path": "n8n/GOOGLE_DRIVE_PAPER_STORAGE.md",
+      "archived_path": "docs/engineering/archive/source/n8n/GOOGLE_DRIVE_PAPER_STORAGE.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "04e9e4af79831dc8b75582bdd7f78eebb2bfd4a54b7cfd5d97c88ad7c1cdb75b",
+      "bytes": 8354,
+      "preserved_sections": [
+        "Google Drive option for paper agreements",
+        "Which workflow is used",
+        "Setup: existing development workflow",
+        "File payload repair",
+        "Storage references and recovery",
+        "Focused validation"
+      ],
+      "current_guide": "docs/operations/agreements.md"
+    },
+    {
+      "original_path": "n8n/INVENTORY_LOCATION_SCOPE.md",
+      "archived_path": "docs/engineering/archive/source/n8n/INVENTORY_LOCATION_SCOPE.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "643140a29a246941d961b0659cfc315e9e95d329c67a26bcc9055b0a77486872",
+      "bytes": 1343,
+      "preserved_sections": [
+        "Inventory location scope correction"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "n8n/PAPER_AGREEMENT_UPLOAD.md",
+      "archived_path": "docs/engineering/archive/source/n8n/PAPER_AGREEMENT_UPLOAD.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "1a179b5c69b96cffcd1f1378d113861b4e4532fb987c23a8dfd9ab1c159d591b",
+      "bytes": 8882,
+      "preserved_sections": [
+        "Protected paper agreement uploads",
+        "Test deployment sequence",
+        "Uncertain results and recovery",
+        "Automatic evidence",
+        "Appsmith JSON envelope compatibility",
+        "Native NocoDB credential correction"
+      ],
+      "current_guide": "docs/operations/agreements.md"
+    },
+    {
+      "original_path": "n8n/README_PGSQL.md",
+      "archived_path": "docs/engineering/archive/source/n8n/README_PGSQL.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "39e0eb101ca11cbfc9d6fc1b28d94da0eed6c66da80170c800e54d8f42c24e06",
+      "bytes": 2263,
+      "preserved_sections": [
+        "PostgreSQL workflow integration",
+        "Validation sequence",
+        "Mailing-list synchronization",
+        "Accounting integration"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "releases/v1.1.0/RELEASE_NOTES.md",
+      "archived_path": "docs/engineering/archive/source/releases/v1.1.0/RELEASE_NOTES.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "2bdbafd88e43b8b870c782c0effdf15e89b745dc9d0aafe1f0db45ba09c17556",
+      "bytes": 1591,
+      "preserved_sections": [
+        "SignatureGate v1.1.0",
+        "Summary",
+        "Highlights",
+        "Architecture boundary",
+        "Deployment notes",
+        "Coordinated baseline"
+      ],
+      "current_guide": "docs/README.md"
+    },
+    {
+      "original_path": "releases/v1.3.0/RELEASE_NOTES.md",
+      "archived_path": "docs/engineering/archive/source/releases/v1.3.0/RELEASE_NOTES.md",
+      "source_commit": "4c89bad717ccc08a1f0a8e40e91cd5cfd2969f1e",
+      "sha256": "7431c472a4064b956e6a8b829d0eb91e531f35fdbf026085a20ddec1326cac6c",
+      "bytes": 1400,
+      "preserved_sections": [
+        "SignatureGate 1.3.0"
+      ],
+      "current_guide": "docs/README.md"
+    }
+  ]
+}

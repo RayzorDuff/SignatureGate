@@ -47,7 +47,7 @@ $verify$;
 SQL
 sudo docker exec -i signaturegate-postgres \
   psql -X -qAt -v ON_ERROR_STOP=1 -U signaturegate -d "$release_database" \
-  < "$release_repo/releases/v1.2.0/capture_database_inventory.sql" \
+  < "$release_repo/releases/v1.2.0/engineering/source/capture_database_inventory.sql" \
   > "$release_evidence/database-canonical.json"
 git -C "$release_repo" rev-parse HEAD > "$release_evidence/comparison-source-sha.txt"
 sha256sum "$release_repo/db/schema.sql" > "$release_evidence/canonical-schema.sha256"

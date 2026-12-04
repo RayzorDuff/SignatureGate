@@ -1,0 +1,11 @@
+# Identity and authorization contracts
+
+Canonical people/organizations are distinct from member/Contributor capacity. Only individuals have operational Participant enrollment; company Contributor identity and its contact-person relations remain separate. Contacts can be shared and have historical/primary state; a matching contact or name cannot merge actors automatically. Provider matching needs stable provider identity or unique reviewed evidence. Former-capacity contact reassignment has its own authority/reason boundary.
+
+`person_app_accounts` establishes one active owner for the authenticated email. Resolve the actual signed-in account only after it is available; form-controlled identity or compatibility membership IDs cannot supply actor authority. Directory/profile context requires an explicit accessible UUID; account/route/request changes invalidate stale loads and cannot leak previously selected identity data.
+
+Stable `person_roles` include directory_manager, document_reviewer, donations_reviewer and practitioner. Canonical roles can operate without Participant capacity. Directory administration does not implicitly grant financial access; the role API's reviewed self-assignment scope does not grant/revoke Directory Manager. Practitioner operations require actual assignment and relevant resource/storage scope. Self-read is narrower than reviewer/write access. UI menus are presentation; every database/API action retains its guard.
+
+Display terminology is configuration. `member`, practitioner and compatibility columns/page IDs remain contracts even when labels say Participant or Spiritual Practitioner. The distinct reserved facilitator/event concept is not activated by renaming a caption. Executed documents, historical records and source API identifiers must not be rewritten for presentation.
+
+Ownership, custody, physical location, access, reservation and transfer are independent facts. SignatureGate permissions do not establish ownership of MushroomProcess inventory. Identity notes use canonical APIs with atomic audit and import provenance; reruns do not overwrite canonical edits/clears or repeatedly append changed legacy notes. Current tests include people/party contacts, role/account, membership closure, reassignment, assignment and notes failure atomicity.

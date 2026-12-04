@@ -316,9 +316,9 @@ def validate_release() -> None:
         failures.append("VERSION is not semantic versioning")
     if f"Current version: **{version}**." not in (ROOT / "README.md").read_text(encoding="utf-8"):
         failures.append("README.md version does not match VERSION")
-    changelog = (ROOT / "docs/CHANGELOG.md").read_text(encoding="utf-8")
+    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     if not re.search(rf"^## \[v{re.escape(version)}\] - \d{{4}}-\d{{2}}-\d{{2}}$", changelog, re.M):
-        failures.append("docs/CHANGELOG.md has no dated heading for VERSION")
+        failures.append("CHANGELOG.md has no dated heading for VERSION")
     if not (ROOT / f"releases/v{version}/RELEASE_NOTES.md").exists():
         failures.append("versioned release notes are missing")
     if failures:

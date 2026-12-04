@@ -13,7 +13,8 @@ import tempfile
 from validate_upgrade_manifest import ROOT, validate
 
 BASELINE = 'a9c311d375e9c4c54861747167254eecd073ceef'
-MANIFEST = 'releases/v1.2.0/UPGRADE_MANIFEST_DRAFT.json'
+MANIFEST = 'releases/v1.2.0/UPGRADE_MANIFEST_DRAFT.json'  # Original path in immutable source
+ARCHIVED_MANIFEST = 'releases/v1.2.0/engineering/source/UPGRADE_MANIFEST_DRAFT.json'
 
 
 def git_source(path):
@@ -23,7 +24,7 @@ def git_source(path):
 @contextmanager
 def historical_root():
     original = git_source(MANIFEST)
-    if (ROOT / MANIFEST).read_bytes() != original:
+    if (ROOT / ARCHIVED_MANIFEST).read_bytes() != original:
         raise ValueError('Historical manifest differs from pinned source; review explicitly')
     manifest = json.loads(original)
     paths = {'db/schema.sql', MANIFEST, *(step['path'] for step in manifest['steps'])}

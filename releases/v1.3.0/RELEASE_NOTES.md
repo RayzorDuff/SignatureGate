@@ -1,11 +1,20 @@
-# SignatureGate 1.3.0
+# SignatureGate v1.3.0 — Membership and Contributions
 
-Prepared December 3, 2026; unpublished pending operator review. System release: 2026.12.
+SignatureGate 1.3.0 stabilizes the identity, agreement and contribution workflows established by the v1.2.0 milestone. It consolidates accepted corrections while preserving the separation between Participant capacity, Contributor identity, practitioner authority and external inventory/accounting responsibilities.
 
-Consolidates the v1.2.1 stabilization candidates into the coordinated minor milestone. Includes Givebutter address normalization/incomplete-address review, paper-upload export repairs and explicit retention configuration. The Givebutter migration was applied and verified December 3; seven cross-system n8n workflows were reconciled while preserving credentials.
+## Improvements
 
-The deterministic Appsmith export preserves contributor selection, practitioner/location scope, guarded agreements and immutable actor attribution. Independent synthetic browser proof covers capacity/practitioner boundaries and private diagnostics. December 3 operator acceptance is retained within its tested scope.
+- Normalize Givebutter address information and retain incomplete or ambiguous matches for review instead of forcing an identity association.
+- Repair paper-upload export/transport behavior and make retention configuration explicit, preserving request recovery, reviewer decisions and audit history.
+- Preserve anonymous Contributor selection, optional identifier normalization, scoped agreement lookup and immutable actor attribution in the synchronized Appsmith interface.
+- Restore authorized storage-location suggestions in Spiritual Practitioner Functions, with scoped production visibility confirmation, and include cancellation-actor display and former-Participant contact collision corrections.
 
-Appsmith PR19 storage suggestions passed isolated source/action checks; the operator specifically confirmed production suggestions on December 3 during this release audit. Cancellation actor display and former-Participant collision fixes are included; wider inactive-contact decisions remain #14. v1.2.1 will not be separately published.
+## Upgrade and compatibility
 
-Optional Drive uploads, end-to-end paper storage beyond configuration, wider API routing, full contributor lifecycle, ERP replay/reconciliation and legal/template terminology rollout remain tracked. Release preparation adds no migration, workflow or runtime change.
+Review installed database and workflow state before applying only missing accepted forward changes. Preserve existing application identity, private datasource/credential bindings, signing modes, paper receipts and financial synchronization history. The packaged export retains exact UI-source and production-descriptor provenance; documentation-only changes do not require regenerating or republishing identical runtime definitions.
+
+The coordinated 2026.12 baseline pairs SignatureGate **1.3.0** and SignatureGate-Appsmith **1.3.0** with RootedOps **1.6.0** and MushroomProcess **1.3.0**.
+
+## Limitations
+
+Optional new Drive uploads, broader Contributor/inactive-contact decisions, full ERP replay/reconciliation, wider routing/role/accessibility matrices and legal/template terminology rollout remain separately scoped. Earlier elevated database-role and protected-restoration caveats are not declared resolved by this release. A successful source test, import or queued operation does not establish external delivery, complete accounting or unrestricted production acceptance.

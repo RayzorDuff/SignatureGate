@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const source=fs.readFileSync(new URL('../releases/v1.2.0/inspect_appsmith_startup.js',import.meta.url),'utf8');
+const source=fs.readFileSync(new URL('../releases/v1.2.0/engineering/source/inspect_appsmith_startup.js',import.meta.url),'utf8');
 const origin='https://synthetic-appsmith.example.invalid',id='a'.repeat(24),otherId='b'.repeat(24);
 const uuid='12345678-1234-1234-1234-123456789abc';
 function fixture({branch='chatgpt_development',editor=true,published=false,cycle=false,http=200,observed=true,staticUrl=false,path,pageId=id,malformed=false,networkError=false}={}) {
