@@ -1,6 +1,6 @@
 # SignatureGate
 
-Current version: **1.3.0**.
+Current version: **1.4.0**.
 
 SignatureGate is participant and membership administration software for organizations that manage intake, agreements, contributions and related operational responsibilities. It helps staff keep a person's identity, participation, contribution history and authorized relationships connected without treating them as the same thing.
 
