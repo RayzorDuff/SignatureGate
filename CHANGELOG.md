@@ -4,9 +4,11 @@ The [complete original changelog](docs/engineering/archive/source/docs/CHANGELOG
 
 ## [Unreleased]
 
+## [v1.4.0] - 2026-12-03
+
 - Reconcile product, installation, operator and technical documentation under one authoritative docs/ tree; preserve originals and remove obsolete active rollout/session copies.
 - Give the significant v1.2.0 milestone progressive human, technical and indexed original-evidence reading levels with byte-preserved tooling/manifest records and updated consumers.
-- Consolidate release announcements, root changelog and documentation-maintenance validation without changing runtime artifacts, versions or published history.
+- Consolidate release announcements, root changelog and documentation-maintenance validation without changing runtime artifacts or published history.
 
 ## [v1.3.0] - 2026-12-03
 
