@@ -4,7 +4,7 @@
   "production_discovered": false,
   "migrations": [
     {
-      "path": "db/migrations/party_identity_notes.sql",
+      "path": "db/migrations/archive/v1.2.0/party_identity_notes.sql",
       "sha256": "7c1737c58829913d34233ee0688000eff08ec3a0096579bd983b6ceac17fa6f3",
       "owns_transaction": true,
       "objects_to_reconcile": [
@@ -15,7 +15,7 @@
       ]
     },
     {
-      "path": "db/migrations/agreement_type_administration.sql",
+      "path": "db/migrations/archive/v1.2.0/agreement_type_administration.sql",
       "sha256": "574a862369297919a3d0b062acd9341ce6aaecc95edd01e139808939c6524abd",
       "owns_transaction": true,
       "objects_to_reconcile": [
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "path": "db/migrations/member_agreement_reviewer_on_behalf.sql",
+      "path": "db/migrations/archive/v1.2.0/member_agreement_reviewer_on_behalf.sql",
       "sha256": "5fe7bd6bdbb0f118d340a92351af384368ac6b4dfa63712174f410579f8651d9",
       "owns_transaction": false,
       "objects_to_reconcile": [
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "path": "db/migrations/organization_contact_reassignment.sql",
+      "path": "db/migrations/archive/v1.2.0/organization_contact_reassignment.sql",
       "sha256": "305d14749513812f791fd6c69f1ce4725cd7f5f056ba0905e1fe78f26f3b54d9",
       "owns_transaction": true,
       "objects_to_reconcile": [
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "path": "db/migrations/application_authorization.sql",
+      "path": "db/migrations/archive/v1.2.0/application_authorization.sql",
       "sha256": "d3d417f45a4daf1e84ae76dee04ceb0b0c907c4a165ec36a6490d2a7238c7e5d",
       "owns_transaction": true,
       "objects_to_reconcile": [
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "path": "db/migrations/cash_donation_reconciliation_revive.sql",
+      "path": "db/migrations/archive/v1.2.0/cash_donation_reconciliation_revive.sql",
       "sha256": "bebbeed63af2df38f90be5951a73536187575d98ecf9278e304285243ee7bfa2",
       "owns_transaction": true,
       "objects_to_reconcile": [
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "path": "db/migrations/provider_donation_administration.sql",
+      "path": "db/migrations/archive/v1.2.0/provider_donation_administration.sql",
       "sha256": "ba0023c9323dbdbe40b4a133e9cde2bc864474201327e852d25108f41ae7592c",
       "owns_transaction": true,
       "objects_to_reconcile": [
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "path": "db/migrations/company_contact_people.sql",
+      "path": "db/migrations/archive/v1.2.0/company_contact_people.sql",
       "sha256": "c92a846c4b73d9001786c9bd5e6a0779f98d6f75250400915d41c8030f74d05f",
       "owns_transaction": true,
       "objects_to_reconcile": [
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "path": "db/migrations/person_contact_reassignment.sql",
+      "path": "db/migrations/archive/v1.2.0/person_contact_reassignment.sql",
       "sha256": "14b026b4ff0d1076de05d45e061c285b02152b29c9de4a2a781ea6ed29072e2f",
       "owns_transaction": true,
       "objects_to_reconcile": [
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "path": "db/migrations/atomic_intake.sql",
+      "path": "db/migrations/archive/v1.2.0/atomic_intake.sql",
       "sha256": "4017f60ea2fbb766c9e095cb3c87a9ae4c2be5aefb7e734f6fe20caa8a4b01bd",
       "owns_transaction": true,
       "objects_to_reconcile": [
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "path": "db/migrations/paper_agreement_upload.sql",
+      "path": "db/migrations/archive/v1.2.0/paper_agreement_upload.sql",
       "sha256": "97bc47d54aa356dc63f9534602094a327b9da4f626db98b7315a614a3eca433e",
       "owns_transaction": true,
       "objects_to_reconcile": [
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "path": "db/migrations/paper_evidence_storage.sql",
+      "path": "db/migrations/archive/v1.2.0/paper_evidence_storage.sql",
       "sha256": "67e889b38f688f4c414650ce919538103dad8e0eb14ac7b3d028994daa08a9af",
       "owns_transaction": true,
       "objects_to_reconcile": [
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "path": "db/migrations/givebutter_address_identity.sql",
+      "path": "db/migrations/archive/v1.3.0/givebutter_address_identity.sql",
       "sha256": "7108a12ed8f9218d276f7717c1e6877a44bfcdd61ab924d28dfedf3e3e8136af",
       "owns_transaction": false,
       "objects_to_reconcile": [

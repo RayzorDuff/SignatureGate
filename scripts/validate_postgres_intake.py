@@ -130,14 +130,14 @@ class Validation:
                                                                  'created_by_this_run': True}))
         schema = (ROOT / 'db/schema.sql').read_text()
         self.sql(schema, label='bootstrap')
-        migration = (ROOT / 'db/migrations/atomic_intake.sql').read_text()
+        migration = (ROOT / 'db/migrations/archive/v1.2.0/atomic_intake.sql').read_text()
         for attempt in range(2):
             self.sql(migration, label='migration-' + str(attempt))
         self.sql((ROOT / 'db/tests/verify_atomic_intake.sql').read_text(), label='atomic-contract')
-        paper = (ROOT / 'db/migrations/paper_agreement_upload.sql').read_text()
+        paper = (ROOT / 'db/migrations/archive/v1.2.0/paper_agreement_upload.sql').read_text()
         for attempt in range(2):
             self.sql(paper, label='paper-migration-' + str(attempt))
-        storage = (ROOT / 'db/migrations/paper_evidence_storage.sql').read_text()
+        storage = (ROOT / 'db/migrations/archive/v1.2.0/paper_evidence_storage.sql').read_text()
         for attempt in range(2):
             self.sql(storage, label='paper-storage-migration-' + str(attempt))
         self.sql((ROOT / 'db/tests/verify_paper_agreement_upload.sql').read_text(), label='paper-contract')
