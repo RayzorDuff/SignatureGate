@@ -5,6 +5,8 @@ on:
     paths:
       - 'db/**'
       - '.github/workflows/canonical-sql-regressions.yml'
+      - 'scripts/upgrade_database.py'
+      - 'scripts/test_upgrade_database.py'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # This service is created and destroyed by GitHub for this job only.
-    # No host ports, deployment credentials or operational database URLs.
+    # Runner-local port only; no deployment credentials or operational database URLs.
     services:
       postgres:
         image: postgres:16
@@ -23,11 +25,26 @@ jobs:
           POSTGRES_DB: signaturegate_regression
           POSTGRES_USER: signaturegate_ci_owner
           POSTGRES_PASSWORD: synthetic-ci-only
+        ports: ['5432:5432']
         options: >-
           --health-cmd="pg_isready -U signaturegate_ci_owner -d signaturegate_regression"
           --health-interval=5s --health-timeout=5s --health-retries=12
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Release-bounded upgrade from published releases, repeat and refusal
+        env:
+          PGHOST: 127.0.0.1
+          PGUSER: signaturegate_ci_owner
+          PGPASSWORD: synthetic-ci-only
+          PGDATABASE: signaturegate_regression
+          SG_DOCKER_DIRECT: '1'
+          SG_TEST_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          export PATH="/usr/lib/postgresql/16/bin:$PATH"
+          python3 scripts/upgrade_database.py --check
+          python3 scripts/test_upgrade_database.py
       - name: Bootstrap fresh canonical schema and public terminology
         shell: bash
         env:
@@ -43,7 +60,7 @@ jobs:
           psql_ci < db/schema.sql > "$RUNNER_TEMP/schema.log" 2>&1
           psql_ci < db/seeds/organization_terminology.sql > "$RUNNER_TEMP/terminology.log" 2>&1
           for attempt in first repeat; do
-            psql_ci < db/migrations/person_contact_reassignment.sql > "$RUNNER_TEMP/contact-migration-$attempt.log" 2>&1
+            psql_ci < db/migrations/archive/v1.2.0/person_contact_reassignment.sql > "$RUNNER_TEMP/contact-migration-$attempt.log" 2>&1
           done
           printf 'Native PostgreSQL server_version_num=%s\n' "$version"
       - name: Run every versioned SQL check twice and verify rollback
