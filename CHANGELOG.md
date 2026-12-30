@@ -2,9 +2,9 @@
 
 The [complete original changelog](docs/engineering/archive/source/docs/CHANGELOG.md) retains all wording, duplicate historical Unreleased checkpoints and release provenance. This root summary is canonical for current release tooling.
 
-- Add disposable GitHub-hosted native Appsmith browser acceptance (#58), reusing the MushroomProcess harness with SignatureGate fixtures, guarded reset and journeys.
-
 ## [Unreleased]
+
+- Add disposable GitHub-hosted native Appsmith browser acceptance (#58), reusing the MushroomProcess harness with SignatureGate fixtures, guarded reset and journeys.
 
 ## [v1.4.0] - 2026-12-03
 
