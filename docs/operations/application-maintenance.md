@@ -10,6 +10,24 @@ The preparer stages source privately, reuses the exact native PostgreSQL descrip
 
 Current released provenance remains source `a4550b04b955b74a993334a8ccd0456d59a3be1f`, descriptor `8497c9aee48dcc640854db693b1954c05e457b1d`, export SHA256 `ee26d58474d845ea295d71379fd4923da45fb8ae80160fc53825d86ef7e41370`. These pins describe that artifact, not the latest documentation-only commit. Do not repin them for this cleanup.
 
+## Regenerate the packaged export
+
+1. Record the reviewed, merged UI commit (40 characters) and the approved production descriptor commit. Confirm with `git log <provenance sourceCommit>..<new commit>` that everything since the last package is meant to ship; the export carries all of it.
+2. Either run the **Regenerate Appsmith export** action on `work/test3-export-sync` with both commits, or locally:
+
+   ```sh
+   git -C ../SignatureGate-Appsmith worktree add --detach /tmp/ui-source "$UI_SHA"
+   git -C ../SignatureGate-Appsmith worktree add --detach /tmp/ui-prod "$DESCRIPTOR_SHA"
+   node scripts/prepare-appsmith-release-export.mjs \
+     --source /tmp/ui-source --production-source /tmp/ui-prod \
+     --source-sha "$UI_SHA" --production-source-sha "$DESCRIPTOR_SHA" \
+     --output "appsmith/Rooted Psyche Membership Ops.json" --provenance appsmith/EXPORT_PROVENANCE.json
+   node scripts/test-appsmith-export.mjs
+   node scripts/test-prepare-appsmith-release-export.mjs
+   ```
+
+3. Commit the JSON and provenance together, keep `runtimeVerified: false` until the artifact has been exercised, and update the pins recorded below.
+
 ## Update existing runtime identities
 
 Before authorized Appsmith changes, preserve published/editor state, existing application URL/permissions, native IDs and actual saved datasource configuration. Follow the [UI repository's maintenance guide](https://github.com/RayzorDuff/SignatureGate-Appsmith/blob/master/docs/OPERATIONS.md). Never wholesale merge divergent development/production source, replace the app because import created another identity, or change private bindings by inventing descriptor fields.

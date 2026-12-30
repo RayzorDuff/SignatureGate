@@ -4,6 +4,7 @@ The [complete original changelog](docs/engineering/archive/source/docs/CHANGELOG
 
 ## [Unreleased]
 
+- Release safety (#61): inventory ships only once and only while available, with its audit row in the same statement; unship only reverses a shipment; missing tray permissions can no longer break packaged list, ship or void; a product cannot hold two issued releases (pending migration `release_single_issue`).
 - Support whole fresh-tray and freezer-tray release units (#61), disabled until `SIGNATUREGATE_TRAY_RELEASE_FORMS` enables them; guard tray shipment on MushroomProcess lifecycle, location and order state. No schema change.
 
 ## [v1.4.0] - 2026-12-03

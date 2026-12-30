@@ -170,6 +170,11 @@ try {
   for (const text of [render(listSql, {}, {capability: full}), render(shipSql, {}, {capability: full})]) {
     assert.doesNotMatch(text, /tray_state|use_by|_m2m_|mp_fulfillment_allocations|mp_commerce_picks|mp_inventory_location_eligible/);
   }
+  // An n8n instance that blocks environment access keeps trays off without breaking packaged work.
+  const blocked = new Proxy({}, {get: () => { throw new Error('access to env vars denied'); }});
+  for (const expression of [listSql, shipSql]) {
+    assert.doesNotMatch(render(expression, blocked, {capability: full}), /tray_state/);
+  }
   // Each form is enabled independently.
   assert.deepEqual(listed('fresh_tray'), withTrays('syn-fresh'));
   assert.deepEqual(listed('freezer_tray'), withTrays('syn-freezer'));
