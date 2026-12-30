@@ -36,4 +36,6 @@ Keep credentials, browser storage/auth traces, screenshots, documents and raw da
 
 Only `signaturegate-postgres` is rebound. n8n and NocoDB datasources stay unresolvable and the browser can reach only the disposable application, so release listing, shipping, uploads and signing are not exercised. It runs only on GitHub-hosted runners, proves the reviewed export against synthetic data, and is not a release gate or a host, TLS, identity-provider or recovery acceptance. Artifacts hold identities, export provenance, reports, screenshots and a redacted server log; traces are not uploaded.
 
+Known intermittent behaviour: the application's access lookup can fail to complete on page load. It refuses the page and asks for a retry; the journeys reload at most twice and log a `NOTE` line for each occurrence.
+
 Manually: **Actions → Appsmith browser acceptance (disposable containers) → Run workflow**.

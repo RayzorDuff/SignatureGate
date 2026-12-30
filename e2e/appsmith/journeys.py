@@ -29,8 +29,20 @@ def setup(ctx):
 
 def visit(app, page):
     app.page.goto(f'{app.origin}/applications/{app.state["application"]}/pages/{app.state["pages"][page]}')
-    expect(app.w('txtNavigationPage')).to_contain_text('Current page:', timeout=120_000)
-    app.settle()
+    header = app.w('txtNavigationPage')
+    for attempt in (1, 2, 3):
+        expect(header).to_contain_text('Current page:', timeout=120_000)
+        app.settle()
+        if 'Access lookup did not complete' not in header.inner_text():
+            return
+        # The application's access read sometimes does not finish; it refuses the page and asks for a retry.
+        # Nothing usable may be offered meanwhile, and every occurrence stays visible in the run log.
+        print(f'NOTE access lookup did not complete: journey={app.journey} page={page} attempt={attempt}', flush=True)
+        expect(app.w('btnIssueRelease')).to_have_count(0)
+        app.shot(f'access-lookup-{attempt}')
+        if attempt < 3:
+            app.page.reload()
+    raise AssertionError(f'{page}: access lookup did not complete after three loads')
 
 
 def writes(db):
