@@ -22,4 +22,6 @@ When upload outcome is uncertain, use **Check saved paper upload**. The request 
 
 ## Record a scoped release
 
+Whole fresh or freezer trays appear only when the operator has [enabled that form](../engineering/specifications/integrations.md#whole-tray-release-units). Selecting a tray releases the entire tray; confirm the physical tray and its label first. There is no partial-tray release.
+
 **Sacrament Release** requires eligible active Participant capacity, valid signed agreement, canonical practitioner authority and allowed storage/resource scope. Verify the actual unit and intended release before confirming. A voluntary contribution does not grant this eligibility. MushroomProcess remains the inventory owner; link exact external Product identity and preserve its movement/audit boundary. Do not use a real completed release as a test, infer ownership from location, or broaden an empty/malformed scope into all inventory.
