@@ -180,14 +180,21 @@ try {
   assert.equal(raced.filter(out => out.split('\n').some(line => line.startsWith('t|'))).length, 1, 'one winner');
   assert.equal(doShip('syn-fresh', both).error, 'tray_not_eligible', 'repeat is denied');
   assert.ok(!listed(env(both)).includes('syn-fresh'));
+  const trayState = id => rows(`SELECT tray_state FROM public.products WHERE product_id='${id}'`)[0].tray_state;
+  assert.equal(trayState('syn-fresh'), 'shipped', 'released tray is inactive for MushroomProcess tray actions');
   console.log('PASS a tray ships once under concurrency and repeats');
 
-  // The existing void path restores the location; tray_state was never changed.
+  // The existing void path restores the location and the tray lifecycle state.
   sql(render(unship['PGSQL - Mark Product UnShipped'].query, {}, {mushroomprocess_product_id: 'syn-fresh', storage_location: 'Synthetic Store'}));
+  assert.equal(trayState('syn-fresh'), 'fresh_tray');
   assert.ok(listed(env(both)).includes('syn-fresh'));
+  // Unship never revives a tray that MushroomProcess moved to another terminal state.
+  sql(render(unship['PGSQL - Mark Product UnShipped'].query, {}, {mushroomprocess_product_id: 'syn-empty', storage_location: 'Synthetic Store'}));
+  assert.equal(trayState('syn-empty'), 'empty_tray');
 
   // Packaged behaviour is unchanged, with or without trays enabled and without a location in the request.
   assert.equal(doShip('syn-package', undefined, null).ok, true);
+  assert.equal(trayState('syn-package'), null);
   console.log('PASS unship restores a tray; packaged shipping keeps its previous contract');
 } finally {
   run('dropdb', ['--force', database]);
