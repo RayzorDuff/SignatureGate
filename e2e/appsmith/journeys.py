@@ -78,11 +78,12 @@ def role_denial(ctx):
     """Real pages refuse users without the role, and the database confirms nothing was written."""
     db = ctx.db
     before = writes(db)
-    app = ctx.app('operator')  # may open the application, holds no SignatureGate role
+    app = ctx.app('operator')  # may open the application, has no SignatureGate account link or role
     for page, control in (('Contributor Functions', 'btnSubmitDonation'), ('Audit Log', 'tblAuditLog'),
                           ('Sacrament Release', 'btnIssueRelease')):
         visit(app, page)
-        expect(app.w('txtAccessDenied')).to_be_visible(timeout=TIMEOUT)
+        # An unlinked account is named as such in the page header instead of the role notice.
+        expect(app.w('txtNavigationPage')).to_contain_text('no active directory account link', timeout=TIMEOUT)
         expect(app.w(control)).to_have_count(0)
         app.shot(f'unprivileged-{page.split()[0].lower()}')
     app = ctx.app('reviewer')  # reviews documents and donations but is not a practitioner
