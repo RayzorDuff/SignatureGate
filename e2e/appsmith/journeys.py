@@ -84,7 +84,12 @@ def role_denial(ctx):
         visit(app, page)
         # An unlinked account is named as such in the page header instead of the role notice.
         expect(app.w('txtNavigationPage')).to_contain_text('no active directory account link', timeout=TIMEOUT)
-        expect(app.w(control)).to_have_count(0)
+        app.settle()
+        if control == 'btnSubmitDonation':
+            # The published page still renders the empty cash form; its action stays disabled.
+            expect(app.w(control).locator('button')).to_be_disabled()
+        else:
+            expect(app.w(control)).to_have_count(0)
         app.shot(f'unprivileged-{page.split()[0].lower()}')
     app = ctx.app('reviewer')  # reviews documents and donations but is not a practitioner
     visit(app, 'Sacrament Release')

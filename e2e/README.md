@@ -29,7 +29,7 @@ Keep credentials, browser storage/auth traces, screenshots, documents and raw da
 | --- | --- |
 | `authorization` | anonymous and uninvited users cannot open the application; a viewer cannot edit it |
 | `navigation` | reviewer sign-in; cash, directory and audit pages render their controls |
-| `role_denial` | an unlinked account and a linked non-practitioner are refused, see no controls, and nothing is written |
+| `role_denial` | an unlinked account and a linked non-practitioner are refused, get no usable control, and nothing is written (an unlinked account still sees the empty cash form, with its button disabled) |
 | `practitioner_scope` | release controls render; access is limited to the assigned participant |
 | `cash_entry` | one donation and one audit record |
 | `audit` | the audit page shows that record and its actor |

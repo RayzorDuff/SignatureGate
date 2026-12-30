@@ -43,6 +43,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # The exact reviewed commit, not GitHub's temporary merge commit.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: app
           persist-credentials: false
       - uses: actions/checkout@v4
