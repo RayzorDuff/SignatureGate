@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'db/**'
+      - 'n8n/**'
+      - 'scripts/test_tray_release_workflows.mjs'
       - '.github/workflows/canonical-sql-regressions.yml'
       - 'scripts/upgrade_database.py'
       - 'scripts/test_upgrade_database.py'
@@ -63,6 +65,15 @@ jobs:
             psql_ci < db/migrations/archive/v1.2.0/person_contact_reassignment.sql > "$RUNNER_TEMP/contact-migration-$attempt.log" 2>&1
           done
           printf 'Native PostgreSQL server_version_num=%s\n' "$version"
+      - name: Whole-tray release eligibility in the committed n8n queries
+        env:
+          PGHOST: 127.0.0.1
+          PGUSER: signaturegate_ci_owner
+          PGPASSWORD: synthetic-ci-only
+          PGDATABASE: signaturegate_regression
+        run: |
+          export PATH="/usr/lib/postgresql/16/bin:$PATH"
+          node scripts/test_tray_release_workflows.mjs
       - name: Run every versioned SQL check twice and verify rollback
         shell: bash
         env:
