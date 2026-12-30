@@ -41,7 +41,7 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "{{ `WITH input AS (\n  SELECT\n    NULLIF('${String($json.mushroomprocess_product_id ?? '').replace(/'/g, \"''\")}', '') AS product_id,\n    NULLIF('${String($json.storage_location ?? '').replace(/'/g, \"''\")}', '') AS storage_location\n), target_location AS (\n  SELECT l.nocopk, l.name\n  FROM public.locations l, input i\n  WHERE lower(l.name) = lower(i.storage_location)\n  ORDER BY l.nocopk\n  LIMIT 1\n), target_product AS (\n  SELECT p.nocopk, p.product_id, COALESCE(p.airtable_id, p.nocopk::text) AS record_id\n  FROM public.products p, input i\n  WHERE p.product_id = i.product_id\n  LIMIT 1\n), upd AS (\n  UPDATE public.products p\n  SET storage_location_id = target_location.nocopk,\n      tray_state = CASE WHEN p.item_category_mat IN ('fresh_tray', 'freezer_tray') AND p.tray_state = 'shipped'\n        THEN p.item_category_mat ELSE p.tray_state END,\n      nc_updated_at = now()\n  FROM target_location, target_product\n  WHERE p.nocopk = target_product.nocopk\n  RETURNING p.*\n)\nSELECT\n  (upd.nocopk IS NOT NULL) AS ok,\n  CASE\n    WHEN target_location.nocopk IS NULL THEN 'missing_target_location'\n    WHEN target_product.nocopk IS NULL THEN 'missing_product'\n    WHEN upd.nocopk IS NULL THEN 'not_updated'\n    ELSE NULL\n  END AS error,\n  input.product_id AS requested_mushroomprocess_product_id,\n  input.storage_location AS requested_storage_location,\n  COALESCE(upd.airtable_id, upd.nocopk::text) AS updated_product_record_id,\n  upd.product_id AS mushroomprocess_product_id,\n  target_location.name AS storage_location\nFROM input\nLEFT JOIN target_location ON true\nLEFT JOIN target_product ON true\nLEFT JOIN upd ON true;` }}",
+        "query": "{{ (() => { const writable = $('PGSQL - Tray Capability').first().json.tray_state_writable === true;\nconst input = $('Code - Validate Input').first().json;\nreturn `WITH input AS (\n  SELECT\n    NULLIF('${String(input.mushroomprocess_product_id ?? '').replace(/'/g, \"''\")}', '') AS product_id,\n    NULLIF('${String(input.storage_location ?? '').replace(/'/g, \"''\")}', '') AS storage_location\n), target_location AS (\n  SELECT l.nocopk, l.name, lower(btrim(l.name)) NOT IN ('shipped', 'consumed', 'expired') AS allowed\n  FROM public.locations l, input i\n  WHERE lower(l.name) = lower(i.storage_location)\n  ORDER BY l.nocopk\n  LIMIT 1\n), target_product AS (\n  SELECT p.nocopk, p.product_id, p.item_category_mat, COALESCE(p.airtable_id, p.nocopk::text) AS record_id,\n    EXISTS (SELECT 1 FROM public.locations cl WHERE cl.nocopk = p.storage_location_id\n      AND lower(btrim(cl.name)) = 'shipped') AS shipped\n  FROM public.products p, input i\n  WHERE p.product_id = i.product_id\n  LIMIT 1\n), upd AS (\n  UPDATE public.products p\n  SET storage_location_id = target_location.nocopk,${writable ? `\n      tray_state = CASE WHEN p.item_category_mat IN ('fresh_tray', 'freezer_tray') AND p.tray_state = 'shipped'\n        THEN p.item_category_mat ELSE p.tray_state END,` : ''}\n      nc_updated_at = now()\n  FROM target_location, target_product\n  WHERE p.nocopk = target_product.nocopk\n    AND target_location.allowed\n    -- Only reverses a shipment. It never relocates or revives other inventory.\n    AND EXISTS (SELECT 1 FROM public.locations cl WHERE cl.nocopk = p.storage_location_id\n      AND lower(btrim(cl.name)) = 'shipped')${writable ? '' : `\n    AND COALESCE(p.item_category_mat, '') NOT IN ('fresh_tray', 'freezer_tray')`}\n  RETURNING p.*\n), outcome AS (\n  SELECT\n    CASE\n      WHEN target_location.nocopk IS NULL THEN 'missing_target_location'\n      WHEN target_product.nocopk IS NULL THEN 'missing_product'\n      WHEN NOT target_location.allowed THEN 'invalid_target_location'\n      WHEN upd.nocopk IS NULL AND target_product.shipped\n        AND target_product.item_category_mat IN ('fresh_tray', 'freezer_tray') AND NOT ${writable} THEN 'tray_restore_unavailable'\n      WHEN upd.nocopk IS NULL AND target_product.shipped THEN 'not_updated'\n      ELSE NULL\n    END AS error,\n    upd.nocopk IS NOT NULL AS restocked,\n    target_product.record_id, target_product.product_id, target_location.name AS location_name\n  FROM input\n  LEFT JOIN target_location ON true\n  LEFT JOIN target_product ON true\n  LEFT JOIN upd ON true\n), audit AS (\n  INSERT INTO public.audit_log(actor, action, entity_type, entity_id, details)\n  SELECT 'n8n', CASE WHEN restocked THEN 'product.unshipped' ELSE 'product.unship_skipped' END, 'product',\n    COALESCE(product_id, record_id),\n    jsonb_build_object('product_id', product_id, 'record_id', record_id,\n      'storage_location', location_name, 'source', 'signaturegate_pgsql_workflow')\n  FROM outcome WHERE error IS NULL\n)\nSELECT\n  outcome.error IS NULL AS ok,\n  outcome.error,\n  outcome.restocked,\n  input.product_id AS requested_mushroomprocess_product_id,\n  input.storage_location AS requested_storage_location,\n  outcome.record_id AS updated_product_record_id,\n  outcome.product_id AS mushroomprocess_product_id,\n  outcome.location_name AS storage_location\nFROM input\nCROSS JOIN outcome;`; })() }}",
         "options": {}
       },
       "name": "PGSQL - Mark Product UnShipped",
@@ -61,29 +61,8 @@
     },
     {
       "parameters": {
-        "operation": "executeQuery",
-        "query": "{{ `INSERT INTO public.audit_log(actor, action, entity_type, entity_id, details)\nVALUES (\n  'n8n',\n  'product.unshipped',\n  'product',\n  '${String($('Code - Assert Product UnShipped').first().json.mushroomprocess_product_id || $('Code - Assert Product UnShipped').first().json.updated_product_record_id || 'unknown').replace(/'/g, \"''\")}',\n  jsonb_build_object(\n    'product_id', '${String($('Code - Assert Product UnShipped').first().json.mushroomprocess_product_id || '').replace(/'/g, \"''\")}',\n    'record_id', '${String($('Code - Assert Product UnShipped').first().json.updated_product_record_id || '').replace(/'/g, \"''\")}',\n    'storage_location', '${String($('Code - Assert Product UnShipped').first().json.storage_location || '').replace(/'/g, \"''\")}',\n    'source', 'signaturegate_pgsql_workflow'\n  )\n)\nRETURNING audit_log_id;` }}",
-        "options": {}
-      },
-      "name": "PG - Audit product unshipped",
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2,
-      "position": [
-        800,
-        80
-      ],
-      "id": "164ae544-8641-42c5-9df2-edde40ef3213",
-      "credentials": {
-        "postgres": {
-          "id": "r064ogulZ44Ose76",
-          "name": "mushroomprocess_bridge"
-        }
-      }
-    },
-    {
-      "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { ok: true, updated_product_record_id: $('Code - Assert Product UnShipped').first().json.updated_product_record_id, mushroomprocess_product_id: $('Code - Assert Product UnShipped').first().json.mushroomprocess_product_id, storage_location: $('Code - Assert Product UnShipped').first().json.storage_location } }}",
+        "responseBody": "={{ { ok: true, restocked: $('Code - Assert Product UnShipped').first().json.restocked, updated_product_record_id: $('Code - Assert Product UnShipped').first().json.updated_product_record_id, mushroomprocess_product_id: $('Code - Assert Product UnShipped').first().json.mushroomprocess_product_id, storage_location: $('Code - Assert Product UnShipped').first().json.storage_location } }}",
         "options": {}
       },
       "name": "Respond",
@@ -107,6 +86,27 @@
         672,
         -96
       ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH needed(rel, col, priv, state_only) AS (VALUES\n  ('public.products', 'tray_state', 'SELECT', true),\n  ('public.products', 'tray_state', 'UPDATE', true),\n  ('public.products', 'use_by', 'SELECT', false),\n  ('public.locations', 'type', 'SELECT', false),\n  ('public.locations', 'active', 'SELECT', false),\n  ('public._m2m_products_ecommerce_orders_ecommerce_orders', 'products_id', 'SELECT', false),\n  ('public._m2m_ecommerce_orders_products_products', 'products_id', 'SELECT', false),\n  ('public.mp_fulfillment_allocations', 'product_id', 'SELECT', false),\n  ('public.mp_commerce_picks', 'product_id', 'SELECT', false)\n), granted AS (\n  SELECT n.state_only, COALESCE(has_column_privilege(a.attrelid, a.attnum, n.priv), false) AS ok\n  FROM needed n\n  LEFT JOIN pg_attribute a ON a.attrelid = to_regclass(n.rel) AND a.attname = n.col AND NOT a.attisdropped\n)\nSELECT\n  bool_and(ok) FILTER (WHERE state_only) AS tray_state_writable,\n  bool_and(ok) AND COALESCE(has_function_privilege(\n    to_regprocedure('public.mp_inventory_location_eligible(bigint)')::oid, 'EXECUTE'), false) AS tray_capable\nFROM granted;",
+        "options": {}
+      },
+      "id": "9146bc85-8c0d-5983-9fe6-c3c5fdb752c0",
+      "name": "PGSQL - Tray Capability",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [
+        360,
+        180
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "r064ogulZ44Ose76",
+          "name": "mushroomprocess_bridge"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -126,7 +126,7 @@
       "main": [
         [
           {
-            "node": "PGSQL - Mark Product UnShipped",
+            "node": "PGSQL - Tray Capability",
             "type": "main",
             "index": 0
           }
@@ -144,7 +144,7 @@
         ]
       ]
     },
-    "PG - Audit product unshipped": {
+    "Code - Assert Product UnShipped": {
       "main": [
         [
           {
@@ -155,11 +155,11 @@
         ]
       ]
     },
-    "Code - Assert Product UnShipped": {
+    "PGSQL - Tray Capability": {
       "main": [
         [
           {
-            "node": "PG - Audit product unshipped",
+            "node": "PGSQL - Mark Product UnShipped",
             "type": "main",
             "index": 0
           }

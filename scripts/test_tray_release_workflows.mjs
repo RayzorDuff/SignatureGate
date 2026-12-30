@@ -1,6 +1,6 @@
 // Whole-tray release eligibility (#61). Synthetic, non-controlled fixtures only.
 //
-// Runs the committed n8n list/ship queries against a throwaway database that this
+// Runs the committed n8n list/ship/unship queries against a throwaway database that this
 // script creates and drops. Needs psql/createdb/dropdb and the usual PG* variables
 // pointing at a disposable server. Set MP_SCHEMA_DIR to a MushroomProcess
 // schema/pgsql/base directory to run against the real inventory schema instead of
@@ -18,13 +18,20 @@ const ship = workflow('Mark Product Shipped');
 const unship = workflow('Mark Product UnShipped');
 const listSql = list['PGSQL - List Available Products'].query;
 const shipSql = ship['PGSQL - Mark Product Shipped'].query;
+const unshipSql = unship['PGSQL - Mark Product UnShipped'].query;
 
 const predicate = read('n8n/code/tray_release_eligibility.sql').trimEnd();
 assert.ok(listSql.includes(predicate), 'list workflow must embed the reviewed tray predicate exactly');
 assert.ok(shipSql.includes(predicate), 'ship workflow must embed the reviewed tray predicate exactly');
+const capabilitySql = read('n8n/code/tray_capability.sql').trim();
+for (const [name, nodes] of Object.entries({list, ship, unship})) {
+  assert.equal(nodes['PGSQL - Tray Capability'].query.trim(), capabilitySql, `${name} capability query`);
+}
 
-const render = (expression, $env = {}, $json = {}) =>
-  vm.runInNewContext(expression.replace(/^\{\{/, '').replace(/\}\}$/, ''), {$env, $json, String});
+// Evaluate an n8n expression the way the node would, with the upstream node outputs it reads.
+const render = (expression, $env = {}, {capability = {}, input = {}} = {}) =>
+  vm.runInNewContext(expression.replace(/^\{\{/, '').replace(/\}\}$/, ''), {$env, String,
+    $: name => ({first: () => ({json: name === 'PGSQL - Tray Capability' ? capability : input})})});
 
 const database = `signaturegate_tray_synthetic_${process.pid}`;
 function run(command, args, input) {
@@ -35,14 +42,15 @@ function run(command, args, input) {
 }
 const psqlArgs = ['-X', '-q', '-t', '-A', '-v', 'ON_ERROR_STOP=1', '-d', database];
 const sql = text => run('psql', psqlArgs, text);
-const rows = query => {
-  const out = sql(`SELECT COALESCE(json_agg(row_to_json(q)), '[]') FROM (${query.trim().replace(/;$/, '')}) q;`);
+const rows = (query, role) => {
+  const out = sql(`${role ? `SET ROLE ${role};\n` : ''}SELECT COALESCE(json_agg(row_to_json(q)), '[]') FROM (${query.trim().replace(/;$/, '')}) q;`);
   return JSON.parse(out);
 };
-// The ship statement is a data-modifying WITH, so it cannot be nested in a subquery.
-const shipQuery = text => {
-  const out = sql(text.trim().replace(/;$/, '').replace(/\nSELECT\n  \(upd\.nocopk/, ',\nresult AS (\nSELECT\n  (upd.nocopk') +
-    '\n) SELECT row_to_json(result) FROM result;');
+// Ship and unship are data-modifying WITH statements, so they cannot be nested in a subquery.
+const execute = (text, role) => {
+  const body = text.trim().replace(/;$/, '');
+  const at = body.lastIndexOf('\nSELECT\n');
+  const out = sql(`${role ? `SET ROLE ${role};\n` : ''}${body.slice(0, at)},\nresult AS (${body.slice(at)}\n) SELECT row_to_json(result) FROM result;`);
   return JSON.parse(out);
 };
 
@@ -88,6 +96,7 @@ const deniedTrays = {
   'syn-picked': ['fresh_tray', 'fresh_tray']
 };
 
+const restricted = `sg_tray_restricted_${process.pid}`;
 run('createdb', [database]);
 try {
   if (process.env.MP_SCHEMA_DIR) {
@@ -97,11 +106,15 @@ try {
   } else {
     sql(standIn);
   }
+  // The inventory workflows already write an audit table that MushroomProcess's base schema does not define.
+  sql(`CREATE TABLE IF NOT EXISTS public.audit_log (audit_log_id bigserial PRIMARY KEY, actor text, action text,
+    entity_type text, entity_id text, details jsonb);`);
   // Link rows below deliberately have no parent orders; skip FK/trigger checks for fixtures only.
   const fixtures = [`SET session_replication_role = replica;`,
     `INSERT INTO public.locations (nocopk,name,type,active) VALUES
        (900001,'Synthetic Store',NULL,true),(900003,'Synthetic Retired',NULL,true),
-       (900004,'Synthetic Bin','terminal',true);`,
+       (900004,'Synthetic Bin','terminal',true),(900006,'Consumed',NULL,true),
+       (900007,'Synthetic Other Store',NULL,true);`,
     `INSERT INTO public.locations (nocopk,name,active) SELECT 900005,'Shipped',true
        WHERE NOT EXISTS (SELECT 1 FROM public.locations WHERE lower(name)='shipped');`,
     `INSERT INTO public.strains (nocopk,species_strain,regulated) VALUES
@@ -118,6 +131,10 @@ try {
   for (const [id, args] of Object.entries({...eligibleTrays, ...deniedTrays})) add(id, ...args);
   add('syn-package', 'freezedriedmushrooms', null, {package_class: "'retail'", net_weight_g: 28});
   add('syn-package-sample', 'freezedriedmushrooms', null, {package_class: "'sample'"});
+  add('syn-package-b', 'freezedriedmushrooms', null, {package_class: "'retail'"});
+  add('syn-package-consumed', 'freezedriedmushrooms', null, {storage_location_id: 900006});
+  add('syn-package-unregulated', 'freezedriedmushrooms', null, {strain_id: 900002});
+  add('syn-package-idle', 'freezedriedmushrooms', null);
   fixtures.push(
     `INSERT INTO public._m2m_products_ecommerce_orders_ecommerce_orders (products_id,ecommerce_orders_id) VALUES (${ids['syn-order-a']},1);`,
     `INSERT INTO public._m2m_ecommerce_orders_products_products (ecommerce_orders_id,products_id) VALUES (1,${ids['syn-order-b']});`,
@@ -125,24 +142,39 @@ try {
     `INSERT INTO public.mp_commerce_picks (product_id,provider,site_key,reference,line_id) VALUES (${ids['syn-picked']},'syn','syn','syn','1');`);
   sql(fixtures.join('\n'));
 
-  const listed = env => rows(render(listSql, env).replace(/^SELECT COALESCE\(json_agg[\s\S]*?FROM \(/, '').replace(/\) product_rows;\s*$/, ''))
-    .filter(row => row.mushroomprocess_product_id.startsWith('syn-'))
-    .map(row => row.mushroomprocess_product_id).sort();
+  const capability = role => rows(capabilitySql, role)[0];
+  const full = capability();
+  assert.deepEqual(full, {tray_state_writable: true, tray_capable: true});
   const env = forms => (forms === undefined ? {} : {SIGNATUREGATE_TRAY_RELEASE_FORMS: forms});
-  const body = (id, location = 'Synthetic Store') => ({mushroomprocess_product_id: id, storage_location_name: location});
-  const doShip = (id, forms, location) => shipQuery(render(shipSql, env(forms), body(id, location)));
+  const listRows = (forms, role) => rows(render(listSql, env(forms), {capability: capability(role)})
+    .replace(/^SELECT COALESCE\(json_agg[\s\S]*?FROM \(/, '').replace(/\) product_rows;\s*$/, ''), role);
+  const listed = (forms, role) => listRows(forms, role).map(row => row.mushroomprocess_product_id)
+    .filter(id => id.startsWith('syn-')).sort();
+  const packages = ['syn-package', 'syn-package-b', 'syn-package-idle'];
+  const withTrays = (...trays) => [...packages, ...trays].sort();
+  const doShip = (id, forms, location = 'Synthetic Store', role) => execute(render(shipSql, env(forms), {capability: capability(role),
+    input: {mushroomprocess_product_id: id, storage_location_name: location}}), role);
+  const doUnship = (id, location = 'Synthetic Store', role) => execute(render(unshipSql, {}, {capability: capability(role),
+    input: {mushroomprocess_product_id: id, storage_location: location}}), role);
+  const state = id => rows(`SELECT p.tray_state, l.name AS location FROM public.products p
+    LEFT JOIN public.locations l ON l.nocopk=p.storage_location_id WHERE p.product_id='${id}'`)[0];
+  const audits = (id, action) => rows(`SELECT 1 FROM public.audit_log WHERE entity_id='${id}' AND action='${action}'`).length;
   const both = 'fresh_tray, freezer_tray';
 
   // Disabled by default, and unrecognised values enable nothing.
   for (const forms of [undefined, '', 'true', 'freezedriedmushrooms', "x') OR true --"]) {
-    assert.deepEqual(listed(env(forms)), ['syn-package'], `no trays for ${forms}`);
+    assert.deepEqual(listed(forms), packages, `no trays for ${forms}`);
     for (const id of Object.keys(eligibleTrays)) assert.equal(doShip(id, forms).error, 'tray_not_eligible');
   }
+  // With no form configured the statements contain none of the tray-only objects.
+  for (const text of [render(listSql, {}, {capability: full}), render(shipSql, {}, {capability: full})]) {
+    assert.doesNotMatch(text, /tray_state|use_by|_m2m_|mp_fulfillment_allocations|mp_commerce_picks|mp_inventory_location_eligible/);
+  }
   // Each form is enabled independently.
-  assert.deepEqual(listed(env('fresh_tray')), ['syn-fresh', 'syn-package']);
-  assert.deepEqual(listed(env('freezer_tray')), ['syn-freezer', 'syn-package']);
+  assert.deepEqual(listed('fresh_tray'), withTrays('syn-fresh'));
+  assert.deepEqual(listed('freezer_tray'), withTrays('syn-freezer'));
   assert.equal(doShip('syn-freezer', 'fresh_tray').error, 'tray_not_eligible');
-  assert.deepEqual(listed(env(both)), ['syn-freezer', 'syn-fresh', 'syn-package']);
+  assert.deepEqual(listed(both), withTrays('syn-fresh', 'syn-freezer'));
   console.log('PASS trays are off by default and enabled per form; packaged listing unaffected');
 
   for (const id of Object.keys(deniedTrays)) {
@@ -153,49 +185,95 @@ try {
   for (const location of ['Somewhere Else', '', null]) {
     assert.equal(doShip('syn-fresh', both, location).error, 'tray_not_eligible', 'selected location must match');
   }
-  assert.equal(rows(`SELECT 1 FROM public.products p JOIN public.locations l ON l.nocopk=p.storage_location_id
-    WHERE p.product_id LIKE 'syn-%' AND lower(l.name)='shipped'`).length, 0, 'denials move nothing');
-  console.log('PASS ineligible lifecycle, sample, strain, location, order and stale-selection trays are denied');
+  for (const id of ['syn-package-sample', 'syn-package-consumed', 'syn-package-unregulated']) {
+    assert.equal(doShip(id, both, null).error, 'product_not_available', id);
+  }
+  assert.equal(doShip('syn-package', both, 'Synthetic Other Store').error, 'product_not_available', 'stale packaged selection');
+  assert.equal(rows(`SELECT 1 FROM public.audit_log`).length, 0, 'denials move and audit nothing');
+  console.log('PASS ineligible, stale and unavailable inventory is denied');
 
   const response = vm.runInNewContext('(function(){' + list['Code - Filter & Normalize'].jsCode + '})()', {
     $: name => name === 'Webhook - List Products'
       ? {first: () => ({json: {query: {storage_locations_json: '["Synthetic Store"]'}}})}
-      : {first: () => ({json: {records: rows(render(listSql, env(both)).replace(/^SELECT COALESCE\(json_agg[\s\S]*?FROM \(/, '').replace(/\) product_rows;\s*$/, ''))}})}
+      : {first: () => ({json: {records: listRows(both)}})}
   })[0].json;
   const shaped = Object.fromEntries(response.data.map(row => [row.mushroomprocess_product_id, [row.release_form, row.unit]]));
   assert.deepEqual(shaped['syn-fresh'], ['fresh_tray', 'tray']);
   assert.deepEqual(shaped['syn-freezer'], ['freezer_tray', 'tray']);
   assert.deepEqual(shaped['syn-package'], ['package', 'g']);
 
-  // Concurrent ship of one tray: exactly one succeeds.
-  const concurrent = () => new Promise((resolve, reject) => {
+  // Concurrent ship of one item: exactly one succeeds, for a tray and for a package.
+  const concurrent = id => new Promise((resolve, reject) => {
     const child = spawn('psql', psqlArgs);
     let out = '';
     child.stdout.on('data', chunk => { out += chunk; });
     child.on('error', reject);
     child.on('close', code => code === 0 ? resolve(out) : reject(new Error('concurrent psql failed')));
-    child.stdin.end(`BEGIN;\n${render(shipSql, env(both), body('syn-fresh')).trim()}\nSELECT pg_sleep(1);\nCOMMIT;\n`);
+    const statement = render(shipSql, env(both), {capability: full,
+      input: {mushroomprocess_product_id: id, storage_location_name: 'Synthetic Store'}}).trim();
+    child.stdin.end(`BEGIN;\n${statement}\nSELECT pg_sleep(1);\nCOMMIT;\n`);
   });
-  const raced = await Promise.all([concurrent(), concurrent()]);
-  assert.equal(raced.filter(out => out.split('\n').some(line => line.startsWith('t|'))).length, 1, 'one winner');
-  assert.equal(doShip('syn-fresh', both).error, 'tray_not_eligible', 'repeat is denied');
-  assert.ok(!listed(env(both)).includes('syn-fresh'));
-  const trayState = id => rows(`SELECT tray_state FROM public.products WHERE product_id='${id}'`)[0].tray_state;
-  assert.equal(trayState('syn-fresh'), 'shipped', 'released tray is inactive for MushroomProcess tray actions');
-  console.log('PASS a tray ships once under concurrency and repeats');
+  for (const id of ['syn-fresh', 'syn-package-b']) {
+    const raced = await Promise.all([concurrent(id), concurrent(id)]);
+    assert.equal(raced.filter(out => out.split('\n').some(line => line.startsWith('t|'))).length, 1, `${id}: one winner`);
+    assert.equal(audits(id, 'product.shipped'), 1, `${id}: one audit row`);
+  }
+  assert.equal(doShip('syn-fresh', both).error, 'tray_not_eligible', 'repeat tray ship is denied');
+  assert.equal(doShip('syn-package-b', both, null).error, 'product_not_available', 'repeat package ship is denied');
+  assert.ok(!listed(both).includes('syn-fresh'));
+  assert.equal(state('syn-fresh').tray_state, 'shipped', 'released tray is inactive for MushroomProcess tray actions');
+  console.log('PASS an item ships once under concurrency and repeats, with one audit row');
 
-  // The existing void path restores the location and the tray lifecycle state.
-  sql(render(unship['PGSQL - Mark Product UnShipped'].query, {}, {mushroomprocess_product_id: 'syn-fresh', storage_location: 'Synthetic Store'}));
-  assert.equal(trayState('syn-fresh'), 'fresh_tray');
-  assert.ok(listed(env(both)).includes('syn-fresh'));
-  // Unship never revives a tray that MushroomProcess moved to another terminal state.
-  sql(render(unship['PGSQL - Mark Product UnShipped'].query, {}, {mushroomprocess_product_id: 'syn-empty', storage_location: 'Synthetic Store'}));
-  assert.equal(trayState('syn-empty'), 'empty_tray');
+  // Unship only reverses a shipment.
+  assert.equal(doUnship('syn-fresh', 'Consumed').error, 'invalid_target_location');
+  assert.equal(doUnship('syn-fresh', 'Shipped').error, 'invalid_target_location');
+  assert.deepEqual(doUnship('syn-fresh').restocked, true);
+  assert.deepEqual(state('syn-fresh'), {tray_state: 'fresh_tray', location: 'Synthetic Store'});
+  assert.ok(listed(both).includes('syn-fresh'));
+  const retry = doUnship('syn-fresh', 'Synthetic Other Store');
+  assert.deepEqual([retry.ok, retry.restocked], [true, false], 'a retry never relocates');
+  for (const [id, location] of [['syn-package-consumed', 'Consumed'], ['syn-empty', 'Synthetic Store'], ['syn-package-idle', 'Synthetic Store']]) {
+    const result = doUnship(id, 'Synthetic Other Store');
+    assert.deepEqual([result.ok, result.restocked], [true, false], id);
+    assert.equal(state(id).location, location, `${id} is not moved or revived`);
+    assert.equal(audits(id, 'product.unshipped'), 0, id);
+    assert.equal(audits(id, 'product.unship_skipped'), 1, id);
+  }
+  console.log('PASS unship restores only shipped inventory and never relocates or revives anything else');
 
-  // Packaged behaviour is unchanged, with or without trays enabled and without a location in the request.
-  assert.equal(doShip('syn-package', undefined, null).ok, true);
-  assert.equal(trayState('syn-package'), null);
-  console.log('PASS unship restores a tray; packaged shipping keeps its previous contract');
+  // A role holding only the grants the workflows needed before #61.
+  sql(`CREATE ROLE ${restricted};
+    GRANT USAGE ON SCHEMA public TO ${restricted};
+    GRANT SELECT, UPDATE (storage_location_id, nc_updated_at) ON public.products TO ${restricted};
+    GRANT SELECT (nocopk, name) ON public.locations TO ${restricted};
+    GRANT SELECT (nocopk, species_strain, regulated) ON public.strains TO ${restricted};
+    GRANT INSERT, SELECT ON public.audit_log TO ${restricted};
+    GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO ${restricted};
+    REVOKE EXECUTE ON FUNCTION public.mp_inventory_location_eligible(bigint) FROM PUBLIC;`);
+  // MushroomProcess triggers run as the caller, so any role that can move a product already holds these.
+  if (process.env.MP_SCHEMA_DIR) sql(`
+    GRANT SELECT ON public.mp_commerce_picks, public.mp_fulfillment_allocations TO ${restricted};
+    GRANT SELECT, INSERT, UPDATE, DELETE ON public._m2m_products_locations_storage_location TO ${restricted};`);
+  assert.deepEqual(capability(restricted), {tray_state_writable: false, tray_capable: false});
+  for (const forms of [undefined, both]) {
+    assert.deepEqual(listed(forms, restricted), ['syn-package', 'syn-package-idle'], `packaged listing, forms=${forms}`);
+    assert.equal(doShip('syn-package', forms, 'Synthetic Store', restricted).ok, true, 'packaged ship');
+    assert.equal(doUnship('syn-package', 'Synthetic Store', restricted).restocked, true, 'packaged void');
+    assert.equal(doShip('syn-freezer', forms, 'Synthetic Store', restricted).error, 'tray_not_eligible');
+  }
+  // A tray released while capable is not half-restored if grants are later lost.
+  assert.equal(doShip('syn-freezer', both).ok, true);
+  assert.equal(doUnship('syn-freezer', 'Synthetic Store', restricted).error, 'tray_restore_unavailable');
+  assert.deepEqual(state('syn-freezer'), {tray_state: 'shipped', location: 'Shipped'});
+  assert.equal(doUnship('syn-freezer').restocked, true);
+  console.log('PASS packaged list, ship and void work with only the previous grants; trays stay closed');
+
+  // The move and its audit row are one statement: if audit cannot be written, nothing moves.
+  sql(`REVOKE INSERT ON public.audit_log FROM ${restricted};`);
+  assert.throws(() => doShip('syn-package', undefined, 'Synthetic Store', restricted), /permission denied/);
+  assert.equal(state('syn-package').location, 'Synthetic Store');
+  console.log('PASS shipping is atomic with its audit record');
 } finally {
   run('dropdb', ['--force', database]);
+  run('psql', ['-X', '-q', '-v', 'ON_ERROR_STOP=1', '-d', process.env.PGDATABASE || 'postgres'], `DROP ROLE IF EXISTS ${restricted};`);
 }

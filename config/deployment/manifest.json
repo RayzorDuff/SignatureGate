@@ -173,7 +173,7 @@
     },
     {
       "path": "n8n/workflows/SignatureGate - PGSQL - List Available Sacrament Products.json",
-      "sha256": "132de8c40e4859a42630e229196b034d284c62cc198e14b0bdd335a4e7df5c83",
+      "sha256": "840b22d4d563f5dee273874223dbbdd8f885dbedfa4a90e7ff98a64e6590973d",
       "repository_id": "0mAHXDGhAjdlllrO",
       "repository_active": true,
       "webhook_paths": [

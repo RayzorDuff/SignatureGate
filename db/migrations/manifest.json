@@ -205,6 +205,13 @@
       "path": "db/migrations/archive/v1.3.0/givebutter_address_identity.sql",
       "origin_path": "db/migrations/givebutter_address_identity.sql",
       "sha256": "7108a12ed8f9218d276f7717c1e6877a44bfcdd61ab924d28dfedf3e3e8136af"
+    },
+    {
+      "id": "release_single_issue",
+      "release": "next",
+      "path": "db/migrations/release_single_issue.sql",
+      "origin_path": "db/migrations/release_single_issue.sql",
+      "sha256": "68d1faba4f35ae1b763728fc4faf6825d98a85c337405cbd5337ca8403110752"
     }
   ]
 }

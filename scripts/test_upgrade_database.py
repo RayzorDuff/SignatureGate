@@ -75,6 +75,8 @@ class Upgrade(unittest.TestCase):
         data = upgrade.load(ROOT)
         self.assertEqual(upgrade.validate(ROOT, data), [])
         for entry in data['entries']:
+            if entry['release'] == data['target_release']:
+                continue  # unreleased: there is no tag to compare against yet
             tag = 'v' + entry['release']
             self.assertEqual((ROOT / entry['path']).read_text(), released(tag, entry['origin_path']), entry['id'])
 
@@ -93,9 +95,13 @@ class Upgrade(unittest.TestCase):
         self.psql('DROP TABLE public.sg_keep;')
         self.assertEqual(self.schema(self.name), self.current())
 
-    def test_published_sources_already_current(self):
+    def test_published_sources_upgrade_to_current(self):
         for source in ('1.3.0', '1.4.0'):
             self.fresh(released('v' + source, 'db/schema.sql'))
+            with self.assertRaisesRegex(upgrade.Refused, 'pending'):
+                self.run_upgrade(source, verify=True)
+            self.apply(source)
+            self.apply(source)
             self.run_upgrade(source, verify=True)
             self.assertEqual(self.schema(self.name), self.current())
 
