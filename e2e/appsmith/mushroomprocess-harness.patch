@@ -20,7 +20,7 @@ index 9a10dff..56f7c74 100644
  
  ## Appsmith behaviour the helpers account for
 diff --git a/e2e/appsmith/journeys.py b/e2e/appsmith/journeys.py
-index f1effc9..d81ce6b 100644
+index f1effc9..efb3611 100644
 --- a/e2e/appsmith/journeys.py
 +++ b/e2e/appsmith/journeys.py
 @@ -425,12 +425,15 @@ class Context:
@@ -43,7 +43,7 @@ index f1effc9..d81ce6b 100644
      if not args.origin.startswith('http://127.0.0.1:'):
          raise SystemExit('Disposable CI only')
      journeys = dict(JOURNEYS)
-+    namespace = {'__name__': 'extra_journeys', 'App': App, 'DB': DB, 'TIMEOUT': TIMEOUT}
++    namespace = {'__name__': 'extra_journeys', '__file__': str(args.extra), 'App': App, 'DB': DB, 'TIMEOUT': TIMEOUT}
      if args.extra:
 -        namespace = {'__name__': 'extra_journeys'}
          exec(compile(args.extra.read_text(), str(args.extra), 'exec'), namespace)
