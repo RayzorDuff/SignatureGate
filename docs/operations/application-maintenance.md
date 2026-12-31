@@ -16,6 +16,21 @@ Before authorized Appsmith changes, preserve published/editor state, existing ap
 
 Update only the identified necessary n8n workflow, preserving deployed ID, routes, authentication, schedules and private credential bindings. Check the actual destination of each database/storage/signing/accounting node. Node exports can have changed IDs/layout; preserve live identity and request history rather than treating an exported ID as deployment discovery. No new workflow activation follows from a checked-in active flag.
 
+## Routine deployment: what is automated
+
+| Step | Today | Automation status |
+| --- | --- | --- |
+| Database schema | `scripts/upgrade_database.py` | Planned, applied and verified by the RootedOps coordinated deployment ([Upgrading](../UPGRADING.md)) |
+| Appsmith UI | In the established Git-connected application: Pull the reviewed branch, preview, Deploy | **Operator step.** No supported publish API for Appsmith CE has been qualified; do not substitute private endpoints or import the packaged JSON over production |
+| Appsmith export | `prepare-appsmith-release-export.mjs` from exact pins | Automated; used for installation, recovery and CI only |
+| n8n workflows | Update the individual workflow by its live ID, keeping credential bindings and published state | **Operator step** until the shared installer handles SignatureGate workflows ([RootedOps #303](https://github.com/RayzorDuff/RootedOps/issues/303)) |
+
+Order for a release that changes more than one: back up and stop affected writers; database; n8n workflows; Appsmith Pull and Deploy; verify; resume. The database goes first because new UI and workflows may call new functions.
+
+Before the Appsmith step record the application URL, Git branch, currently published commit and datasource aliases. After Deploy confirm the published commit equals the approved one, the URL and page IDs are unchanged, and each datasource still points at its recorded database. To roll back, check out the prior reviewed commit on the deployment branch, then Pull and Deploy in the same application.
+
+Two workflow families exist for inventory, `Airtable` and `PGSQL`; update only the family the installation actually runs. Checked-in `active` flags describe the export, not the target.
+
 ## Historical tool consumers
 
 Current startup tests and read-only collectors consume the byte-preserved v1.2.0 engineering/source files at their relocated paths. `validate_historical_upgrade_manifest.py` checks the archived draft against its original planning commit and materializes the original layout into a temporary workspace before invoking today's validation guards. Future schemas are not required to match that old baseline.
