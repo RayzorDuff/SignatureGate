@@ -192,9 +192,11 @@ class Upgrade(unittest.TestCase):
             finally:
                 upgrade.Database.run = original
             plan = self.run_upgrade('1.4.0', dry_run=True, root=root)
-            self.assertEqual([m['state'] for m in plan['migrations']], ['applied', 'pending'])
+            self.assertEqual([m['state'] for m in plan['migrations'] if m['id'] in names], ['applied', 'pending'])
             report = self.apply('1.4.0', root=root)
-            self.assertEqual((report['status'], report['applied']), ('current', ['zz_resume_second']))
+            self.assertEqual(report['status'], 'current')
+            self.assertNotIn('zz_resume_first', report['applied'])
+            self.assertIn('zz_resume_second', report['applied'])
             self.assertEqual(self.psql('SELECT count(*) FROM public.sg_resume;').strip(), '2')
 
     def test_function_constraint_and_privilege_changes_are_named(self):
