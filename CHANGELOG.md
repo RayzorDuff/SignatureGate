@@ -4,6 +4,8 @@ The [complete original changelog](docs/engineering/archive/source/docs/CHANGELOG
 
 ## [Unreleased]
 
+- Add disposable GitHub-hosted native Appsmith browser acceptance (#58), reusing the MushroomProcess harness with SignatureGate fixtures, guarded reset and journeys.
+
 ## [v1.4.0] - 2026-12-03
 
 - Reconcile product, installation, operator and technical documentation under one authoritative docs/ tree; preserve originals and remove obsolete active rollout/session copies.
