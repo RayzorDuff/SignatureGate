@@ -93,6 +93,61 @@ BEGIN
     RAISE EXCEPTION 'Release used an unauthorized storage location';
   END IF;
 
+  -- #61: a whole-tray unit uses the same guarded release contract.
+  v_denied := false;
+  BEGIN
+    PERFORM * FROM public.issue19_record_sacrament_release(
+      'issue19-release-reviewer@example.invalid',v_target_member,
+      v_practitioner,NULL,'SYNTHETIC-TRAY-DENIED','Synthetic tray',1,'tray',454,
+      'test','Issue 19 Test Vault','Denied',NULL);
+  EXCEPTION WHEN OTHERS THEN
+    v_denied := position('signed sacrament agreement' in SQLERRM)>0;
+  END;
+  IF NOT v_denied THEN RAISE EXCEPTION 'Tray release bypassed the agreement requirement'; END IF;
+
+  SELECT result.release_id INTO v_release
+  FROM public.issue19_record_sacrament_release(
+    'issue19-release-reviewer@example.invalid',v_target_member,
+    v_practitioner,NULL,'SYNTHETIC-TRAY','Synthetic tray',1,'tray',454,
+    'test','Issue 19 Test Vault','Verification','Reviewer override') result;
+  IF NOT EXISTS (SELECT 1 FROM public.releases release
+      WHERE release.release_id=v_release AND release.quantity=1
+        AND release.unit='tray' AND release.net_weight_g=454
+        AND release.release_type='sacrament_release')
+    OR NOT EXISTS (SELECT 1 FROM public.audit_log
+      WHERE action='release.issued' AND entity_id=v_release::text) THEN
+    RAISE EXCEPTION 'Whole-tray release or its audit record is incomplete';
+  END IF;
+
+  -- #61: the same product cannot hold a second issued release; a voided one does not block.
+  v_denied := false;
+  BEGIN
+    PERFORM * FROM public.issue19_record_sacrament_release(
+      'issue19-release-reviewer@example.invalid',v_target_member,
+      v_practitioner,NULL,'SYNTHETIC-TRAY','Synthetic tray',1,'tray',454,
+      'test','Issue 19 Test Vault','Verification','Reviewer override');
+  EXCEPTION WHEN OTHERS THEN
+    v_denied := position('already has an issued release' in SQLERRM)>0;
+  END;
+  IF NOT v_denied THEN RAISE EXCEPTION 'A second issued release was recorded for one product'; END IF;
+
+  v_denied := false;
+  BEGIN
+    PERFORM * FROM public.issue19_record_sacrament_release(
+      'issue19-release-reviewer@example.invalid',v_target_member,
+      v_practitioner,NULL,'SYNTHETIC-TRAY-PARTIAL','Synthetic tray',2,'tray',454,
+      'test','Issue 19 Test Vault','Verification','Reviewer override');
+  EXCEPTION WHEN OTHERS THEN
+    v_denied := position('quantity must be 1' in SQLERRM)>0;
+  END;
+  IF NOT v_denied THEN RAISE EXCEPTION 'A tray was released with a quantity other than one'; END IF;
+
+  UPDATE public.releases SET status='voided' WHERE release_id=v_release;
+  PERFORM * FROM public.issue19_record_sacrament_release(
+    'issue19-release-reviewer@example.invalid',v_target_member,
+    v_practitioner,NULL,'SYNTHETIC-TRAY','Synthetic tray',1,'tray',454,
+    'test','Issue 19 Test Vault','Verification','Reviewer override');
+
   INSERT INTO public.people(display_name)
     VALUES ('Issue 19 Member Practitioner')
     RETURNING person_id INTO v_member_practitioner;

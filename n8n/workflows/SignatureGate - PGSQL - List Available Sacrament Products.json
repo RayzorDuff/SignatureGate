@@ -27,7 +27,7 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "{{ `SELECT COALESCE(json_agg(row_to_json(product_rows) ORDER BY product_rows.mushroomprocess_product_id), '[]'::json) AS records\nFROM (\n  SELECT\n    COALESCE(p.airtable_id, p.nocopk::text) AS airtable_record_id,\n    p.product_id AS mushroomprocess_product_id,\n    p.name_mat AS item_name,\n    s.species_strain AS strain,\n    p.net_weight_g,\n    p.package_class,\n    'g'::text AS unit,\n    loc.name AS storage_location,\n    CASE WHEN loc.name IS NULL THEN ARRAY[]::text[] ELSE ARRAY[loc.name] END AS storage_locations\n  FROM public.products p\n  LEFT JOIN public.locations loc ON loc.nocopk = p.storage_location_id\n  LEFT JOIN public.strains s ON s.nocopk = p.strain_id\n  WHERE p.product_id IS NOT NULL\n    AND COALESCE(p.item_category_mat, '') = 'freezedriedmushrooms'\n    AND lower(btrim(COALESCE(p.package_class, ''))) <> 'sample'\n    AND COALESCE(s.regulated, false) = true\n    AND COALESCE(loc.name, '') NOT IN ('Shipped', 'Consumed', 'Expired')\n) product_rows;` }}",
+        "query": "{{ (() => { let forms = ''; try { forms = String($env.SIGNATUREGATE_TRAY_RELEASE_FORMS || '').trim(); } catch (_) {} // blocked env access keeps trays off\nconst trays = $('PGSQL - Tray Capability').first().json.tray_capable === true && forms !== '';\nreturn `SELECT COALESCE(json_agg(row_to_json(product_rows) ORDER BY product_rows.mushroomprocess_product_id), '[]'::json) AS records\nFROM (\n  SELECT\n    COALESCE(p.airtable_id, p.nocopk::text) AS airtable_record_id,\n    p.product_id AS mushroomprocess_product_id,\n    p.name_mat AS item_name,\n    s.species_strain AS strain,\n    p.net_weight_g,\n    p.package_class,\n    CASE WHEN p.item_category_mat IN ('fresh_tray', 'freezer_tray') THEN 'tray' ELSE 'g' END AS unit,\n    CASE WHEN p.item_category_mat IN ('fresh_tray', 'freezer_tray') THEN p.item_category_mat ELSE 'package' END AS release_form,\n    loc.name AS storage_location,\n    CASE WHEN loc.name IS NULL THEN ARRAY[]::text[] ELSE ARRAY[loc.name] END AS storage_locations\n  FROM public.products p\n  LEFT JOIN public.locations loc ON loc.nocopk = p.storage_location_id\n  LEFT JOIN public.strains s ON s.nocopk = p.strain_id\n  WHERE p.product_id IS NOT NULL\n    AND (\n      (\n        COALESCE(p.item_category_mat, '') = 'freezedriedmushrooms'\n        AND lower(btrim(COALESCE(p.package_class, ''))) <> 'sample'\n        AND COALESCE(s.regulated, false) = true\n        AND COALESCE(loc.name, '') NOT IN ('Shipped', 'Consumed', 'Expired')\n      )${trays ? ` OR (\np.item_category_mat IN ('fresh_tray', 'freezer_tray')\nAND p.item_category_mat = ANY(string_to_array(replace('${String($env.SIGNATUREGATE_TRAY_RELEASE_FORMS || '').replace(/'/g, \"''\")}', ' ', ''), ','))\nAND p.tray_state = p.item_category_mat\nAND lower(btrim(COALESCE(p.package_class, ''))) <> 'sample'\nAND (p.use_by IS NULL OR p.use_by >= CURRENT_DATE)\nAND public.mp_inventory_location_eligible(p.storage_location_id)\nAND EXISTS (SELECT 1 FROM public.strains ts WHERE ts.nocopk = p.strain_id AND ts.regulated)\nAND NOT EXISTS (SELECT 1 FROM public._m2m_products_ecommerce_orders_ecommerce_orders x WHERE x.products_id = p.nocopk)\nAND NOT EXISTS (SELECT 1 FROM public._m2m_ecommerce_orders_products_products x WHERE x.products_id = p.nocopk)\nAND NOT EXISTS (SELECT 1 FROM public.mp_fulfillment_allocations x WHERE x.product_id = p.nocopk)\nAND NOT EXISTS (SELECT 1 FROM public.mp_commerce_picks x WHERE x.product_id = p.nocopk)\n      )` : ''}\n    )\n) product_rows;`; })() }}",
         "options": {}
       },
       "name": "PGSQL - List Available Products",
@@ -47,7 +47,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Pure filter helper for the inventory Code node. No deployment configuration.\nfunction inventoryLocationScope(query, locations) {\n  const q = query || {};\n  const keys = ['storage_locations_json', 'storage_locations', 'storage_location'];\n  const requested = keys.some(key => Object.prototype.hasOwnProperty.call(q, key)) ||\n    String(q.require_location_scope || '').toLowerCase() === 'true';\n  if (!requested) return true;\n\n  let allowed = [];\n  if (Object.prototype.hasOwnProperty.call(q, 'storage_locations_json')) {\n    try {\n      allowed = JSON.parse(q.storage_locations_json);\n      if (!Array.isArray(allowed)) return false;\n    } catch (_) {\n      return false;\n    }\n  } else if (q.storage_locations) {\n    allowed = String(q.storage_locations).split(',');\n  } else if (q.storage_location) {\n    allowed = [q.storage_location];\n  }\n  const grants = new Set(allowed.map(value => String(value).trim().toLowerCase()).filter(Boolean));\n  const rows = Array.isArray(locations) ? locations : [locations];\n  return grants.size > 0 && rows.some(value => grants.has(String(value || '').trim().toLowerCase()));\n}\n\nconst dbItem = $('PGSQL - List Available Products').first().json || {};\nconst req = $('Webhook - List Products').first().json;\n\nfunction asArray(v) {\n  if (v == null) return [];\n  return Array.isArray(v) ? v : [v];\n}\n\nfunction parseRecords(v) {\n  if (Array.isArray(v)) return v;\n  if (typeof v === 'string' && v.trim()) {\n    const parsed = JSON.parse(v);\n    return Array.isArray(parsed) ? parsed : [];\n  }\n  return [];\n}\n\nlet products = parseRecords(dbItem.records);\n\n// Some n8n/Postgres configurations emit direct SELECT rows instead of a single records field.\nif (!products.length && dbItem.records == null) {\n  const directRows = $('PGSQL - List Available Products').all().map(i => i.json || {});\n  const successOnly = directRows.length === 1 && directRows[0].success === true && Object.keys(directRows[0]).length === 1;\n  if (successOnly) {\n    throw new Error('PGSQL product list returned only success=true. The Postgres node did not return SELECT rows; re-import this corrected workflow and confirm the node query is the SELECT json_agg query.');\n  }\n  products = directRows.filter(r => r.mushroomprocess_product_id || r.airtable_record_id);\n}\n\n// Response diagnostics only; the helper below enforces the requested scope.\nconst q = req?.query || {};\nlet allowedLocations = [];\nif (Object.prototype.hasOwnProperty.call(q, 'storage_locations_json')) {\n  try { const parsed = JSON.parse(q.storage_locations_json); if (Array.isArray(parsed)) allowedLocations = parsed; } catch (_) {}\n} else if (q.storage_locations) allowedLocations = String(q.storage_locations).split(',');\nelse if (q.storage_location) allowedLocations = [q.storage_location];\nallowedLocations = allowedLocations.map(x => String(x).trim()).filter(Boolean);\nconst excludeLocations = new Set(['shipped', 'consumed', 'expired']);\nconst out = [];\n\nfor (const p of products) {\n  const product_id = p.mushroomprocess_product_id;\n  if (!product_id) continue;\n\n  const packageClass = String(p.package_class ?? '').trim().toLowerCase();\n  if (packageClass === 'sample') continue;\n\n  const locNames = asArray(p.storage_locations)\n    .map(x => String(x || '').trim())\n    .filter(Boolean);\n\n  if (locNames.some(n => excludeLocations.has(n.toLowerCase()))) continue;\n\n  if (!inventoryLocationScope(req?.query || {}, locNames)) continue;\n\n  out.push({\n    airtable_record_id: p.airtable_record_id,\n    mushroomprocess_product_id: product_id,\n    item_name: p.item_name ?? null,\n    strain: p.strain ?? null,\n    net_weight_g: p.net_weight_g ?? null,\n    package_class: p.package_class ?? null,\n    unit: p.unit || 'g',\n    storage_location: locNames[0] ?? null,\n    storage_locations: locNames,\n  });\n}\n\nreturn [{\n  json: {\n    ok: true,\n    data: out,\n    count: out.length,\n    filter: {\n      storage_locations: allowedLocations\n    }\n  }\n}];"
+        "jsCode": "// Pure filter helper for the inventory Code node. No deployment configuration.\nfunction inventoryLocationScope(query, locations) {\n  const q = query || {};\n  const keys = ['storage_locations_json', 'storage_locations', 'storage_location'];\n  const requested = keys.some(key => Object.prototype.hasOwnProperty.call(q, key)) ||\n    String(q.require_location_scope || '').toLowerCase() === 'true';\n  if (!requested) return true;\n\n  let allowed = [];\n  if (Object.prototype.hasOwnProperty.call(q, 'storage_locations_json')) {\n    try {\n      allowed = JSON.parse(q.storage_locations_json);\n      if (!Array.isArray(allowed)) return false;\n    } catch (_) {\n      return false;\n    }\n  } else if (q.storage_locations) {\n    allowed = String(q.storage_locations).split(',');\n  } else if (q.storage_location) {\n    allowed = [q.storage_location];\n  }\n  const grants = new Set(allowed.map(value => String(value).trim().toLowerCase()).filter(Boolean));\n  const rows = Array.isArray(locations) ? locations : [locations];\n  return grants.size > 0 && rows.some(value => grants.has(String(value || '').trim().toLowerCase()));\n}\n\nconst dbItem = $('PGSQL - List Available Products').first().json || {};\nconst req = $('Webhook - List Products').first().json;\n\nfunction asArray(v) {\n  if (v == null) return [];\n  return Array.isArray(v) ? v : [v];\n}\n\nfunction parseRecords(v) {\n  if (Array.isArray(v)) return v;\n  if (typeof v === 'string' && v.trim()) {\n    const parsed = JSON.parse(v);\n    return Array.isArray(parsed) ? parsed : [];\n  }\n  return [];\n}\n\nlet products = parseRecords(dbItem.records);\n\n// Some n8n/Postgres configurations emit direct SELECT rows instead of a single records field.\nif (!products.length && dbItem.records == null) {\n  const directRows = $('PGSQL - List Available Products').all().map(i => i.json || {});\n  const successOnly = directRows.length === 1 && directRows[0].success === true && Object.keys(directRows[0]).length === 1;\n  if (successOnly) {\n    throw new Error('PGSQL product list returned only success=true. The Postgres node did not return SELECT rows; re-import this corrected workflow and confirm the node query is the SELECT json_agg query.');\n  }\n  products = directRows.filter(r => r.mushroomprocess_product_id || r.airtable_record_id);\n}\n\n// Response diagnostics only; the helper below enforces the requested scope.\nconst q = req?.query || {};\nlet allowedLocations = [];\nif (Object.prototype.hasOwnProperty.call(q, 'storage_locations_json')) {\n  try { const parsed = JSON.parse(q.storage_locations_json); if (Array.isArray(parsed)) allowedLocations = parsed; } catch (_) {}\n} else if (q.storage_locations) allowedLocations = String(q.storage_locations).split(',');\nelse if (q.storage_location) allowedLocations = [q.storage_location];\nallowedLocations = allowedLocations.map(x => String(x).trim()).filter(Boolean);\nconst excludeLocations = new Set(['shipped', 'consumed', 'expired']);\nconst out = [];\n\nfor (const p of products) {\n  const product_id = p.mushroomprocess_product_id;\n  if (!product_id) continue;\n\n  const packageClass = String(p.package_class ?? '').trim().toLowerCase();\n  if (packageClass === 'sample') continue;\n\n  const locNames = asArray(p.storage_locations)\n    .map(x => String(x || '').trim())\n    .filter(Boolean);\n\n  if (locNames.some(n => excludeLocations.has(n.toLowerCase()))) continue;\n\n  if (!inventoryLocationScope(req?.query || {}, locNames)) continue;\n\n  out.push({\n    airtable_record_id: p.airtable_record_id,\n    mushroomprocess_product_id: product_id,\n    item_name: p.item_name ?? null,\n    strain: p.strain ?? null,\n    net_weight_g: p.net_weight_g ?? null,\n    package_class: p.package_class ?? null,\n    unit: p.unit || 'g',\n    release_form: p.release_form || 'package',\n    storage_location: locNames[0] ?? null,\n    storage_locations: locNames,\n  });\n}\n\nreturn [{\n  json: {\n    ok: true,\n    data: out,\n    count: out.length,\n    filter: {\n      storage_locations: allowedLocations\n    }\n  }\n}];"
       },
       "name": "Code - Filter & Normalize",
       "type": "n8n-nodes-base.code",
@@ -72,6 +72,27 @@
         0
       ],
       "id": "0cca30cf-bcf6-4c30-bb9f-3c66eb67e555"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH needed(rel, col, priv, state_only) AS (VALUES\n  ('public.products', 'tray_state', 'SELECT', true),\n  ('public.products', 'tray_state', 'UPDATE', true),\n  ('public.products', 'use_by', 'SELECT', false),\n  ('public.locations', 'type', 'SELECT', false),\n  ('public.locations', 'active', 'SELECT', false),\n  ('public._m2m_products_ecommerce_orders_ecommerce_orders', 'products_id', 'SELECT', false),\n  ('public._m2m_ecommerce_orders_products_products', 'products_id', 'SELECT', false),\n  ('public.mp_fulfillment_allocations', 'product_id', 'SELECT', false),\n  ('public.mp_commerce_picks', 'product_id', 'SELECT', false)\n), granted AS (\n  SELECT n.state_only, COALESCE(has_column_privilege(a.attrelid, a.attnum, n.priv), false) AS ok\n  FROM needed n\n  LEFT JOIN pg_attribute a ON a.attrelid = to_regclass(n.rel) AND a.attname = n.col AND NOT a.attisdropped\n)\nSELECT\n  bool_and(ok) FILTER (WHERE state_only) AS tray_state_writable,\n  bool_and(ok) AND COALESCE(has_function_privilege(\n    to_regprocedure('public.mp_inventory_location_eligible(bigint)')::oid, 'EXECUTE'), false) AS tray_capable\nFROM granted;",
+        "options": {}
+      },
+      "id": "ef537d86-4cdf-523f-9dd2-4f4223a518a8",
+      "name": "PGSQL - Tray Capability",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [
+        120,
+        180
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "r064ogulZ44Ose76",
+          "name": "mushroomprocess_bridge"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -80,7 +101,7 @@
       "main": [
         [
           {
-            "node": "PGSQL - List Available Products",
+            "node": "PGSQL - Tray Capability",
             "type": "main",
             "index": 0
           }
@@ -103,6 +124,17 @@
         [
           {
             "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PGSQL - Tray Capability": {
+      "main": [
+        [
+          {
+            "node": "PGSQL - List Available Products",
             "type": "main",
             "index": 0
           }
