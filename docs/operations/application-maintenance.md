@@ -8,7 +8,7 @@ Use `scripts/prepare-appsmith-release-export.mjs` with two exact clean 40-charac
 
 The preparer stages source privately, reuses the exact native PostgreSQL descriptor, optionally rebinds staged test SQL actions, checks source/export preservation and records descriptor/export hashes, counts and both commits. It changes no input checkout or live datasource. Run its existing synthetic export/rebind tests and asset validation before reviewing a generated candidate. GitHub's existing regeneration action uses the same preparer and commits JSON plus provenance; it is packaging, not migration/publication.
 
-Current released provenance remains source `a4550b04b955b74a993334a8ccd0456d59a3be1f`, descriptor `8497c9aee48dcc640854db693b1954c05e457b1d`, export SHA256 `ee26d58474d845ea295d71379fd4923da45fb8ae80160fc53825d86ef7e41370`. These pins describe that artifact, not the latest documentation-only commit. Do not repin them for this cleanup.
+The 1.4.0 release shipped source `a4550b04b955b74a993334a8ccd0456d59a3be1f`, descriptor `8497c9aee48dcc640854db693b1954c05e457b1d`, export SHA256 `ee26d58474d845ea295d71379fd4923da45fb8ae80160fc53825d86ef7e41370`. The unreleased package carries the #61 release safety changes: source `d51e9073b6e29e12914ca844139ede26d246593e`, the same descriptor, export SHA256 `68a34221b24a1222e8b973f9e1f56256c83737bb526f1354b5ef50bf922cf73a`, not runtime-verified. These pins describe the artifact, not later documentation-only commits.
 
 ## Regenerate the packaged export
 
