@@ -5,8 +5,11 @@ import datetime as dt
 import pathlib
 import re
 import subprocess
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import upgrade_database  # noqa: E402
 parser = argparse.ArgumentParser()
 parser.add_argument("--version", required=True)
 parser.add_argument("--release-date", default=dt.date.today().isoformat())
@@ -16,6 +19,13 @@ if not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+
 dt.date.fromisoformat(args.release_date)
 if subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, text=True, capture_output=True).stdout.strip():
     raise SystemExit("Working tree must be clean before preparing a release.")
+# Numbers the active migration transition; refuses before any file changes.
+if not upgrade_database.VERSION.match(args.version):
+    raise SystemExit("The migration registry records released versions as x.y.z")
+try:
+    upgrade_database.prepare(ROOT, args.version)
+except upgrade_database.Refused as exc:
+    raise SystemExit(str(exc))
 old = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 (ROOT / "VERSION").write_text(args.version + "\n", encoding="utf-8")
 readme_path = ROOT / "README.md"

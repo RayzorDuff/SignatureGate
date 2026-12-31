@@ -9,6 +9,8 @@ on:
       - '.github/workflows/canonical-sql-regressions.yml'
       - 'scripts/upgrade_database.py'
       - 'scripts/test_upgrade_database.py'
+      - 'scripts/prepare_release.py'
+      - 'VERSION'
   workflow_dispatch:
 
 permissions:
@@ -45,7 +47,11 @@ jobs:
           SG_TEST_CONTAINER: ${{ job.services.postgres.id }}
         run: |
           export PATH="/usr/lib/postgresql/16/bin:$PATH"
-          python3 scripts/upgrade_database.py --check
+          if [[ -n "${GITHUB_BASE_REF:-}" ]]; then
+            python3 scripts/upgrade_database.py --check --base "origin/$GITHUB_BASE_REF"
+          else
+            python3 scripts/upgrade_database.py --check
+          fi
           python3 scripts/test_upgrade_database.py
       - name: Bootstrap fresh canonical schema and public terminology
         shell: bash

@@ -1,0 +1,114 @@
+name: Appsmith browser acceptance (disposable containers)
+
+# Synthetic data on GitHub-hosted runners only. No secrets, deployment credentials or operational URLs.
+on:
+  pull_request:
+    paths:
+      - 'appsmith/**'
+      - 'db/**'
+      - 'e2e/**'
+      - '.github/workflows/appsmith-browser-acceptance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-acceptance:
+    # Each cycle is its own runner: fresh Appsmith, PostgreSQL and fixtures.
+    strategy:
+      fail-fast: false
+      matrix:
+        cycle: [first, second]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: signaturegate_e2e
+          POSTGRES_PASSWORD: synthetic-ci-only
+        ports: ['5432:5432']
+        options: --health-cmd="pg_isready -U signaturegate_e2e -d postgres" --health-interval=5s --health-retries=12
+    env:
+      # Reusable harness: MushroomProcess e2e/appsmith at a reviewed merged commit (MushroomProcess #221).
+      HARNESS_REVISION: b8ec1414552e5a53bff75c610b4719d1f5432437
+      PGHOST: 127.0.0.1
+      PGPORT: '5432'
+      PGUSER: signaturegate_e2e
+      PGPASSWORD: synthetic-ci-only
+      JSPDF_SHA256: e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The exact reviewed commit, not GitHub's temporary merge commit.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: RayzorDuff/MushroomProcess
+          ref: ${{ env.HARNESS_REVISION }}
+          path: harness
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the harness revision and exact inputs
+        run: |
+          set -euo pipefail
+          test "$(git -C harness rev-parse HEAD)" = "$HARNESS_REVISION"
+          npm ci --prefix app/e2e --ignore-scripts --no-audit --no-fund
+          npm run --prefix app/e2e test:guards
+          node app/scripts/test-appsmith-export.mjs
+          expected=$(node -p 'require("./app/appsmith/EXPORT_PROVENANCE.json").exportSHA256')
+          test "$(sha256sum "app/appsmith/Rooted Psyche Membership Ops.json" | cut -d' ' -f1)" = "$expected"
+          curl -sSfL -o "$RUNNER_TEMP/jspdf.umd.min.js" https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js
+          echo "$JSPDF_SHA256  $RUNNER_TEMP/jspdf.umd.min.js" | sha256sum -c -
+      - name: Browser journeys against the imported application
+        run: |
+          set -euo pipefail
+          export E2E_INSTANCE_TOKEN="$(openssl rand -hex 32)"
+          export E2E_DATABASE_URL="postgresql://${PGUSER}:${PGPASSWORD}@127.0.0.1:5432/signaturegate_e2e"
+          export E2E_ALLOW_RESET=1
+          E2E_APP_ROOT="$GITHUB_WORKSPACE/app" \
+          E2E_EXPORT='appsmith/Rooted Psyche Membership Ops.json' \
+          E2E_DATABASES=signaturegate_e2e \
+          E2E_DB_BUILD="$GITHUB_WORKSPACE/app/e2e/appsmith/build-database.sh" \
+          E2E_DATASOURCES=signaturegate-postgres \
+          E2E_RESTRICTED_DATASOURCES= \
+          E2E_USERS='reviewer=reviewer@example.com practitioner=practitioner@example.com operator outsider' \
+          E2E_INVITED='reviewer practitioner operator' \
+          E2E_EXTRA="$GITHUB_WORKSPACE/app/e2e/appsmith/journeys.py" \
+          E2E_EXTRA_FILES="$RUNNER_TEMP/jspdf.umd.min.js" \
+          E2E_OUT="$RUNNER_TEMP/appsmith-e2e" \
+          harness/e2e/appsmith/run.sh
+      - name: Record provenance
+        if: always()
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/appsmith-e2e"
+          mkdir -p "$out"
+          image=$(docker inspect -f '{{.Image}}' "$PG_CONTAINER")
+          {
+            echo "cycle=${{ matrix.cycle }}"
+            echo "application_revision=$(git -C app rev-parse HEAD)"
+            echo "harness_revision=$HARNESS_REVISION"
+            echo "postgres_image_id=$image"
+            echo "postgres_image_digest=$(docker image inspect -f '{{join .RepoDigests ","}}' "$image")"
+            echo "jspdf_sha256=$JSPDF_SHA256"
+          } | tee "$out/provenance.txt"
+          cp app/appsmith/EXPORT_PROVENANCE.json "$out/"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appsmith-browser-acceptance-${{ matrix.cycle }}
+          # Traces carry session headers, so they stay on the discarded runner.
+          path: |
+            ${{ runner.temp }}/appsmith-e2e
+            !${{ runner.temp }}/appsmith-e2e/**/*.zip
+          if-no-files-found: warn
+          retention-days: 14

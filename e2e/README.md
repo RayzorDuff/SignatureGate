@@ -20,3 +20,22 @@ node e2e/database.test.mjs
 These are setup/reset commands for the intentionally disposable target, not read-only production checks. Inspect images/dependencies before isolation. Create synthetic Appsmith accounts privately, use a clone of the reviewed full package, rebind only its test database and verify every saved destination before actions. Preserve Git native IDs; do not alter the released export for testing. No live provider/auth grant belongs in the fixture.
 
 Keep credentials, browser storage/auth traces, screenshots, documents and raw data private. A completed browser toast is not proof of backend effects: inspect actual receipt, identity/capacity, audit, review, location and accounting boundaries. [Development](../docs/DEVELOPMENT.md) gives current checks; the [source archive](../docs/engineering/archive/README.md) retains complete earlier harness recipes and scoped limitations without overriding guards.
+
+## Native Appsmith acceptance in GitHub Actions (#58)
+
+`.github/workflows/appsmith-browser-acceptance.yml` imports the committed export into a disposable Appsmith CE and drives it with a browser, on two separate runners per run. It reuses [MushroomProcess `e2e/appsmith`](https://github.com/RayzorDuff/MushroomProcess/tree/main/e2e/appsmith) at the pinned `HARNESS_REVISION`. SignatureGate passes its export, datasources, users, database build and journeys to that runner as variables. The database is built by `appsmith/build-database.sh` through the guarded reset above. The journeys are in `appsmith/journeys.py`.
+
+| Journey | Database-backed checks |
+| --- | --- |
+| `authorization` | anonymous and uninvited users cannot open the application; a viewer cannot edit it |
+| `navigation` | reviewer sign-in; cash, directory and audit pages render their controls |
+| `role_denial` | an unlinked account and a linked non-practitioner are refused, get no usable control, and nothing is written (an unlinked account still sees the empty cash form, with its button disabled) |
+| `practitioner_scope` | release controls render; access is limited to the assigned participant |
+| `cash_entry` | one donation and one audit record |
+| `audit` | the audit page shows that record and its actor |
+
+Only `signaturegate-postgres` is rebound. n8n and NocoDB datasources stay unresolvable and the browser can reach only the disposable application, so release listing, shipping, uploads and signing are not exercised. It runs only on GitHub-hosted runners, proves the reviewed export against synthetic data, and is not a release gate or a host, TLS, identity-provider or recovery acceptance. Artifacts hold identities, export provenance, reports, screenshots and a redacted server log; traces are not uploaded.
+
+Known intermittent behaviour: the application's access lookup can fail to complete on page load. It refuses the page and asks for a retry; the journeys reload at most twice and log a `NOTE` line for each occurrence.
+
+Manually: **Actions → Appsmith browser acceptance (disposable containers) → Run workflow**.

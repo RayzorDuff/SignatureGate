@@ -50,7 +50,7 @@ Order:
 1. Merge the SignatureGate-Appsmith change, [regenerate the packaged export](application-maintenance.md#regenerate-the-packaged-export) if the package is needed, then merge SignatureGate.
 2. Database: `python3 scripts/upgrade_database.py --from 1.4.0 --dry-run`, apply with `--backup-evidence` and `--maintenance-reference`, then `--verify`.
 3. n8n: update the three existing inventory workflows in place, preserving IDs, webhook paths and authentication. Each gains a `PGSQL - Tray Capability` node bound to the same credential as its neighbouring query; ship and unship lose their separate audit node.
-4. Appsmith: pull and publish the reviewed source to the existing application.
+4. Appsmith: pull the reviewed source into the existing application. Pull publishes immediately, so do this only after steps 2 and 3 are verified.
 5. Verify without moving inventory: the product list returns the same packaged products as before and no trays. Verify ship and void only as part of the next real, authorized release, never with a test release.
 
 ## Roll back
