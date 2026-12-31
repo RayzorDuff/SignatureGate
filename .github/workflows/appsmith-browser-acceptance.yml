@@ -32,9 +32,8 @@ jobs:
         ports: ['5432:5432']
         options: --health-cmd="pg_isready -U signaturegate_e2e -d postgres" --health-interval=5s --health-retries=12
     env:
-      # Reusable harness: MushroomProcess e2e/appsmith at a reviewed commit, plus the parameterization patch
-      # in this repository until it is merged upstream.
-      HARNESS_REVISION: babdd3f162b10c3074728e85e2df2a072bd89751
+      # Reusable harness: MushroomProcess e2e/appsmith at a reviewed merged commit (MushroomProcess #221).
+      HARNESS_REVISION: b8ec1414552e5a53bff75c610b4719d1f5432437
       PGHOST: 127.0.0.1
       PGPORT: '5432'
       PGUSER: signaturegate_e2e
@@ -56,11 +55,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Apply the harness parameterization and verify exact inputs
+      - name: Verify the harness revision and exact inputs
         run: |
           set -euo pipefail
           test "$(git -C harness rev-parse HEAD)" = "$HARNESS_REVISION"
-          git -C harness apply --index "$GITHUB_WORKSPACE/app/e2e/appsmith/mushroomprocess-harness.patch"
           npm ci --prefix app/e2e --ignore-scripts --no-audit --no-fund
           npm run --prefix app/e2e test:guards
           node app/scripts/test-appsmith-export.mjs
@@ -98,8 +96,7 @@ jobs:
           {
             echo "cycle=${{ matrix.cycle }}"
             echo "application_revision=$(git -C app rev-parse HEAD)"
-            echo "harness_base_revision=$HARNESS_REVISION"
-            echo "harness_patch_sha256=$(sha256sum app/e2e/appsmith/mushroomprocess-harness.patch | cut -d' ' -f1)"
+            echo "harness_revision=$HARNESS_REVISION"
             echo "postgres_image_id=$image"
             echo "postgres_image_digest=$(docker image inspect -f '{{join .RepoDigests ","}}' "$image")"
             echo "jspdf_sha256=$JSPDF_SHA256"
