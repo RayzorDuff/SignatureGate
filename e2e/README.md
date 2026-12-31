@@ -23,7 +23,7 @@ Keep credentials, browser storage/auth traces, screenshots, documents and raw da
 
 ## Native Appsmith acceptance in GitHub Actions (#58)
 
-`.github/workflows/appsmith-browser-acceptance.yml` imports the committed export into a disposable Appsmith CE and drives it with a browser, on two separate runners per run. It reuses [MushroomProcess `e2e/appsmith`](https://github.com/RayzorDuff/MushroomProcess/tree/main/e2e/appsmith) at the pinned `HARNESS_REVISION`. `appsmith/mushroomprocess-harness.patch` turns that runner's application-specific values into variables; remove it and move the pin once MushroomProcess carries the change. The database is built by `appsmith/build-database.sh` through the guarded reset above. The journeys are in `appsmith/journeys.py`.
+`.github/workflows/appsmith-browser-acceptance.yml` imports the committed export into a disposable Appsmith CE and drives it with a browser, on two separate runners per run. It reuses [MushroomProcess `e2e/appsmith`](https://github.com/RayzorDuff/MushroomProcess/tree/main/e2e/appsmith) at the pinned `HARNESS_REVISION`. SignatureGate passes its export, datasources, users, database build and journeys to that runner as variables. The database is built by `appsmith/build-database.sh` through the guarded reset above. The journeys are in `appsmith/journeys.py`.
 
 | Journey | Database-backed checks |
 | --- | --- |
