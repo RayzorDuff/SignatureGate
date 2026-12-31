@@ -139,9 +139,9 @@ class Upgrade(unittest.TestCase):
 
     def test_contract_survives_dump_and_restore(self):
         self.fresh()
-        # psql meta-commands (\\restrict) depend on client patch levels; a schema dump needs none.
+        # A newer pg_dump writes psql meta-commands and settings this server rejects.
         dumped = '\n'.join(line for line in sh('pg_dump', '--schema-only', '--no-owner', '-d', self.name).splitlines()
-                           if not line.startswith('\\'))
+                           if not line.startswith(('\\', 'SET transaction_timeout')))
         self.fresh(dumped, database='sg_upgrade_restored')
         args = SimpleNamespace(container=os.environ.get('SG_TEST_CONTAINER', ''), user=USER, database='sg_upgrade_restored')
         self.run_upgrade('1.4.0', database='sg_upgrade_restored', verify=True)
