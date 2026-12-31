@@ -345,6 +345,7 @@ def upgrade(args, root, database, report=None):
         contracts = {v: parse_contract((root / CONTRACTS / f'{v}.tsv').read_text()) for v in contract_versions(data)}
         live = database.contract(root)
 
+        current = not differences(contracts[target], live)
         source = args.source
         if source == UNRELEASED:
             refuse(f'{UNRELEASED!r} is not a published source release')
@@ -365,7 +366,6 @@ def upgrade(args, root, database, report=None):
                 problems = differences(contracts[nearest], live)
                 refuse(f'SOURCE RELEASE NOT PROVEN: the live schema matches no recorded release; against '
                        f'{nearest}: ' + '; '.join(problems[:20]), problems)
-        current = not differences(contracts[target], live)
         try:
             hops = pending_releases(data, source)
         except Refused as exc:
