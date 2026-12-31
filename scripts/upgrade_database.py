@@ -125,6 +125,31 @@ class Database:
         return session
 
 
+GAPS_MARK = '), missing AS ('
+
+
+def gaps_query(check_sql):
+    """The release check's own object lists, turned into a list of what is absent."""
+    if GAPS_MARK not in check_sql:
+        return ''
+    return check_sql[:check_sql.index(GAPS_MARK)] + """)
+SELECT 'relation public.' || name FROM relations WHERE to_regclass('public.' || quote_ident(name)) IS NULL
+UNION ALL SELECT 'column public.' || c.relation || '.' || c.name FROM columns c WHERE NOT EXISTS (SELECT FROM pg_attribute a
+  WHERE a.attrelid = to_regclass('public.' || quote_ident(c.relation)) AND a.attname = c.name AND NOT a.attisdropped)
+UNION ALL SELECT 'function ' || signature FROM functions WHERE to_regprocedure(signature) IS NULL
+ORDER BY 1;
+"""
+
+
+def missing_objects(database, check):
+    """Read-only, names only. The check stays the verdict."""
+    query = gaps_query(check.read_text())
+    if not query:
+        return ''
+    lines = database.run(f'BEGIN READ ONLY;\n{query}\nROLLBACK;\n').splitlines()
+    return ''.join(f'\n  MISSING: {line}' for line in lines if line not in ('BEGIN', 'ROLLBACK'))
+
+
 def upgrade(args, root, database):
     data = load(root)
     errors = validate(root, data)
@@ -146,7 +171,8 @@ def upgrade(args, root, database):
             observed = database.state(check)
             if observed != 'applied':
                 raise Refused(f'SOURCE RELEASE NOT PROVEN: release {args.source} check {check.name} reports '
-                              f'{observed}. Reconcile on a protected restored copy; never load schema.sql over data.')
+                              f'{observed}. Reconcile on a protected restored copy; never load schema.sql over data.'
+                              + missing_objects(database, check))
         print(f'SOURCE_RELEASE_OK: release={args.source} target={data["target_release"]} database={args.database}')
         for hop in hops:
             count = sum(e['release'] == hop['version'] for e in data['entries'])

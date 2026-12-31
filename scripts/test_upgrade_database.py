@@ -71,6 +71,14 @@ class Upgrade(unittest.TestCase):
         self.fresh(database='sg_upgrade_current')
         return self.schema('sg_upgrade_current')
 
+    def test_refused_source_release_names_what_is_missing(self):
+        self.fresh()
+        self.psql('ALTER TABLE public.members RENAME COLUMN member_id TO member_id_moved;')
+        with self.assertRaises(upgrade.Refused) as caught:
+            self.run_upgrade('1.4.0', dry_run=True)
+        self.assertIn('SOURCE RELEASE NOT PROVEN', str(caught.exception))
+        self.assertIn('  MISSING: column public.members.member_id', str(caught.exception).splitlines())
+
     def test_registry_and_released_bytes(self):
         data = upgrade.load(ROOT)
         self.assertEqual(upgrade.validate(ROOT, data), [])
