@@ -21,13 +21,13 @@ Update only the identified necessary n8n workflow, preserving deployed ID, route
 | Step | Today | Automation status |
 | --- | --- | --- |
 | Database schema | `scripts/upgrade_database.py` | Planned, applied and verified by the RootedOps coordinated deployment ([Upgrading](../UPGRADING.md)) |
-| Appsmith UI | In the established Git-connected application: Pull the reviewed branch, preview, Deploy | **Operator step.** No supported publish API for Appsmith CE has been qualified; do not substitute private endpoints or import the packaged JSON over production |
+| Appsmith UI | In the established Git-connected application: Pull the reviewed commit. **Pull also publishes**, so do it only in the approved window | **Operator step.** No supported publish API for Appsmith CE has been qualified; do not substitute private endpoints or import the packaged JSON over production |
 | Appsmith export | `prepare-appsmith-release-export.mjs` from exact pins | Automated; used for installation, recovery and CI only |
 | n8n workflows | Update the individual workflow by its live ID, keeping credential bindings and published state | **Operator step** until the shared installer handles SignatureGate workflows ([RootedOps #303](https://github.com/RayzorDuff/RootedOps/issues/303)) |
 
-Order for a release that changes more than one: back up and stop affected writers; database; n8n workflows; Appsmith Pull and Deploy; verify; resume. The database goes first because new UI and workflows may call new functions.
+Order for a release that changes more than one: back up and stop affected writers; database; n8n workflows; Appsmith Pull; verify; resume. The database goes first because new UI and workflows may call new functions.
 
-Before the Appsmith step record the application URL, Git branch, currently published commit and datasource aliases. After Deploy confirm the published commit equals the approved one, the URL and page IDs are unchanged, and each datasource still points at its recorded database. To roll back, check out the prior reviewed commit on the deployment branch, then Pull and Deploy in the same application.
+Before the Appsmith step record the application URL, Git branch, currently published commit and datasource aliases. Appsmith CE 2.4.2 publishes the application as part of Pull (qualified in isolation, [MushroomProcess #219](https://github.com/RayzorDuff/MushroomProcess/issues/219)): there is no preview step before users see the change, so review it in an isolated instance first. After Pull confirm the published commit equals the approved one, the URL and page IDs are unchanged, and each datasource still points at its recorded database. To roll back, check out the prior reviewed commit on the deployment branch, then Pull in the same application.
 
 Two workflow families exist for inventory, `Airtable` and `PGSQL`; update only the family the installation actually runs. Checked-in `active` flags describe the export, not the target.
 
