@@ -216,10 +216,19 @@ def parse_contract(text):
     return objects
 
 
+def concise(problems):
+    """A missing relation is one finding, not one per column and privilege it took with it."""
+    gone = {p.removeprefix('missing: relation ') for p in problems if p.startswith('missing: relation ')}
+    return [p for p in problems
+            if not (p.startswith('missing: column ') and p.removeprefix('missing: column ').rsplit('.', 1)[0] in gone)
+            and not (p.startswith('missing: public-privilege relation ')
+                     and p.removeprefix('missing: public-privilege relation ') in gone)]
+
+
 def differences(expected, live):
     """Release-owned objects that are missing or changed. Extra local objects are allowed."""
-    return [f"{'missing' if name not in live else 'changed'}: {name}"
-            for name, value in sorted(expected.items()) if live.get(name) != value]
+    return concise([f"{'missing' if name not in live else 'changed'}: {name}"
+                    for name, value in sorted(expected.items()) if live.get(name) != value])
 
 
 def source_differences(contracts, live):
@@ -234,7 +243,7 @@ def source_differences(contracts, live):
         if observed == value or any(observed == contract.get(name) for contract in later):
             continue
         problems.append(f"{'missing' if observed is None else 'changed'}: {name}")
-    return problems
+    return concise(problems)
 
 
 def inputs_problems(root):

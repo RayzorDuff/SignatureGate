@@ -252,6 +252,16 @@ class Upgrade(unittest.TestCase):
             self.assertIn(expected, '\n'.join(self.report['blockers']))
             self.assertFalse(self.report['ok'])
 
+    def test_a_dropped_view_does_not_bury_the_cause(self):
+        self.fresh()
+        self.psql('ALTER TABLE public.members DROP COLUMN created_at CASCADE;')
+        with self.assertRaises(upgrade.Refused):
+            self.run_upgrade(None, dry_run=True)
+        first = self.report['blockers'][:10]
+        self.assertIn('missing: column public.members.created_at', first)
+        self.assertIn('missing: relation public.member_profiles', first)
+        self.assertNotIn('column public.member_profiles.', ' '.join(self.report['blockers']))
+
     def test_local_objects_and_named_role_grants_are_not_drift(self):
         self.fresh()
         self.psql('CREATE TABLE public.local_report(v text); CREATE ROLE sg_upgrade_reader;'
