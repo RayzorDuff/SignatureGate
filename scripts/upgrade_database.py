@@ -348,6 +348,9 @@ def upgrade(args, root, database, report=None):
         source = args.source
         if source == UNRELEASED:
             refuse(f'{UNRELEASED!r} is not a published source release')
+        if not source and current:
+            # Already at the target contract: check the active batch from the published release.
+            source = data['published_release']
         if not source:
             # The newest published release whose whole contract the live schema satisfies.
             # Releases with identical schemas cannot be told apart, so start at the oldest

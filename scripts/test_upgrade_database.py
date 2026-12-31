@@ -199,6 +199,34 @@ class Upgrade(unittest.TestCase):
             self.assertIn('zz_resume_second', report['applied'])
             self.assertEqual(self.psql('SELECT count(*) FROM public.sg_resume;').strip(), '2')
 
+    def test_current_database_is_recognized_after_a_migration_changes_a_function(self):
+        """The upgraded schema then matches no published contract, only the target one."""
+        change = ("DO $do$ DECLARE d text; BEGIN SELECT pg_get_functiondef('public.backfill_member_identity_notes()'"
+                  "::regprocedure) INTO d; EXECUTE replace(d, 'BEGIN', E'BEGIN\\n -- next release'); END $do$;")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'sg'
+            shutil.copytree(ROOT / 'db', root / 'db')
+            shutil.copy(ROOT / 'VERSION', root / 'VERSION')
+            data = upgrade.load(root)
+            name = 'zz_changes_function'
+            (root / f'db/migrations/{name}.sql').write_text(change + '\n')
+            (root / f'db/operations/upgrade_checks/{name}.sql').write_text(
+                "SELECT CASE WHEN prosrc LIKE '%-- next release%' THEN 'applied' ELSE 'pending' END FROM pg_proc "
+                "WHERE oid = 'public.backfill_member_identity_notes()'::regprocedure;\n")
+            data['entries'].append({'id': name, 'release': data['target_release'], 'path': f'db/migrations/{name}.sql',
+                                    'sha256': upgrade.digest(root / f'db/migrations/{name}.sql')})
+            upgrade.save(root, data)
+            self.fresh()
+            self.psql(change)
+            args = SimpleNamespace(container=os.environ.get('SG_TEST_CONTAINER', ''), database=self.name, user=USER)
+            live = self.database(args).contract(root)
+            (root / upgrade.CONTRACTS / f"{data['target_release']}.tsv").write_text(''.join(
+                f"{key.split(' ', 1)[0]}\t{key.split(' ', 1)[1]}\t{value}\n" for key, value in live.items()))
+            self.fresh()
+            self.assertEqual(self.run_upgrade(None, dry_run=True, root=root)['status'], 'pending')
+            self.apply(None, root=root)
+            self.assertEqual(self.run_upgrade(None, verify=True, root=root)['status'], 'current')
+
     def test_function_constraint_and_privilege_changes_are_named(self):
         changes = (
             ("DO $do$ DECLARE d text; BEGIN SELECT pg_get_functiondef('public.backfill_member_identity_notes()'"
