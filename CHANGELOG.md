@@ -4,6 +4,8 @@ The [complete original changelog](docs/engineering/archive/source/docs/CHANGELOG
 
 ## [Unreleased]
 
+- Release safety (#61): inventory ships only once and only while available, with its audit row in the same statement; unship only reverses a shipment; missing tray permissions can no longer break packaged list, ship or void; a product cannot hold two issued releases (pending migration `release_single_issue`).
+- Support whole fresh-tray and freezer-tray release units (#61), disabled until `SIGNATUREGATE_TRAY_RELEASE_FORMS` enables them; guard tray shipment on MushroomProcess lifecycle, location and order state.
 - Correct the Appsmith update procedure: Git Pull publishes immediately; there is no separate preview and Deploy step.
 - Release-bounded migration lifecycle (#64): prepare, rotate and no-schema releases; per-release schema contracts that name changed functions, constraints and privileges; machine-readable upgrade plans with applied, pending, deferred and unknown states; clean-checkout requirement.
 - Add disposable GitHub-hosted native Appsmith browser acceptance (#58), reusing the MushroomProcess harness with SignatureGate fixtures, guarded reset and journeys.
