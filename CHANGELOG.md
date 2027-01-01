@@ -4,6 +4,8 @@ The [complete original changelog](docs/engineering/archive/source/docs/CHANGELOG
 
 ## [Unreleased]
 
+- Identity collisions (#14): Intake now names the field, the existing holder (when the reviewer may see them) and the next step. Contributor intake no longer creates a second identity for an email a former Participant still holds. A Document Reviewer can release that email with a reason (pending migration `identity_collision_detail`; no screen yet).
+- Deposit accounting (#18): one audited ERP reversal per synchronized deposit, and a reconciliation list of confirmed deposits without a settled ERP result (pending migration `cash_deposit_erp_reversal`; no screen or workflow yet).
 - Correct the Appsmith update procedure: Git Pull publishes immediately; there is no separate preview and Deploy step.
 - Release-bounded migration lifecycle (#64): prepare, rotate and no-schema releases; per-release schema contracts that name changed functions, constraints and privileges; machine-readable upgrade plans with applied, pending, deferred and unknown states; clean-checkout requirement.
 - Add disposable GitHub-hosted native Appsmith browser acceptance (#58), reusing the MushroomProcess harness with SignatureGate fixtures, guarded reset and journeys.

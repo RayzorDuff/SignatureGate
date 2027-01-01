@@ -59,7 +59,7 @@ BEGIN
       null,'Duplicate check');
     RAISE EXCEPTION 'Duplicate contact created another person';
   EXCEPTION WHEN raise_exception THEN
-    IF SQLERRM <> 'Contact is already in use; review the Directory before creating a new identity'
+    IF SQLERRM NOT LIKE 'Contact is already in use; review the Directory before creating a new identity. The email is already held by active Contributor New Donor %'
     THEN RAISE; END IF;
   END;
 
