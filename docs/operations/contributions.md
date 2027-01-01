@@ -16,4 +16,6 @@ Confirmation requires the actual amount to match the reviewed total and freezes 
 
 ERP synchronization has a durable queue, lookup/status and guarded retry. Preserve bank selector/refresh, automatic synchronization, retry semantics and explicit test/production controller **and API fallback** modes. Inspect the existing result before retrying. RootedOps owns ERPNext documents/account mapping and bank reconciliation; an operational confirmation or queued request does not prove those systems committed.
 
+A synchronized deposit is corrected by an accounting reversal, never by editing or recreating the batch. The reversal and the list of deposits missing an ERP result exist in the database only; the screen and the n8n workflow are not built.
+
 Keep actual account/transaction values and raw receipts private. Additional ERP replay/reconciliation, wider Contributor lifecycle and provider settlement/refund behavior retain separately scoped acceptance; do not claim a full unattended financial pipeline from a successful synthetic UI test.
