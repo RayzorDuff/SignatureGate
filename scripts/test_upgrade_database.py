@@ -19,6 +19,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import upgrade_database as upgrade  # noqa: E402
+from test_upgrade_report_contract import UpgradeReportContract  # noqa: E402,F401  (runs with this suite)
 
 USER = os.environ.get('PGUSER', 'postgres')
 
@@ -102,9 +103,13 @@ class Upgrade(unittest.TestCase):
         self.psql('DROP TABLE public.sg_keep;')
         self.assertEqual(self.schema(self.name), self.current())
 
-    def test_published_sources_already_current(self):
+    def test_published_sources_upgrade_to_current(self):
         for source in ('1.3.0', '1.4.0'):
             self.fresh(released('v' + source, 'db/schema.sql'))
+            with self.assertRaisesRegex(upgrade.Refused, 'pending'):
+                self.run_upgrade(source, verify=True)
+            self.apply(source)
+            self.apply(source)
             self.run_upgrade(source, verify=True)
             self.assertEqual(self.schema(self.name), self.current())
 
@@ -204,6 +209,19 @@ class Upgrade(unittest.TestCase):
             self.assertIn('zz_resume_second', report['applied'])
             self.assertEqual(self.psql('SELECT count(*) FROM public.sg_resume;').strip(), '2')
 
+    def test_interrupted_batch_is_still_detected_without_a_stated_source(self):
+        """Only the last pending migration may replace a released function body."""
+        data = upgrade.load(ROOT)
+        batch = [e for e in data['entries'] if e['release'] == data['target_release']]
+        for done in range(1, len(batch)):
+            self.fresh(released('v' + data['published_release'], 'db/schema.sql'))
+            for entry in batch[:done]:
+                self.psql((ROOT / entry['path']).read_text())
+            plan = self.run_upgrade(None, dry_run=True)
+            self.assertEqual((plan['status'], plan['pending_count'] + plan['deferred_count']), ('pending', len(batch) - done))
+            self.apply(None)
+            self.assertEqual(self.run_upgrade(None, verify=True)['status'], 'current')
+
     def test_current_database_is_recognized_after_a_migration_changes_a_function(self):
         """The upgraded schema then matches no published contract, only the target one."""
         change = ("DO $do$ DECLARE d text; BEGIN SELECT pg_get_functiondef('public.backfill_member_identity_notes()'"
@@ -227,7 +245,7 @@ class Upgrade(unittest.TestCase):
             live = self.database(args).contract(root)
             (root / upgrade.CONTRACTS / f"{data['target_release']}.tsv").write_text(''.join(
                 f"{key.split(' ', 1)[0]}\t{key.split(' ', 1)[1]}\t{value}\n" for key, value in live.items()))
-            self.fresh()
+            self.fresh(released('v' + data['published_release'], 'db/schema.sql'))
             self.assertEqual(self.run_upgrade(None, dry_run=True, root=root)['status'], 'pending')
             self.apply(None, root=root)
             self.assertEqual(self.run_upgrade(None, verify=True, root=root)['status'], 'current')

@@ -5,7 +5,7 @@ A documentation update does not require schema execution, application pull/Deplo
 1. Record installed revisions, actual database/role, saved Appsmith bindings and workflow/document/provider identities privately.
 2. Inspect effective schema definitions, ownership/grants, audit/history and required forward changes. `db/schema.sql` is empty-only bootstrap, not an in-place upgrade. Do not run every retained migration or sort descriptive filenames alphabetically.
 3. Compare the candidate on a protected restored copy, including privileges, content invariants and recovery scope as appropriate. A checksum-verified dump or --no-owner/--no-acl rehearsal alone does not establish full disaster recovery.
-4. Apply only missing reviewed forward changes in their proven dependency order during the authorized window. Preserve prior definitions, backups and evidence. Unknown definitions or partial installation require a forward correction, not a bypass.
+4. From 1.4.0, one unreleased migration is pending (`release_single_issue`, [deployment notes](operations/agreements.md#deploy-the-release-unit-and-state-guard-changes)). Apply only missing reviewed forward changes in their proven dependency order during the authorized window. Preserve prior definitions, backups and evidence. Unknown definitions or partial installation require a forward correction, not a bypass.
 5. Update existing application/workflow identities without replacing private credentials or repointing shared test bindings. Verify read-only startup/access before authorized scoped mutations.
 
 ## Run the database upgrade
@@ -30,6 +30,8 @@ The plan lists each migration with its digest and one state:
 | `unknown` | Neither shape matches; the run is refused |
 
 `status` is `current`, `pending` or `blocked`. A blocked report names each missing or changed function, constraint, column, index, trigger, view or PUBLIC privilege. Extra local objects and grants to named roles are not drift. Reconcile a difference on a protected restored copy; there is no override.
+
+The [database upgrade contract](engineering/specifications/database-upgrades.md) defines every report field for tools that read it.
 
 After an interrupted run, inspect the plan and run the same command again. Migrations whose checks pass are skipped. RootedOps plans and applies this through its coordinated deployment, which adds the sealed plan, backup and receipts.
 

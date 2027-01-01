@@ -8,4 +8,14 @@ Cash eligibility excludes ignored/already-deposited items. Exclusion/revival req
 
 Reports prioritize explicit Contributor attribution, with separate anonymous/unresolved categories and an optional overlapping active-Participant subset. Capacity-created metrics use each capacity's own creation timestamp, not person/company creation. Financial metrics require Donations Reviewer; Participant metrics retain document/assignment scope. Configured captions do not translate stored audit wording or change populations. Audit display escapes values and validates destinations.
 
+A deposit reaches ERPNext as stable events, each processed at most once by the RootedOps integration registry:
+
+| State | Correction |
+| --- | --- |
+| Confirmed, not synchronized | `correct_confirmed_cash_deposit_date`, then retry the same event |
+| Synchronized | `request_cash_deposit_erp_reversal` queues `signaturegate:deposit_batch_reversal:<uuid>`; `begin_`/`complete_cash_deposit_erp_reversal` carry it |
+| Reversed | Terminal. Posting a replacement is not defined |
+
+A reversal changes accounting only. The batch stays confirmed, its donations stay deposited, and the original synchronization record is kept. `cash_deposit_erp_reconciliation` lists every confirmed deposit with its state; `needs_attention` marks those that are unqueued, pending, failed or stalled. Events carry the batch and the acting user's ID, never donor identity.
+
 RootedOps owns ERP documents, account/company mapping and bank reconciliation. A deposit-confirmed event alone does not prove posting/settlement. Full Contributor lifecycle, ERP replay/reconciliation and additional provider financial operations require separate scoped acceptance.

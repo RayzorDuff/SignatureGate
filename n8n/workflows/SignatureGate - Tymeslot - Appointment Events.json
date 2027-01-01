@@ -1,0 +1,317 @@
+{
+  "name": "SignatureGate - Tymeslot - Appointment Events",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "signaturegate/tymeslot/events",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "88578e07-1bde-4f23-b31b-be79eb8d6faf",
+      "name": "Webhook - Tymeslot Event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "7dd92aff-1b88-4c76-96ec-6f201a87511f"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Read a signed Tymeslot delivery. The next node computes the HMAC over these exact bytes.\n// SIGNATUREGATE_TYMESLOT_WEBHOOKS is private JSON: {\"<Tymeslot webhook id>\":\"<its security token>\"}.\nconst reject = (status, error) => [{ json: { accepted: false, status, error } }];\nconst item = $input.first();\nconst headers = item.json.headers || {};\nlet webhooks;\ntry { webhooks = JSON.parse($env.SIGNATUREGATE_TYMESLOT_WEBHOOKS || ''); } catch (error) { webhooks = null; }\nif (!webhooks || typeof webhooks !== 'object' || Array.isArray(webhooks)) return reject(503, 'Appointment webhook is not configured');\n\n// 503, not 401: the sender retries for hours, so a token changed on one side first loses nothing.\nconst token = String(headers['x-tymeslot-token'] || '');\nconst key = Object.keys(webhooks).find(id => token && webhooks[id] === token);\nif (!key) return reject(503, 'Webhook token is not in the current configuration');\n\nconst signature = /^t=(\\d{1,12}),v1=([0-9a-f]{64})$/.exec(String(headers['x-tymeslot-signature'] || ''));\nif (!signature) return reject(401, 'Signature required');\n// Every genuine retry is signed again, so an old timestamp is a replay or a wrong clock.\nif (Math.abs(Date.now() / 1000 - Number(signature[1])) > 300) return reject(425, 'Signature timestamp is outside five minutes');\nconst delivery = String(headers['x-tymeslot-delivery-id'] || '');\n\nconst body = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8');\nif (body.length > 1000000) return reject(413, 'Event is too large');\nreturn [{ json: { accepted: true, webhook_key: key, delivery_id: delivery, signature: signature[2], body, signing_input: signature[1] + '.' + body } }];\n"
+      },
+      "id": "bc2172c4-f094-4ac3-90cf-786be85d9e90",
+      "name": "Code - Read Signed Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "09048baf-1ba6-4544-96f5-cd7d9bc167bd",
+              "leftValue": "={{ $json.accepted }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "217d959b-f8f5-4b15-9a6a-b590c28d185b",
+      "name": "IF - Known Webhook",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.signing_input }}",
+        "dataPropertyName": "computed_signature",
+        "secret": "={{ JSON.parse($env.SIGNATUREGATE_TYMESLOT_WEBHOOKS)[$json.webhook_key] }}",
+        "encoding": "hex"
+      },
+      "id": "21177ede-695c-489a-b250-7fe1d4b64fcd",
+      "name": "Crypto - Event Signature",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Verify the signature, then keep only what appointment history needs. Questions, answers, messages,\n// phone numbers, titles, notes, reasons, guests and join links are dropped here and never stored.\nconst { webhook_key, delivery_id, signature, body, computed_signature } = $input.first().json;\nconst answer = (status, error) => [{ json: { ingest: false, status, error } }];\nlet difference = String(computed_signature || '').length === 64 ? 0 : 1;\nfor (let i = 0; i < 64; i++) difference |= signature.charCodeAt(i) ^ String(computed_signature || '').charCodeAt(i);\nif (difference !== 0) return answer(401, 'Signature does not match');\n\nlet event;\ntry { event = JSON.parse(body); } catch (error) { return answer(422, 'Event is not JSON'); }\nif (event?.event === 'webhook.test') return answer(200, null);\nif (String(event?.webhook_id) !== webhook_key) return answer(422, 'Webhook identifier does not match its token');\nconst types = {\n  'meeting.created': 'scheduled', 'meeting.series_created': 'scheduled',\n  'meeting.requested': 'requested', 'meeting.series_requested': 'requested',\n  'meeting.rescheduled': 'rescheduled',\n  'meeting.cancelled': 'cancelled', 'meeting.series_cancelled': 'cancelled',\n  'meeting.declined': 'declined', 'meeting.series_declined': 'declined',\n  'meeting.request_expired': 'expired', 'meeting.series_request_expired': 'expired',\n};\nif (!Object.hasOwn(types, event.event)) return answer(200, null);\nconst type = types[event.event];\n\nconst meeting = event.data?.meeting;\nconst time = value => (typeof value === 'string' && !Number.isNaN(Date.parse(value)) ? value : null);\nconst text = value => (typeof value === 'string' && value.trim() ? value.trim() : null);\nconst link = value => (typeof value === 'string' && /^https:\\/\\/[^\\s\"'<>]+$/.test(value) ? value : null);\nconst bookingId = (seat, id) => (seat ? 'seat:' + seat : id ? 'meeting:' + id : null);\nconst timed = (from, to) => time(from) && time(to) && Date.parse(to) > Date.parse(from);\nconst host = meeting?.organizer?.user_id;\nconst id = bookingId(meeting?.seat?.id, meeting?.id);\nif (!delivery_id || host === null || host === undefined || !id || !time(event.timestamp) || !timed(meeting.start_time, meeting.end_time)) {\n  return answer(422, 'Event is missing required appointment fields');\n}\n\nconst shared = { type: text(meeting.meeting_type), name: text(meeting.attendee?.name), email: text(meeting.attendee?.email) };\nconst bookings = [{\n  booking_id: id,\n  replaces_booking_id: type === 'rescheduled' ? bookingId(meeting.seat?.previous?.seat_id, null) : null,\n  details_current: true, starts_at: meeting.start_time, ends_at: meeting.end_time, ...shared,\n  cancel_url: link(meeting.urls?.cancel), reschedule_url: link(meeting.urls?.reschedule),\n}];\n// A series announces all its sessions once. Their times are as announced, so they never replace newer ones.\nfor (const session of event.event.startsWith('meeting.series_') ? event.data.series?.sessions || [] : []) {\n  const sessionId = bookingId(session.seat_id, session.meeting_id);\n  if (sessionId === id) continue;\n  if (!sessionId || !timed(session.start, session.end)) return answer(422, 'Series session is incomplete');\n  bookings.push({ booking_id: sessionId, details_current: false, starts_at: session.start, ends_at: session.end, ...shared });\n}\n\nconst settled = time(meeting.approval?.resolved_at) || time(meeting.created_at);\nconst statusAt = {\n  scheduled: settled, rescheduled: settled, requested: time(meeting.approval?.requested_at),\n  cancelled: time(meeting.cancellation?.cancelled_at), declined: time(meeting.decline?.declined_at),\n  expired: time(meeting.approval?.resolved_at),\n}[type];\nreturn [{ json: { ingest: true, event: {\n  delivery_id, event_type: type, sent_at: event.timestamp, status_at: statusAt, host_id: String(host), bookings,\n} } }];\n"
+      },
+      "id": "ef9e5d90-e8d0-4774-9d0e-a75cf842dbfd",
+      "name": "Code - Verify And Minimize",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3a898001-9345-4a2b-aa17-e10760594fa5",
+              "leftValue": "={{ $json.ingest }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ca2f8592-e776-448c-8642-10534264eb96",
+      "name": "IF - Appointment Event",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT public.application_ingest_appointment_event('tymeslot', $1::jsonb) AS receipt;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json.event)] }}"
+        }
+      },
+      "id": "690a6fc6-0841-4d27-97b2-b7df0626fe59",
+      "name": "PG - Record Appointment Event",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1320,
+        -200
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "r1oDpLoZSVIIOWRS",
+          "name": "signaturegate"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, outcome: $json.receipt.outcome } }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "id": "817975db-6d8c-494f-9207-4f43e7dde287",
+      "name": "Respond - Recorded",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1540,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: $json.status === 200, error: $json.error || undefined } }}",
+        "options": {
+          "responseCode": "={{ $json.status }}",
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "id": "6bd3fb20-92af-4b9f-8c21-660d84511ee9",
+      "name": "Respond - Not Recorded",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1320,
+        100
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook - Tymeslot Event": {
+      "main": [
+        [
+          {
+            "node": "Code - Read Signed Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Read Signed Event": {
+      "main": [
+        [
+          {
+            "node": "IF - Known Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Known Webhook": {
+      "main": [
+        [
+          {
+            "node": "Crypto - Event Signature",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond - Not Recorded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crypto - Event Signature": {
+      "main": [
+        [
+          {
+            "node": "Code - Verify And Minimize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Verify And Minimize": {
+      "main": [
+        [
+          {
+            "node": "IF - Appointment Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Appointment Event": {
+      "main": [
+        [
+          {
+            "node": "PG - Record Appointment Event",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond - Not Recorded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PG - Record Appointment Event": {
+      "main": [
+        [
+          {
+            "node": "Respond - Recorded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "availableInMCP": false
+  },
+  "versionId": "593f0405-3602-4a33-af47-3e6719178073",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "18g8mCyatMjGe1lt",
+  "tags": []
+}

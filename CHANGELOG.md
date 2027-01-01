@@ -4,7 +4,15 @@ The [complete original changelog](docs/engineering/archive/source/docs/CHANGELOG
 
 ## [Unreleased]
 
+- Regenerate the packaged Appsmith export from SignatureGate-Appsmith `d51e907` (#61); not runtime-verified.
+- Release safety (#61): inventory ships only once and only while available, with its audit row in the same statement; unship only reverses a shipment; missing tray permissions can no longer break packaged list, ship or void; a product cannot hold two issued releases (pending migration `release_single_issue`).
+- Support whole fresh-tray and freezer-tray release units (#61), disabled until `SIGNATUREGATE_TRAY_RELEASE_FORMS` enables them; guard tray shipment on MushroomProcess lifecycle, location and order state.
+- Identity collisions (#14): Intake now names the field, the existing holder (when the reviewer may see them) and the next step. Contributor intake no longer creates a second identity for an email a former Participant still holds. A Document Reviewer can release that email with a reason (pending migration `identity_collision_detail`; no screen yet).
+- Deposit accounting (#18): one audited ERP reversal per synchronized deposit, and a reconciliation list of confirmed deposits without a settled ERP result (pending migration `cash_deposit_erp_reversal`; no screen or workflow yet).
+- Add appointment history (#50): signed Tymeslot events recorded once, reviewed person links, and views scoped to the participant, their assigned practitioner and reviewers. Additive migration; the n8n workflow ships inactive.
+- List where practitioner wording lives in the Documenso integration, and how to replace a template without changing signed agreements (#20).
 - Correct the Appsmith update procedure: Git Pull publishes immediately; there is no separate preview and Deploy step.
+- Specify the machine-readable upgrade report (#64) and test, without a database, that the specification and the runner agree.
 - Release-bounded migration lifecycle (#64): prepare, rotate and no-schema releases; per-release schema contracts that name changed functions, constraints and privileges; machine-readable upgrade plans with applied, pending, deferred and unknown states; clean-checkout requirement.
 - Add disposable GitHub-hosted native Appsmith browser acceptance (#58), reusing the MushroomProcess harness with SignatureGate fixtures, guarded reset and journeys.
 
