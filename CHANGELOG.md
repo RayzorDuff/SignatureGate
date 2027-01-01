@@ -5,6 +5,7 @@ The [complete original changelog](docs/engineering/archive/source/docs/CHANGELOG
 ## [Unreleased]
 
 - Correct the Appsmith update procedure: Git Pull publishes immediately; there is no separate preview and Deploy step.
+- Specify the machine-readable upgrade report (#64) and test, without a database, that the specification and the runner agree.
 - Release-bounded migration lifecycle (#64): prepare, rotate and no-schema releases; per-release schema contracts that name changed functions, constraints and privileges; machine-readable upgrade plans with applied, pending, deferred and unknown states; clean-checkout requirement.
 - Add disposable GitHub-hosted native Appsmith browser acceptance (#58), reusing the MushroomProcess harness with SignatureGate fixtures, guarded reset and journeys.
 
