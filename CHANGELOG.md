@@ -4,6 +4,7 @@ The [complete original changelog](docs/engineering/archive/source/docs/CHANGELOG
 
 ## [Unreleased]
 
+- List where practitioner wording lives in the Documenso integration, and how to replace a template without changing signed agreements (#20).
 - Correct the Appsmith update procedure: Git Pull publishes immediately; there is no separate preview and Deploy step.
 - Release-bounded migration lifecycle (#64): prepare, rotate and no-schema releases; per-release schema contracts that name changed functions, constraints and privileges; machine-readable upgrade plans with applied, pending, deferred and unknown states; clean-checkout requirement.
 - Add disposable GitHub-hosted native Appsmith browser acceptance (#58), reusing the MushroomProcess harness with SignatureGate fixtures, guarded reset and journeys.
