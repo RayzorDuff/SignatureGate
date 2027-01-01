@@ -12,6 +12,7 @@ The [complete original changelog](docs/engineering/archive/source/docs/CHANGELOG
 - Add appointment history (#50): signed Tymeslot events recorded once, reviewed person links, and views scoped to the participant, their assigned practitioner and reviewers. Additive migration; the n8n workflow ships inactive.
 - List where practitioner wording lives in the Documenso integration, and how to replace a template without changing signed agreements (#20).
 - Correct the Appsmith update procedure: Git Pull publishes immediately; there is no separate preview and Deploy step.
+- Specify the machine-readable upgrade report (#64) and test, without a database, that the specification and the runner agree.
 - Release-bounded migration lifecycle (#64): prepare, rotate and no-schema releases; per-release schema contracts that name changed functions, constraints and privileges; machine-readable upgrade plans with applied, pending, deferred and unknown states; clean-checkout requirement.
 - Add disposable GitHub-hosted native Appsmith browser acceptance (#58), reusing the MushroomProcess harness with SignatureGate fixtures, guarded reset and journeys.
 

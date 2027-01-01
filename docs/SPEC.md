@@ -2,6 +2,7 @@
 
 | Contract | Reference |
 | --- | --- |
+| Database releases, upgrade plan and report | [Database upgrades](engineering/specifications/database-upgrades.md) |
 | Identities, capacities, contact ownership and authorization | [Identity and access](engineering/specifications/identity-and-access.md) |
 | Intake, agreements, paper/signing and audit recovery | [Agreements and intake](engineering/specifications/agreements-and-intake.md) |
 | Contribution attribution, cash and reporting | [Contributions](engineering/specifications/contributions.md) |

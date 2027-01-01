@@ -31,6 +31,8 @@ The plan lists each migration with its digest and one state:
 
 `status` is `current`, `pending` or `blocked`. A blocked report names each missing or changed function, constraint, column, index, trigger, view or PUBLIC privilege. Extra local objects and grants to named roles are not drift. Reconcile a difference on a protected restored copy; there is no override.
 
+The [database upgrade contract](engineering/specifications/database-upgrades.md) defines every report field for tools that read it.
+
 After an interrupted run, inspect the plan and run the same command again. Migrations whose checks pass are skipped. RootedOps plans and applies this through its coordinated deployment, which adds the sealed plan, backup and receipts.
 
 ## Release lifecycle

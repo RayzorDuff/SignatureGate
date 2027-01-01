@@ -19,6 +19,7 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import upgrade_database as upgrade  # noqa: E402
+from test_upgrade_report_contract import UpgradeReportContract  # noqa: E402,F401  (runs with this suite)
 
 USER = os.environ.get('PGUSER', 'postgres')
 
