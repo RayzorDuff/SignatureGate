@@ -11,7 +11,7 @@
 | Update existing state | [Upgrading](UPGRADING.md) |
 | Diagnose a problem | [Troubleshooting](TROUBLESHOOTING.md) |
 
-Operational chapters cover [people and intake](operations/people-and-intake.md), [agreements](operations/agreements.md), [contributions and deposits](operations/contributions.md), [reports](operations/reporting.md) and [application maintenance](operations/application-maintenance.md).
+Operational chapters cover [people and intake](operations/people-and-intake.md), [agreements](operations/agreements.md), [contributions and deposits](operations/contributions.md), [appointments](operations/appointments.md), [reports](operations/reporting.md) and [application maintenance](operations/application-maintenance.md).
 
 [Architecture](ARCHITECTURE.md), [SPEC](SPEC.md), [Development](DEVELOPMENT.md), [AGENTS](../AGENTS.md) and [Contributing](../CONTRIBUTING.md) lead to current source and change conventions. [Decisions](engineering/decisions/README.md), [acceptance](engineering/acceptance/README.md) and the [archive lookup](engineering/archive/README.md) retain deeper rationale and original records.
 
