@@ -6,6 +6,8 @@ Use **Directory** to select an Individual or Company, then open its profile. Con
 
 Maintain names, contact methods, capacity and reasoned notes only through authorized controls. An individual can hold Participant and Contributor capacities independently. A company can be a Contributor, with separate contact-person relationships; its contact does not inherit the company's identity or Participant capacity. Contact equality is evidence to review, not an automatic merge instruction.
 
+If Intake reports that an email, phone or name with date of birth is already held, use the record it names when it is the same person. When the email of a former Participant belongs to someone else, a Document Reviewer releases it first; if that person's Contributor record also holds it, archive that contact too. The release has no screen yet.
+
 Primary contact promotion, archival and cross-capacity contact reassignment have distinct guarded APIs. Former Participant contact correction is narrower than general maintenance: use the authorized reassignment path with a reason, not re-enrollment merely to recover a phone/email. Historical notes remain traceable; clearing a canonical note must not trigger later reimport of legacy text.
 
 ## Complete intake

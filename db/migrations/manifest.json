@@ -212,6 +212,20 @@
       "path": "db/migrations/release_single_issue.sql",
       "origin_path": "db/migrations/release_single_issue.sql",
       "sha256": "68d1faba4f35ae1b763728fc4faf6825d98a85c337405cbd5337ca8403110752"
+    },
+    {
+      "id": "cash_deposit_erp_reversal",
+      "release": "next",
+      "path": "db/migrations/cash_deposit_erp_reversal.sql",
+      "origin_path": "db/migrations/cash_deposit_erp_reversal.sql",
+      "sha256": "75b0f0752a762a821d7198e049ea3bfecbf581410cb06906666b4e1a0f87829e"
+    },
+    {
+      "id": "identity_collision_detail",
+      "release": "next",
+      "path": "db/migrations/identity_collision_detail.sql",
+      "origin_path": "db/migrations/identity_collision_detail.sql",
+      "sha256": "e9bc6cb7a9c0418df781b4d916882b4de09ef217a2b2bbb806efb30d3366b44e"
     }
   ]
 }
