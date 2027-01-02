@@ -4,6 +4,7 @@ The [complete original changelog](docs/engineering/archive/source/docs/CHANGELOG
 
 ## [Unreleased]
 
+- Releases: `make release` previews publication through the shared RootedOps tool, and publishes only an approved preview (RootedOps #463). Run it with a RootedOps checkout beside this one and `STATUS=<file>`; see [publishing a prepared release](https://github.com/RayzorDuff/RootedOps/blob/main/docs/DEVELOPMENT.md#publishing-a-prepared-release).
 - Correct the Appsmith update procedure: Git Pull publishes immediately; there is no separate preview and Deploy step.
 - Release-bounded migration lifecycle (#64): prepare, rotate and no-schema releases; per-release schema contracts that name changed functions, constraints and privileges; machine-readable upgrade plans with applied, pending, deferred and unknown states; clean-checkout requirement.
 - Add disposable GitHub-hosted native Appsmith browser acceptance (#58), reusing the MushroomProcess harness with SignatureGate fixtures, guarded reset and journeys.
