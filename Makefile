@@ -7,6 +7,13 @@ validate:
 	@python3 scripts/check_repository_naming.py
 	@python3 scripts/validate_release.py --assets
 
+# Publication is shared tooling in RootedOps: preview by default, APPLY=1 PLAN=<sha256> publishes.
+ROOTEDOPS ?= ../RootedOps
+.PHONY: release
+release:
+	@$(MAKE) --no-print-directory -C $(ROOTEDOPS) release REPO_DIR="$(CURDIR)" STATUS="$(abspath $(STATUS))" \
+		COMMIT="$(COMMIT)" ASSETS="$(abspath $(ASSETS))" APPLY="$(APPLY)" PLAN="$(PLAN)"
+
 release-check: validate
 	@python3 scripts/upgrade_database.py --check
 	@python3 scripts/validate_release.py
